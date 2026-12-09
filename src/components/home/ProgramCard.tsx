@@ -22,6 +22,7 @@ export function ProgramCard({ card, index, tint }: { card: Card; index: number; 
     <article
       className={styles.card}
       data-tint={tint}
+      data-surface="dark"
       data-fog-host
       data-reveal="soft"
       style={{ "--i": index } as React.CSSProperties}

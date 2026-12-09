@@ -57,7 +57,7 @@ export function BookingSheet() {
       onCancel={(e) => { e.preventDefault(); closeBooking(); }}
       onClick={(e) => { if (e.target === ref.current) closeBooking(); }}
     >
-      <div className={styles.panel}>
+      <div className={styles.panel} data-lenis-prevent>
         <span className={`${styles.light} ${styles.lightA}`} aria-hidden="true" />
         <span className={`${styles.light} ${styles.lightB}`} aria-hidden="true" />
         <div className={styles.grip} aria-hidden="true" />

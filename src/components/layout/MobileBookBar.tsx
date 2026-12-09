@@ -3,16 +3,23 @@
 // the foot of the screen in a glass circle, then slides left while the glass stretches into a pill,
 // revealing the offer and the one Ember button. It folds back into the mark and sinks when it steps
 // aside (sections with their own booking button, or while the booking sheet is open).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookButton } from "@/components/booking/BookButton";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { useScrolledPast } from "@/lib/useScrolledPast";
+import { useSurfaceUnder } from "@/lib/surface";
 import { MARK_PATH } from "@/components/brand/paths";
 import { site } from "@/content/site";
 import styles from "./MobileBookBar.module.css";
 
 export function MobileBookBar() {
   const shown = useScrolledPast("hero-cta");
+  // Light or dark glass, from what is under the bar (left, middle, right).
+  const bar = useRef<HTMLDivElement>(null);
+  const dark = useSurfaceUnder(bar, (r) => {
+    const y = r.top + r.height / 2;
+    return [[r.left + 30, y], [r.left + r.width / 2, y], [r.right - 30, y]];
+  }) === "dark";
   const { isOpen } = useBooking();
   // One primary button per view: step aside while the closing card (which has its own) is on screen.
   const [atEnd, setAtEnd] = useState(false);
@@ -29,7 +36,7 @@ export function MobileBookBar() {
   }, []);
   const visible = shown && !isOpen && !atEnd;
   return (
-    <div className={styles.bar} data-visible={visible || undefined} aria-hidden={!visible} inert={!visible ? true : undefined}>
+    <div ref={bar} className={styles.bar} data-dark={dark || undefined} data-visible={visible || undefined} aria-hidden={!visible} inert={!visible ? true : undefined}>
       <span className={styles.glass} aria-hidden="true" />
       <div className={styles.offer}>
         <span className={styles.tile} aria-hidden="true"><svg viewBox="0 0 172 148"><path d={MARK_PATH} /></svg></span>

@@ -33,7 +33,7 @@ export function Statement() {
   const [first, rest] = m ? [m[1], m[2]] : ["", statement.title.before];
   return (
     <section ref={root} id="statement" className={styles.section} aria-labelledby="statement-title">
-      <div className={styles.frame}>
+      <div className={styles.frame} data-surface="dark">
       <div className={styles.media}>
         <div className={styles.breathe}>
           <FogImage
@@ -52,8 +52,8 @@ export function Statement() {
           </h2>
           <ol className={styles.steps} role="list" aria-label={statementCopy.stepsLabel}>
             {statement.steps.map((s, i) => (
-              <li key={s} className={styles.step} data-reveal style={{ "--i": i + 3 } as React.CSSProperties}>
-                <span className={styles.n}>{i + 1}</span>
+              <li key={s} className={styles.step} data-reveal style={{ "--i": i + 3, "--k": statement.steps.length - 1 - i } as React.CSSProperties}>
+                <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
                 <span>{s}</span>
               </li>
             ))}

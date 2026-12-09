@@ -50,7 +50,7 @@
 
 /* ------------------------------------------------------------------- card */
 .card {
-  --panel: linear-gradient(155deg, color-mix(in oklab, #F6E5D1 62%, transparent), color-mix(in oklab, #F6E5D1 36%, transparent));
+  --panel: linear-gradient(155deg, color-mix(in oklab, #F6E5D1 34%, transparent), color-mix(in oklab, #F6E5D1 14%, transparent));
   --accent: var(--sun-deep, #9A5F27);
   position: relative;
   isolation: isolate;
@@ -65,7 +65,7 @@
   transition: box-shadow 900ms var(--ease-clear);
 }
 .card[data-tint="cool"] {
-  --panel: linear-gradient(155deg, color-mix(in oklab, #DDF5EC 62%, transparent), color-mix(in oklab, #DDF5EC 36%, transparent));
+  --panel: linear-gradient(155deg, color-mix(in oklab, #DDF5EC 34%, transparent), color-mix(in oklab, #DDF5EC 14%, transparent));
   --accent: var(--teal);
 }
 @media (min-width: 1200px) { .card { aspect-ratio: 4 / 4.7; padding: 16px; } }

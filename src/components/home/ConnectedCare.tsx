@@ -288,7 +288,7 @@ export function ConnectedCare() {
   }, []);
 
   return (
-    <section className="cc-wrap" id="connected" aria-labelledby="cc-title">
+    <section className="cc-wrap" id="connected" data-surface="dark" aria-labelledby="cc-title">
       {/* Mist band: the Bone page thickens into night before the stage pins. */}
       <span className="cc-seam" data-edge="top" aria-hidden="true" />
       <div ref={root} className="cc-scrolly">

@@ -44,12 +44,12 @@
   --glass-line: color-mix(in oklab, #fff 55%, transparent);
   /* Glass (after hims): mostly transparent, a strong blur of whatever is behind, a hairline light
      edge and a real drop shadow so the pane floats. Light = on Bone/photos; dark = on dark grounds. */
-  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1));
-  --glass-blur: blur(26px) saturate(1.7);
-  --glass-edge: rgba(255, 255, 255, 0.55);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.25),
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  --glass-blur: blur(28px) saturate(1.8);
+  --glass-edge: rgba(255, 255, 255, 0.42);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 1px 0 0 rgba(255, 255, 255, 0.16),
     0 1px 2px rgba(14, 42, 45, 0.06), 0 14px 30px -12px rgba(14, 42, 45, 0.2), 0 40px 80px -36px rgba(14, 42, 45, 0.36);
-  --glass-dark-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)), rgba(10, 31, 34, 0.18);
+  --glass-dark-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01)), rgba(10, 31, 34, 0.14);
   --glass-dark-blur: blur(28px) saturate(1.5);
   --glass-dark-edge: rgba(255, 255, 255, 0.2);
   --glass-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 1px 0 0 rgba(255, 255, 255, 0.07),
@@ -63,7 +63,7 @@
   /* Layout */
   --max: 1280px;
   --gutter: var(--space-4);
-  --nav-h: 56px;
+  --nav-h: 48px;
   --r-card: 28px;
   --r-panel: 36px;
 
@@ -84,7 +84,7 @@
   --z-loader: 100;
 }
 @media (min-width: 768px) {
-  :root { --gutter: var(--space-6); --nav-h: 60px; }
+  :root { --gutter: var(--space-6); --nav-h: 52px; }
 }
 
 /* Foundation ------------------------------------------------------------- */

@@ -185,3 +185,15 @@ content visible.
   steps aside over sections with their own booking button (statement, connected, experts, faq, start).
 - **Icons are solid pictograms in a plain tinted circle** (`<Glyph>`, `SolidIcon`): one SVG mask per
   icon (solid shapes + bold strokes, details knocked out). Replaces the orb + plane + line drawing.
+
+## 9 Dec 2026 (later) · Slim adaptive nav, clearer glass, 5-step lifeline
+- **Nav:** 48/52 px, clear glass (strong blur, faint tint). Colours follow what is under it
+  (`lib/surface.ts`: elementsFromPoint against `data-theme="night"` / `data-surface="dark"`); the
+  booking bar uses the same switch. Menu trigger is plain text, "What we treat", with two short lines.
+- **Glass tokens** are now near-clear (white 14% → 3%); the blur and shadow carry the pane.
+- **Drawer:** clear glass over a softened, Bone-lifted page; programs ("What we treat") first.
+  Scrollable panels carry `data-lenis-prevent` (Lenis otherwise eats wheel events while stopped).
+- **How it works:** five stations (start privately, book, consultation, plan, ongoing). Inside the
+  pin, any scroll snaps to the next station in the direction of travel (target locked until done).
+- **Statement steps:** wide glass cards, "01/02/03" in Lume, each a little wider than the last.
+- **Footer:** compact spacing, fits one desktop screen.

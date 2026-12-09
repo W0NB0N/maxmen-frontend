@@ -1,5 +1,6 @@
 "use client";
-// The menu: a frosted panel that slides in from the right over a dimmed, blurred page.
+// The menu ("What we treat"): a clear glass panel that slides in from the right over a softly
+// blurred page: the two programs first, then the page links and the booking foot.
 // Native <dialog> + showModal(): focus is trapped and the page behind is inert. Escape, the close
 // button, a click on the dimmed page and the Android back gesture (CloseWatcher) all close it, with
 // the panel sliding back out before the dialog closes. Focus returns to the menu button.
@@ -63,12 +64,13 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
       ref={ref}
       id="site-menu"
       className={styles.dialog}
-      aria-label="Menu"
+      aria-label="What we treat"
       data-closing={closing || undefined}
       onCancel={(e) => { e.preventDefault(); requestClose(); }}
       onClick={(e) => { if (e.target === ref.current) requestClose(); }}
     >
-      <div className={`${styles.panel} grain`} style={{ "--grain-o": 0.07 } as React.CSSProperties}>
+      {/* data-lenis-prevent: let the panel scroll natively while smooth scroll is stopped. */}
+      <div className={`${styles.panel} grain`} style={{ "--grain-o": 0.07 } as React.CSSProperties} data-lenis-prevent>
         <div className={styles.head}>
           <Logo tone="ink" className={styles.lockup} />
           <button type="button" className={styles.close} onClick={() => requestClose()} aria-label="Close menu" autoFocus>
@@ -76,21 +78,8 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
           </button>
         </div>
 
-        <nav aria-label="Site" className={styles.navBlock}>
-          <ul role="list" className={styles.links}>
-            {LINKS.map((l, i) => (
-              <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
-                <a href={l.href} onClick={go(l.href)} className={styles.link}>
-                  <span className={styles.roll}><span>{l.label}</span><span aria-hidden="true">{l.label}</span></span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className={styles.startBlock} style={{ "--i": 4 } as React.CSSProperties}>
-          <p className={styles.kicker}>Start privately with</p>
+        <div className={styles.startBlock} style={{ "--i": 0 } as React.CSSProperties}>
+          <h2 className={styles.kicker}>What we treat</h2>
           <div className={styles.cards}>
             {programs.cards.map((c) => (
               <button key={c.program} type="button" className={styles.card} data-fog-host onClick={() => book(c.program)} aria-haspopup="dialog">
@@ -100,6 +89,19 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
             ))}
           </div>
         </div>
+
+        <nav aria-label="Site" className={styles.navBlock}>
+          <ul role="list" className={styles.links}>
+            {LINKS.map((l, i) => (
+              <li key={l.href} style={{ "--i": i + 1 } as React.CSSProperties}>
+                <a href={l.href} onClick={go(l.href)} className={styles.link}>
+                  <span className={styles.roll}><span>{l.label}</span><span aria-hidden="true">{l.label}</span></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className={styles.foot} style={{ "--i": 5 } as React.CSSProperties} onClickCapture={(e) => {
           // The booking button inside opens the sheet: let the drawer slide out first.

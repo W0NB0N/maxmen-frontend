@@ -50,7 +50,7 @@ export function Hero() {
   const { props: mob } = getImageProps({ src: phone.src, width: phone.width, height: phone.height, alt: "", sizes: "100vw", quality: 78 });
   return (
     <section ref={root} id="top" className={`${styles.hero} on-dark`} aria-labelledby="hero-title" data-pointer>
-      <div className={styles.frame}>
+      <div className={styles.frame} data-surface="dark">
       <div className={styles.media}>
         <div className={styles.photo}>
           <div className={styles.move} data-hero-move>

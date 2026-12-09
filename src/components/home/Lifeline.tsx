@@ -7,6 +7,8 @@
 // progress (stroke-dashoffset), and a small light rides its tip. The tip holds still near the middle
 // of the screen while the stations pass under it; a station clears into focus (data-on, CSS) the
 // moment the line reaches it. Tabbing into a station scrolls the page to the point where it is lit.
+// Snap: when a scroll stops inside the pin, the track glides on to the next station in the direction
+// of travel (or back to the previous one), so it never rests between two steps.
 // Phones and tablets: a vertical lifeline down the left; each segment draws with the scroll and its
 // station clears when the line reaches it. Reduced motion / no JS: a plain ordered list, every
 // station visible and the line fully drawn (4 across on desktop).
@@ -265,6 +267,36 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
     scrollTrigger: { trigger: el, start: "top 70%", end: "top top", scrub: 0.8, invalidateOnRefresh: true },
   });
 
+  // Snap points (pin progress) where the tip has just reached each station, plus the pin's ends.
+  const snapPoints = () => {
+    const pts = [0, ...geo.nodeX.map((x) => (x + 28 - geo.anchor) / (geo.dist || 1)), 1]
+      .map((p) => gsap.utils.clamp(0, 1, p));
+    return pts.filter((p, i) => i === 0 || p - pts[i - 1] > 0.005);
+  };
+  // The direction comes from the reader's own scrolling (not the snap's), and a snap in flight keeps
+  // its target: the scroll settling back a pixel must not send it to the previous station.
+  let intent = 1;
+  let target: number | null = null;
+  const snapTo = (value: number) => {
+    if (value <= 0 || value >= 1) return value; // outside the pin: leave the page alone
+    if (target !== null) return target;
+    const pts = snapPoints();
+    const eps = 6 / (geo.dist || 1); // within 6 px of a station: stay there
+    let to = pts.find((p) => Math.abs(p - value) <= eps);
+    if (to === undefined) {
+      if (intent > 0) to = pts.find((p) => p > value) ?? value;
+      else to = [...pts].reverse().find((p) => p < value) ?? value;
+    }
+    if (Math.abs(to - value) > eps) {
+      target = to;
+      window.clearTimeout(lockTimer);
+      lockTimer = window.setTimeout(release, 1400); // never stay locked if the snap is skipped
+    }
+    return to;
+  };
+  let lockTimer = 0;
+  const release = () => { target = null; window.clearTimeout(lockTimer); };
+
   move = gsap.to(track, {
     x: () => -geo.dist, ease: "none",
     onUpdate: render,
@@ -272,6 +304,11 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
       trigger: el, start: "top top", end: () => `+=${geo.dist}`,
       pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
       onRefresh: render,
+      onUpdate: (self) => { if (target === null && self.direction) intent = self.direction; },
+      snap: {
+        snapTo, duration: { min: 0.35, max: 0.9 }, delay: 0.08, ease: "power2.inOut", inertia: false,
+        onComplete: release, onInterrupt: release,
+      },
     },
   });
 

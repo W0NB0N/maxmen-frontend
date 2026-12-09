@@ -14,14 +14,11 @@ export type Station = {
 
 export const lifeline = {
   title: { before: "From first click to", em: "feeling", after: "like yourself." },
-  lead: "Eight quiet steps, from a one-time code to a plan that moves with your week. Each one handled privately.",
+  lead: "Five quiet steps, from a one-time code to a plan that moves with your week. Each one handled privately.",
   stations: [
-    { id: "otp", short: "Start privately", title: "Start privately", text: "Your mobile number and a one-time code. No passwords to remember." },
-    { id: "intake", short: "Private intake", title: "A short, private intake", text: "A few minutes of questions, and only what your doctor needs to know." },
-    { id: "pay", short: "Book for ₹69", title: "Book for ₹69", text: "Pay for your 30-minute consultation. Nothing on your statement says what it's for." },
-    { id: "time", short: "Pick your time", title: "Pick your time", text: "Talk now, or choose a slot that suits your day. Video or audio, your choice." },
-    { id: "whatsapp", short: "Confirmed", title: "Confirmed on WhatsApp", text: "A plain message with your time. It never says what the consultation is about." },
-    { id: "doctor", short: "Your consultation", title: "30 minutes with a doctor", text: "A registered doctor joins you at your time. Talk it through your way, without hurry." },
+    { id: "otp", short: "Start privately", title: "Start privately", text: "Your mobile number, a one-time code and a few private questions. Only what your doctor needs to know." },
+    { id: "pay", short: "Book for ₹69", title: "Book for ₹69", text: "Talk now or pick a time that suits you. Nothing on your statement says what it's for." },
+    { id: "doctor", short: "Your consultation", title: "30 minutes with a doctor", text: "A plain WhatsApp confirmation, then a registered doctor joins you. Video or audio, your choice." },
     { id: "plan", short: "Your plan", title: "Your plan", text: "Your doctor, therapist and nutritionist agree one plan, built around you." },
     { id: "ongoing", short: "Ongoing sessions", title: "Ongoing sessions", text: "Weekly check-ins, and a plan that adjusts as your week does." },
   ] as readonly Station[],

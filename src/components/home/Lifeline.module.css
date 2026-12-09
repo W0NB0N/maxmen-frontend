@@ -139,7 +139,7 @@
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   /* 2 · Static grid (no motion / no JS): four across, the line drawn through each row. */
   :global(html:not(.motion)) .intro { margin-bottom: 72px; }
-  :global(html:not(.motion)) .stations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 72px; }
+  :global(html:not(.motion)) .stations { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 72px; }
   :global(html:not(.motion)) .station {
     grid-template-columns: minmax(0, 1fr); grid-template-areas: "visual" "node" "copy";
     row-gap: 22px; padding: 0 28px 0 0;
@@ -148,7 +148,7 @@
   :global(html:not(.motion)) .station[data-kind] .visual { aspect-ratio: 6 / 5; }
   :global(html:not(.motion)) .node { justify-self: start; margin: 0; align-self: center; }
   :global(html:not(.motion)) .seg { grid-area: node; position: relative; align-self: center; left: 0; top: 0; width: calc(100% + 28px); height: 1.5px; }
-  :global(html:not(.motion)) .station:nth-child(4n) .seg { width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); mask-image: linear-gradient(90deg, #000 40%, transparent); }
+  :global(html:not(.motion)) .station:nth-child(5n) .seg { width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); mask-image: linear-gradient(90deg, #000 40%, transparent); }
   :global(html:not(.motion)) .station:last-child .seg { display: none; }
   :global(html:not(.motion)) .end { margin-top: 80px; grid-template-columns: 22px minmax(0, 1fr); }
 

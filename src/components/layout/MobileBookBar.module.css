@@ -37,13 +37,25 @@
   translate: -50% 0;
   border-radius: 999px;
   overflow: hidden;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.6), rgba(245, 247, 245, 0.36));
-  -webkit-backdrop-filter: blur(24px) saturate(1.8);
-  backdrop-filter: blur(24px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.4),
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08));
+  -webkit-backdrop-filter: blur(26px) saturate(1.8);
+  backdrop-filter: blur(26px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 1px 0 0 rgba(255, 255, 255, 0.2),
     0 2px 6px rgba(14, 42, 45, 0.1), 0 18px 40px -14px rgba(14, 42, 45, 0.38), 0 40px 80px -40px rgba(14, 42, 45, 0.4);
+  transition: background-color 400ms var(--ease);
 }
+/* Over photos and dark sections: the same clear glass with a faint Night tint, Bone type. */
+.bar[data-dark] .glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)), rgba(10, 31, 34, 0.22);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.14), 0 20px 44px -16px rgba(0, 0, 0, 0.55);
+}
+.bar[data-dark] .amount { color: var(--bone); }
+.bar[data-dark] .amount span, .bar[data-dark] .amount s { color: rgba(245, 247, 245, 0.72); }
+.bar[data-dark] .detail { color: var(--lume); }
+.amount, .amount span, .amount s, .detail { transition: color 400ms var(--ease); }
 .glass::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: var(--grain); background-size: 160px; opacity: 0.1; mix-blend-mode: overlay;

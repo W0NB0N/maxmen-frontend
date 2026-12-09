@@ -64,32 +64,33 @@
 }
 .title em { color: var(--lume); }
 
-/* Three steps: frosted pills that clear in one by one, gently stepped like a path. */
-.steps { display: grid; gap: 10px; justify-items: start; }
+/* Three steps: wide glass cards, each a little wider than the one above (a path that opens out),
+   centred on one another. Number in Lume, step in Bone. */
+.steps { display: grid; gap: 10px; justify-items: center; width: min(100%, 560px); }
 .step {
-  display: inline-flex; align-items: center; gap: 14px;
-  padding: 10px 24px 10px 10px;
-  border-radius: var(--radius-pill);
-  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  --k: 0;
+  display: flex; align-items: center; gap: 18px;
+  width: calc(100% - var(--k) * 30px);
+  min-height: 76px;
+  padding: 16px 26px;
+  border-radius: 22px;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: var(--bone);
   background: var(--glass-dark-bg);
   -webkit-backdrop-filter: var(--glass-dark-blur);
   backdrop-filter: var(--glass-dark-blur);
   border: 1px solid var(--glass-dark-edge);
   box-shadow: var(--glass-dark-shadow);
 }
-@media (min-width: 768px) {
-  .step:nth-child(2) { margin-left: 28px; }
-  .step:nth-child(3) { margin-left: 56px; }
-}
 .n {
-  display: grid; place-items: center; flex: none;
-  width: 34px; height: 34px; border-radius: 50%;
-  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  background: radial-gradient(circle at 34% 30%, #d7f7ec, var(--lume) 60%, #5fc4ab);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  flex: none;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+  color: var(--lume);
+}
+@media (max-width: 599px) {
+  .step { min-height: 64px; padding: 14px 20px; width: calc(100% - var(--k) * 16px); }
 }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 4px; }
 
