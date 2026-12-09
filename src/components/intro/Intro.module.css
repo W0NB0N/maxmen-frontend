@@ -1,0 +1,53 @@
+.intro { display: none; }
+:global(html.intro) .intro {
+  position: fixed; inset: 0; z-index: var(--z-loader);
+  display: grid; place-items: center;
+  background: var(--night);
+  color: var(--bone);
+  overflow: hidden;
+}
+/* Mist that slowly turns while loading: two soft lights over Night */
+.fog {
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(40% 36% at 30% 40%, rgba(24, 104, 99, 0.7), transparent 70%),
+    radial-gradient(36% 32% at 72% 64%, rgba(142, 230, 207, 0.16), transparent 70%),
+    radial-gradient(30% 28% at 60% 30%, rgba(201, 138, 75, 0.12), transparent 70%);
+  animation: drift 6s var(--ease) both;
+}
+.fog::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px; opacity: 0.14; mix-blend-mode: overlay; }
+@keyframes drift { from { translate: -3% 2%; scale: 1.05; } to { translate: 2% -2%; scale: 1; } }
+
+.mark { position: relative; width: clamp(92px, 12vw, 150px); overflow: visible; }
+.mark path {
+  fill: var(--lume); fill-opacity: 0;
+  stroke: var(--lume); stroke-width: 1.4; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: draw 1100ms var(--ease-in-out) 120ms forwards, fill 520ms var(--ease) 980ms forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+
+.note, .count {
+  position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); margin: 0;
+  font-size: 13px; letter-spacing: 0.01em; color: rgba(245, 247, 245, 0.66);
+  animation: noteIn 700ms var(--ease-clear) 200ms both;
+}
+.note { left: var(--gutter); }
+.count { right: var(--gutter); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--lume); }
+.count::after { content: "%"; margin-left: 2px; opacity: 0.6; }
+@keyframes noteIn { from { opacity: 0; translate: 0 8px; } }
+
+/* Release: the mark lifts into the mist and the whole screen clears. */
+:global(html.release) .intro {
+  pointer-events: none;
+  animation: clearOut 1000ms var(--ease-in-out) 120ms forwards;
+}
+:global(html.release) .mark { animation: markOut 700ms var(--ease-in-out) forwards; }
+:global(html.release) .note, :global(html.release) .count { animation: noteOut 400ms var(--ease) forwards; }
+@keyframes clearOut {
+  0% { opacity: 1; -webkit-mask-size: 100% 100%; }
+  100% { opacity: 0; }
+}
+@keyframes markOut { to { opacity: 0; scale: 0.9; translate: 0 -14px; filter: blur(8px); } }
+@keyframes noteOut { to { opacity: 0; } }

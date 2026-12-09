@@ -1,0 +1,28 @@
+/* Footer wordmark: the lockup edge to edge, letters in mist, a pool of golden light clearing them. */
+.wordmark {
+  position: relative;
+  isolation: isolate;
+  padding-inline: clamp(12px, 1.6vw, 28px);
+  padding-top: 1.2vw; /* room for the wave to rise */
+  pointer-events: none;
+  user-select: none;
+}
+.svg { width: 100%; height: auto; overflow: visible; }
+.base path, .lit path { transform-box: fill-box; will-change: transform; }
+
+/* no stroke: the e is one self-overlapping outline, a stroke would draw its crossing */
+.lit { opacity: 0.96; }
+
+/* Warm haze behind the letters, following the same light (transform and opacity only). */
+.haze {
+  position: absolute; left: clamp(12px, 1.6vw, 28px); top: 1.2vw; z-index: -1;
+  width: 46vw; max-width: 760px; aspect-ratio: 1.6; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 201, 160, 0.22), rgba(201, 138, 75, 0.1) 45%, rgba(142, 230, 207, 0.04) 70%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* Reduced motion: lit and still. */
+.wordmark[data-static] .lit { opacity: 0.92; }
+.wordmark[data-static] .haze { display: none; }

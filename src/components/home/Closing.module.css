@@ -1,0 +1,62 @@
+/* Closing · golden hour on the dawn field. */
+.section { padding: 12px; background: var(--surface-page); text-align: center; }
+.panel {
+  --rise: 1;
+  --grain-o: 0.14;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  min-height: min(92svh, 900px);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(96px, 11vw, 168px) clamp(80px, 9vw, 140px);
+  background: linear-gradient(180deg, #F3F6F2 0%, #F6EEE3 62%, #F6E5D1 100%);
+}
+:global(html.motion) .panel { --rise: 0; }
+
+/* The sky: a low sun rising behind the line, and a band of mist lying over the horizon. */
+.sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sun {
+  position: absolute; left: 50%; top: 58%;
+  width: min(78vw, 980px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side,
+    rgba(255, 246, 232, 0.95) 0%, rgba(250, 222, 190, 0.85) 22%, rgba(242, 201, 160, 0.55) 44%,
+    rgba(238, 148, 67, 0.14) 70%, rgba(238, 148, 67, 0) 100%);
+  transform: translate(-50%, calc(-50% + (1 - var(--rise)) * 26%)) scale(calc(0.82 + var(--rise) * 0.18));
+  opacity: calc(0.35 + var(--rise) * 0.65);
+  will-change: transform, opacity;
+}
+.mist {
+  position: absolute; left: -10%; right: -10%; top: 46%; height: 64%;
+  background:
+    radial-gradient(55% 38% at 50% 42%, rgba(251, 252, 251, 0.75), rgba(251, 252, 251, 0) 100%),
+    linear-gradient(180deg, rgba(251, 252, 251, 0) 0%, rgba(251, 252, 251, 0.4) 40%, rgba(207, 227, 214, 0.45) 100%);
+  transform: translate3d(calc(var(--fx, 0) * -1.2vw), calc((1 - var(--rise)) * -6%), 0);
+}
+
+.inner { position: relative; display: grid; justify-items: center; gap: var(--space-5); }
+.title {
+  font-size: clamp(2.75rem, 1.5rem + 4.6vw, 6rem); line-height: 0.98;
+  letter-spacing: -0.05em; max-width: 16ch;
+}
+.title em { color: var(--teal); }
+.sub { max-width: 40ch; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-muted); }
+.cta { margin-top: var(--space-3); display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; }
+.reassure {
+  margin-top: var(--space-2);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
+  font-size: 14px; color: var(--ink-muted);
+}
+.reassure li { display: inline-flex; align-items: center; gap: 8px; }
+.reassure svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+:global(html.motion) .reassure:not([data-in]) svg { stroke-dashoffset: 1; }
+:global(html.motion) .reassure svg { transition: stroke-dashoffset 900ms var(--ease-clear) 500ms; }
+
+@media (max-width: 599px) {
+  .section { padding: 8px; }
+  .panel { min-height: 0; padding-block: 88px 72px; border-radius: 28px; }
+  .sun { width: 150vw; top: 54%; }
+  .title { font-size: clamp(2.5rem, 1.4rem + 5.6vw, 3.25rem); }
+  .cta { flex-direction: column; gap: 14px; }
+}

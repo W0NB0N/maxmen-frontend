@@ -1,0 +1,173 @@
+/* ---------------------------------------------------------------------------
+   Pill buttons. One treatment for every role, five colourways.
+   Anatomy: [fill (floods from the pointer)] [label] [chip with two arrows].
+   Hover: the fill floods from where the pointer came in, the label eases 2 px, the chip inverts
+   and grows, and its arrow travels out to the right while a twin travels in from the left.
+   A light magnetic pull on fine pointers ([data-magnetic]). Press settles to 0.97.
+   Touch: :active plays the flood. Reduced motion: the colour change stays, the travel goes.
+--------------------------------------------------------------------------- */
+.btn {
+  /* Fixed dark: the night theme flips --ink to light, but a button's dark parts must stay dark. */
+  --btn-ink: #0E2A2D;
+  --h: 54px;
+  --chip: calc(var(--h) - 12px);
+  --bg: var(--cta); --fg: var(--on-cta);          /* rest */
+  --fill: var(--btn-ink); --fill-fg: var(--bone);     /* hover */
+  --chip-bg: var(--btn-ink); --chip-fg: var(--cta);   /* chip at rest */
+  --chip-bg-h: var(--cta); --chip-fg-h: var(--btn-ink); /* chip on hover */
+  --line: transparent;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: var(--h);
+  padding: 0 6px 0 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: translate 500ms var(--ease-clear), scale var(--d-micro) var(--ease), color 380ms var(--ease-clear),
+    border-color 380ms var(--ease-clear), box-shadow 380ms var(--ease-clear);
+}
+.btn:active { scale: 0.97; }
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+
+/* The flood: a circle that grows from the pointer's entry point (--px/--py set by MotionRoot). */
+.fill {
+  position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--fill);
+  clip-path: circle(0% at var(--px, 50%) var(--py, 100%));
+  transition: clip-path 620ms var(--ease-clear);
+}
+.label { position: relative; display: inline-block; transition: translate 500ms var(--ease-clear); }
+.chip {
+  position: relative; flex: none; display: grid; place-items: center;
+  width: var(--chip); height: var(--chip); border-radius: 50%;
+  background: var(--chip-bg); color: var(--chip-fg);
+  overflow: hidden;
+  transition: background-color 420ms var(--ease-clear), color 420ms var(--ease-clear), scale 520ms var(--ease-clear);
+}
+.chip svg {
+  grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: translate 560ms var(--ease-clear);
+}
+.chip svg + svg { translate: -170% 0; }
+
+/* Hover / focus: one state, reachable both ways */
+@media (hover: hover) {
+  .btn:hover { color: var(--fill-fg); }
+  .btn:hover .fill { clip-path: circle(150% at var(--px, 50%) var(--py, 100%)); }
+  .btn:hover .label { translate: 2px 0; }
+  .btn:hover .chip { background: var(--chip-bg-h); color: var(--chip-fg-h); scale: 1.06; }
+  .btn:hover .chip svg { translate: 170% 0; }
+  .btn:hover .chip svg + svg { translate: 0 0; }
+}
+.btn:focus-visible { color: var(--fill-fg); outline-offset: 4px; }
+.btn:focus-visible .fill { clip-path: circle(150% at 50% 50%); }
+.btn:focus-visible .chip { background: var(--chip-bg-h); color: var(--chip-fg-h); }
+.btn:focus-visible .chip svg { translate: 170% 0; }
+.btn:focus-visible .chip svg + svg { translate: 0 0; }
+/* Touch: the press floods */
+@media (hover: none) {
+  .btn:active { color: var(--fill-fg); }
+  .btn:active .fill { clip-path: circle(150% at 50% 50%); transition-duration: 300ms; }
+  .btn:active .chip { background: var(--chip-bg-h); color: var(--chip-fg-h); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .label, .chip svg { translate: none !important; }
+  .chip svg + svg { visibility: hidden; }
+}
+
+/* Colourways ------------------------------------------------------------- */
+/* primary · Ember. The booking CTA on light grounds and photography. Floods Ink. */
+.primary { box-shadow: var(--cta-shadow); font-weight: 600; }
+@media (hover: hover) { .primary:hover { box-shadow: 0 16px 34px -16px rgba(14, 42, 45, 0.55); } }
+
+/* lume · Lume on Petrol / Night grounds. Floods Bone. */
+.lume {
+  --bg: var(--lume); --fg: var(--btn-ink);
+  --fill: var(--bone); --fill-fg: var(--btn-ink);
+  --chip-bg: var(--btn-ink); --chip-fg: var(--lume);
+  --chip-bg-h: var(--cta); --chip-fg-h: var(--btn-ink);
+  box-shadow: 0 14px 34px -16px rgba(142, 230, 207, 0.55);
+}
+/* ink · secondary emphasis on Bone. Floods Teal. */
+.ink {
+  --bg: var(--btn-ink); --fg: var(--bone);
+  --fill: var(--teal); --fill-fg: var(--bone);
+  --chip-bg: var(--lume); --chip-fg: var(--btn-ink);
+  --chip-bg-h: var(--bone); --chip-fg-h: var(--btn-ink);
+}
+/* glass · frosted Bone on photography. Floods Bone, label turns Ink. */
+.glass {
+  --bg: rgba(245, 247, 245, 0.14); --fg: var(--bone);
+  --fill: var(--bone); --fill-fg: var(--btn-ink);
+  --chip-bg: var(--bone); --chip-fg: var(--btn-ink);
+  --chip-bg-h: var(--cta); --chip-fg-h: var(--btn-ink);
+  --line: rgba(255, 255, 255, 0.38);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+}
+/* ghost · hairline on light grounds. Floods Ink. */
+.ghost {
+  --bg: transparent; --fg: var(--btn-ink);
+  --fill: var(--btn-ink); --fill-fg: var(--bone);
+  --chip-bg: var(--mist); --chip-fg: var(--btn-ink);
+  --chip-bg-h: var(--lume); --chip-fg-h: var(--btn-ink);
+  --line: var(--line-strong);
+}
+/* ghost on dark */
+.ghostLight {
+  --bg: transparent; --fg: var(--bone);
+  --fill: var(--bone); --fill-fg: var(--btn-ink);
+  --chip-bg: rgba(255, 255, 255, 0.12); --chip-fg: var(--bone);
+  --chip-bg-h: var(--btn-ink); --chip-fg-h: var(--lume);
+  --line: rgba(245, 247, 245, 0.4);
+}
+
+/* Sizes */
+.sm { --h: 42px; padding-left: 18px; gap: 10px; font-size: 14px; }
+.sm .chip svg { width: 15px; height: 15px; }
+.lg { --h: 62px; padding-left: 30px; gap: 18px; font-size: 17px; }
+.block { width: 100%; }
+.noChip { padding-right: 26px; justify-content: center; }
+.sm.noChip { padding-right: 18px; }
+
+/* Legacy alias: older sections still pass "secondary" and "light". */
+.secondary { composes: ghost; }
+.light { composes: primary; }
+
+/* Text link: underline at rest that redraws on hover (inline links, utility actions). */
+.link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 16px; font-weight: 560; color: var(--btn-ink);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 10px) / 100% 1px;
+  transition: background-size var(--d-entrance) var(--ease), color var(--d-standard) var(--ease);
+}
+.link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate 400ms var(--ease-clear); }
+@media (hover: hover) {
+  .link:hover { color: var(--teal); animation: redraw var(--d-progress) var(--ease); }
+  .link:hover svg { translate: 4px 0; }
+}
+@keyframes redraw {
+  0% { background-size: 100% 1px; background-position: 100% calc(100% - 10px); }
+  45% { background-size: 0% 1px; background-position: 100% calc(100% - 10px); }
+  46% { background-position: 0 calc(100% - 10px); }
+  100% { background-size: 100% 1px; background-position: 0 calc(100% - 10px); }
+}
+
+/* Legacy: sections that still render a bare arrow icon inside .btn */
+.arrow { flex: none; }

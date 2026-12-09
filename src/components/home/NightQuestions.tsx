@@ -1,0 +1,185 @@
+"use client";
+// Section 2 · The questions you ask at 2 a.m.
+// A private search field types his questions; each one submits and rises into a history that
+// recedes in depth, while the clock moves later into the night. Scrolling is time passing.
+// Then the history dissolves and the answer settles: "You're not the only one asking."
+//
+// Static first: the server HTML is the complete, readable version (all questions + the answer).
+// After hydration, if motion is allowed, the section switches to a sticky scroll scene (data-live).
+// Atmosphere ("fog lifting"): a night light field that follows the pointer, grain, a frosted search
+// field. At the answer a band of mist passes through the room and clears, leaving a low dawn glow.
+import { useEffect, useRef, useState } from "react";
+import { night } from "@/content/site";
+import { nightCopy } from "@/content/sections-a";
+import { Field } from "@/components/atmosphere/Field";
+import { Glyph } from "@/components/atmosphere/Glyph";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import styles from "./NightQuestions.module.css";
+
+const N = night.queries.length;
+const TYPE_END = 0.7; // share of the scroll spent on questions
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t: number) => 1 - Math.pow(1 - t, 3); // decelerate, like the brand curve
+
+function ClockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className={styles.glyphSm} aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+export function NightQuestions() {
+  const root = useRef<HTMLElement>(null);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("motion")) return;
+    setLive(true);
+  }, []);
+
+  useEffect(() => {
+    if (!live) return;
+    const el = root.current!;
+    const q = <T extends Element>(s: string) => el.querySelector<T>(s)!;
+    const typed = q<HTMLSpanElement>("[data-typed]");
+    const time = q<HTMLSpanElement>("[data-time]");
+    const field = q<HTMLDivElement>("[data-field]");
+    const scene = q<HTMLDivElement>("[data-scene]");
+    const title = q<HTMLHeadingElement>("[data-title]");
+    const answer = q<HTMLDivElement>("[data-answer]");
+    const figure = q<HTMLDivElement>("[data-figure]");
+    const veil = q<HTMLSpanElement>("[data-veil]");
+    const glow = q<HTMLSpanElement>("[data-glow]");
+    const items = Array.from(el.querySelectorAll<HTMLLIElement>("[data-item]"));
+    const ROW = () => (window.innerWidth < 768 ? 46 : 56);
+
+    let last = -1;
+    const render = (p: number) => {
+      if (Math.abs(p - last) < 0.0004) return;
+      last = p;
+      const seg = TYPE_END / N;
+      const i = Math.min(N, Math.floor(p / seg));
+      const local = i < N ? (p - i * seg) / seg : 1;
+      const typing = clamp(local / 0.6);
+      const commit = i < N ? ease(clamp((local - 0.7) / 0.3)) : 0;
+
+      // Field: type the current question, then hand it to the history as it rises.
+      if (i < N) {
+        const text = night.queries[i].q;
+        typed.textContent = commit > 0 ? "" : text.slice(0, Math.round(text.length * typing));
+        time.textContent = night.queries[i].t;
+        field.dataset.state = commit > 0 ? "sent" : typing >= 1 ? "full" : typing > 0 ? "typing" : "empty";
+      } else {
+        typed.textContent = "";
+        time.textContent = night.queries[N - 1].t;
+        field.dataset.state = "empty";
+      }
+
+      // History: committed questions stack upward and recede (fade, blur, scale), never past the
+      // room between the title and the field (short screens show fewer rows).
+      const row = ROW();
+      const room = field.getBoundingClientRect().top - title.getBoundingClientRect().bottom - 24;
+      const maxRows = Math.max(1, room / row);
+      items.forEach((li, k) => {
+        let h: number | null = null; // depth: 0 = newest, sitting just above the field
+        if (k < i) h = i - 1 - k + commit;
+        else if (k === i && commit > 0) h = commit - 1;
+        if (h === null) { li.style.opacity = "0"; return; }
+        const d = Math.max(0, h);
+        const fit = clamp(maxRows - (h + 1) + 0.5); // fades the row that would reach the title
+        li.style.opacity = String(h < 0 ? clamp(1 + h * 0.4 + commit) : clamp(1 - d * 0.19) * fit);
+        li.style.transform = `translate3d(0, ${-(h + 1) * row}px, 0) scale(${1 - d * 0.028})`;
+        li.style.filter = d > 0.05 ? `blur(${(d * 0.7).toFixed(2)}px)` : "none";
+      });
+
+      // Resolution: the night dissolves, the answer settles, then the figure.
+      const r = ease(clamp((p - 0.74) / 0.12));
+      scene.style.opacity = String(1 - r);
+      scene.style.transform = `translate3d(0, ${-28 * r}px, 0)`;
+      scene.style.filter = r > 0.01 ? `blur(${(r * 8).toFixed(2)}px)` : "none";
+      title.style.opacity = String(1 - r);
+      // Mist passes through: it thickens as the night dissolves and thins as the answer clears.
+      const v = clamp((p - 0.72) / 0.2);
+      veil.style.opacity = String(Math.sin(Math.PI * v) * 0.9);
+      veil.style.transform = `translate3d(0, ${(1 - v) * 18}%, 0)`;
+      const a = ease(clamp((p - 0.8) / 0.1));
+      answer.style.opacity = String(a);
+      answer.style.transform = `translate3d(0, ${16 * (1 - a)}px, 0)`;
+      answer.style.filter = a < 0.995 ? `blur(${((1 - a) * 12).toFixed(2)}px)` : "none";
+      glow.style.opacity = String(a);
+      const f = ease(clamp((p - 0.87) / 0.09));
+      figure.style.opacity = String(f);
+      figure.style.transform = `translate3d(0, ${12 * (1 - f)}px, 0)`;
+    };
+
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => render(self.progress),
+      onRefresh: (self) => render(self.progress),
+    });
+    render(st.progress);
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh, { once: true });
+    return () => { st.kill(); window.removeEventListener("load", refresh); gsap.set([scene, title, answer, figure, veil, glow, ...items], { clearProps: "all" }); };
+  }, [live]);
+
+  return (
+    <section ref={root} className={styles.section} data-theme="night" data-live={live || undefined} aria-labelledby="night-title">
+      <div className={styles.stage}>
+        <Field tone="night" />
+        <span className={styles.glow} data-glow aria-hidden="true" />
+        <span className={styles.topfade} aria-hidden="true" />
+        <span className={styles.bottomfade} aria-hidden="true" />
+        <span className={styles.veil} data-veil aria-hidden="true" />
+        <h2 id="night-title" className={`heading ${styles.title}`} data-title>
+          {night.title.before} <em>{night.title.em}</em>
+        </h2>
+
+        <div className={styles.scene} data-scene>
+          <ol className={styles.history} aria-label="Questions men search for, late at night">
+            {night.queries.map((item) => (
+              <li key={item.q} className={styles.item} data-item>
+                <ClockIcon />
+                <span className={styles.q}>{item.q}</span>
+                <span className={styles.t}>{item.t}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className={styles.field} data-field data-state="empty" aria-hidden="true">
+            <Glyph name="find" tone="night" size={44} draw={false} className={styles.lens} />
+            <span className={styles.input}>
+              <span data-typed />
+              <span className={styles.caret} />
+              <span className={styles.placeholder}>{night.field}</span>
+            </span>
+            <span className={styles.time}><span className={styles.note}>{nightCopy.fieldNote}</span><span data-time>{night.queries[0].t}</span></span>
+          </div>
+        </div>
+
+        <div className={styles.resolve}>
+          <div className={styles.answer} data-answer>
+            <p className={`display ${styles.answerLine}`}>
+              {night.answer.before} <em>{night.answer.em}</em>
+            </p>
+          </div>
+          <div className={`glass-dark ${styles.figure}`} data-figure>
+          <p className={styles.figureLine}>
+            <span className={styles.value}>{night.figure.value}</span>{" "}
+            {nightCopy.figureText}
+            <sup className={styles.ref}>1</sup>
+          </p>
+          <p className={styles.source}>
+            <sup>1</sup> {nightCopy.figureSource}
+          </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

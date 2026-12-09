@@ -1,0 +1,240 @@
+/* How it works · the lifeline.
+   Three layouts from one markup:
+   1. Vertical lifeline (default; phones, tablets, touch desktops). Line down the left.
+   2. Static grid, 4 across (≥ 1024 fine pointer without motion): every station shown, line drawn.
+   3. Pinned horizontal track (≥ 1024 fine pointer with html.motion), driven by Lifeline.tsx.
+   Hidden "fog" states only exist under html.motion. */
+
+.root {
+  position: relative; isolation: isolate; overflow-x: clip;
+  background: var(--surface-page);
+  padding-block: var(--space-9);
+}
+@media (min-width: 1024px) { .root { padding-block: var(--space-10); } }
+
+.stage { position: relative; z-index: 1; }
+/* Soft hand-over to the flat Bone sections around the light field. */
+.fadeTop, .fadeBottom { position: absolute; left: 0; right: 0; z-index: 0; height: clamp(90px, 14vh, 160px); pointer-events: none; }
+.fadeTop { top: 0; background: linear-gradient(180deg, var(--surface-page), color-mix(in oklab, var(--surface-page) 0%, transparent)); }
+.fadeBottom { bottom: 0; background: linear-gradient(0deg, var(--surface-page), color-mix(in oklab, var(--surface-page) 0%, transparent)); }
+.track {
+  position: relative;
+  width: 100%; max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto; padding-inline: var(--gutter);
+}
+
+/* Intro ---------------------------------------------------------------------------------------- */
+.intro { max-width: 760px; margin-bottom: clamp(48px, 9vw, 96px); }
+.title { font-size: var(--t-heading); max-width: 12ch; }
+.lead { margin-top: 20px; max-width: 38ch; font-size: var(--t-lead); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-muted); }
+
+/* The SVG line exists only on the track. */
+.line { display: none; position: absolute; left: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.dots { fill: none; stroke: rgba(14, 42, 45, 0.3); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 0.01 9; }
+.glow { fill: none; stroke: #8EE6CF; stroke-opacity: 0.4; stroke-width: 7; stroke-linecap: round; }
+.ink { fill: none; stroke-width: 1.75; stroke-linecap: round; }
+.head { opacity: 0; transition: opacity 400ms var(--ease); }
+.core { fill: var(--teal); }
+.halo { transform-box: fill-box; transform-origin: center; animation: breathe 3.2s var(--ease-in-out) infinite; }
+@keyframes breathe { 50% { scale: 1.35; opacity: 0.7; } }
+
+/* Stations: vertical lifeline (default) ------------------------------------------------------------ */
+.stations { list-style: none; padding: 0; }
+.station {
+  --rail: 24px; --nt: 10px; /* rail column, node centre from the top of the station */
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-areas: "node copy" ". visual";
+  column-gap: 18px;
+  padding-bottom: 56px;
+  border-radius: 32px;
+}
+.station:focus-visible { outline: 2px solid var(--focus); outline-offset: 12px; }
+
+.node {
+  grid-area: node; justify-self: center; align-self: start;
+  position: relative; z-index: 2;
+  width: 14px; height: 14px; margin-top: calc(var(--nt) - 7px); border-radius: 50%;
+  background: var(--teal);
+  box-shadow: inset 0 0 0 1.5px var(--teal), 0 0 0 6px rgba(142, 230, 207, 0.35);
+  transition: background-color 700ms var(--ease-clear), box-shadow 900ms var(--ease-clear);
+}
+.node::after { /* the active station breathes */
+  content: ""; position: absolute; inset: -1px; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--teal); opacity: 0; pointer-events: none;
+}
+.station[data-active] .node::after { animation: ring 2.8s var(--ease) infinite; }
+@keyframes ring { 0% { opacity: 0.5; scale: 1; } 80%, 100% { opacity: 0; scale: 2.6; } }
+
+/* The rail: dotted ahead, a solid teal fill that draws through each segment (node → next node). */
+.seg {
+  position: absolute; z-index: 1;
+  left: calc(var(--rail) / 2 - 0.75px); top: var(--nt); width: 1.5px; height: 100%;
+  background: radial-gradient(circle, rgba(14, 42, 45, 0.32) 0.8px, transparent 1.1px) center top / 1.5px 8px repeat-y;
+}
+.seg i { position: absolute; inset: 0; background: linear-gradient(180deg, var(--teal), color-mix(in oklab, var(--teal) 80%, var(--lume))); transform-origin: top; border-radius: 1px; }
+
+.copy { grid-area: copy; }
+.num { display: block; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: var(--teal); font-variant-numeric: tabular-nums; }
+.stTitle { margin-top: 6px; font-size: clamp(1.375rem, 1.15rem + 0.55vw, 1.625rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.15; }
+.stText { margin-top: 8px; max-width: 34ch; font-size: 16px; line-height: 1.55; color: var(--ink-muted); }
+
+.visual { grid-area: visual; position: relative; margin-top: 22px; aspect-ratio: 5 / 4; width: 100%; }
+.visual::after { /* fog over a station the line hasn't reached yet */
+  content: ""; position: absolute; inset: -1px; z-index: 7; border-radius: var(--r-card); pointer-events: none;
+  background: radial-gradient(110% 90% at 50% 40%, rgba(245, 247, 245, 0.62), rgba(245, 247, 245, 0.94));
+  opacity: 0;
+  transition: opacity 1300ms var(--ease-clear);
+}
+.station[data-kind="time"] .visual, .station[data-kind="doctor"] .visual { aspect-ratio: 4 / 4.4; }
+
+@media (min-width: 768px) {
+  .station {
+    grid-template-columns: var(--rail) minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas: "node copy visual";
+    column-gap: 32px;
+    padding-bottom: 72px;
+  }
+  .visual { margin-top: 0; }
+  .station[data-kind="time"] .visual, .station[data-kind="doctor"] .visual { aspect-ratio: 5 / 4; }
+}
+
+/* End: the line arrives in the light, and the one booking CTA ------------------------------------ */
+.end {
+  --rail: 24px; --nt: 10px;
+  position: relative;
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: 18px;
+}
+@media (min-width: 768px) { .end { column-gap: 32px; } }
+.sun { display: none; }
+.endNode {
+  grid-column: 1; justify-self: center; align-self: start; position: relative; z-index: 2;
+  width: 22px; height: 22px; margin-top: calc(var(--nt) - 11px); border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fde8d4 0%, var(--cta) 55%, var(--sun) 100%);
+  box-shadow: 0 0 0 8px rgba(242, 201, 160, 0.35), 0 0 36px 10px rgba(238, 148, 67, 0.25);
+}
+.endCopy { grid-column: 2; }
+.endTitle { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem); font-weight: 300; letter-spacing: -0.04em; line-height: 1.08; max-width: 18ch; }
+.endText { margin-top: 10px; max-width: 36ch; font-size: 16px; line-height: 1.55; color: var(--ink-muted); }
+.cta { margin-top: 26px; }
+
+/* Progress indicator: track only */
+.progress { display: none; }
+
+/* Clear-in (motion only) ----------------------------------------------------------------------- */
+:global(html.motion) .visual { transition: opacity 1100ms var(--ease-clear), translate 1200ms var(--ease-clear), scale 1200ms var(--ease-clear); }
+:global(html.motion) .copy { transition: opacity 1000ms var(--ease-clear) 120ms, translate 1100ms var(--ease-clear) 120ms, filter 1000ms var(--ease-clear) 120ms; }
+:global(html.motion) .endCopy { transition: opacity 1000ms var(--ease-clear) 200ms, translate 1100ms var(--ease-clear) 200ms, filter 1000ms var(--ease-clear) 200ms; }
+:global(html.motion) .endNode { transition: scale 1200ms var(--ease-clear), opacity 800ms var(--ease-clear); }
+
+:global(html.motion) .station:not([data-on]) .visual { opacity: 0.75; translate: 0 18px; scale: 0.965; }
+:global(html.motion) .station:not([data-on]) .visual::after { opacity: 1; }
+:global(html.motion) .station:not([data-on]) .copy { opacity: 0.22; translate: 0 12px; filter: blur(6px); }
+:global(html.motion) .station:not([data-on]) .node { background: var(--surface-page); box-shadow: inset 0 0 0 1.5px rgba(14, 42, 45, 0.26), 0 0 0 6px rgba(142, 230, 207, 0); }
+:global(html.motion) .end:not([data-on]) .endCopy { opacity: 0.2; translate: 0 12px; filter: blur(6px); }
+:global(html.motion) .end:not([data-on]) .endNode { scale: 0.4; opacity: 0.4; }
+
+/* ---------------------------------------------------------------------------------------------- */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* 2 · Static grid (no motion / no JS): four across, the line drawn through each row. */
+  :global(html:not(.motion)) .intro { margin-bottom: 72px; }
+  :global(html:not(.motion)) .stations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 72px; }
+  :global(html:not(.motion)) .station {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "visual" "node" "copy";
+    row-gap: 22px; padding: 0 28px 0 0;
+  }
+  :global(html:not(.motion)) .visual { aspect-ratio: 6 / 5; }
+  :global(html:not(.motion)) .station[data-kind] .visual { aspect-ratio: 6 / 5; }
+  :global(html:not(.motion)) .node { justify-self: start; margin: 0; align-self: center; }
+  :global(html:not(.motion)) .seg { grid-area: node; position: relative; align-self: center; left: 0; top: 0; width: calc(100% + 28px); height: 1.5px; }
+  :global(html:not(.motion)) .station:nth-child(4n) .seg { width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); mask-image: linear-gradient(90deg, #000 40%, transparent); }
+  :global(html:not(.motion)) .station:last-child .seg { display: none; }
+  :global(html:not(.motion)) .end { margin-top: 80px; grid-template-columns: 22px minmax(0, 1fr); }
+
+  /* 3 · Pinned horizontal track */
+  :global(html.motion) .root { height: 100vh; padding: 0; }
+  :global(html.motion) .stage { height: 100%; overflow: clip; }
+  :global(html.motion) .track {
+    --vis: clamp(220px, 42vh, 400px);
+    --node: clamp(72px, 10vh, 96px);
+    --gap: clamp(56px, 6vw, 112px);
+    display: flex; align-items: flex-start;
+    width: max-content; max-width: none; height: 100%; margin: 0;
+    padding: calc(var(--nav-h) + clamp(24px, 6vh, 64px)) 0 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    will-change: transform;
+  }
+  :global(html.motion) .intro {
+    display: grid; grid-template-rows: var(--vis) var(--node) auto;
+    width: clamp(380px, 33vw, 500px); max-width: none; margin: 0 var(--gap) 0 0;
+  }
+  :global(html.motion) .title { align-self: end; max-width: 11ch; font-size: clamp(2.75rem, 1.1rem + 3.3vw, 4.375rem); }
+  :global(html.motion) .lead { grid-row: 3; margin-top: 0; max-width: 32ch; font-size: 17px; line-height: 1.55; }
+  :global(html.motion) .line { display: block; }
+  :global(html.motion) .stations { display: flex; gap: var(--gap); }
+  :global(html.motion) .station {
+    --w: clamp(300px, 25vw, 370px);
+    position: relative; z-index: 1;
+    width: var(--w);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--vis) var(--node) auto;
+    grid-template-areas: "visual" "node" "copy";
+    padding: 0; column-gap: 0;
+  }
+  :global(html.motion) .station[data-kind="time"], :global(html.motion) .station[data-kind="doctor"] { --w: clamp(250px, 19vw, 290px); }
+  :global(html.motion) .station[data-kind="ongoing"] { --w: clamp(340px, 29vw, 430px); }
+  :global(html.motion) .visual,
+  :global(html.motion) .station[data-kind] .visual { margin: 0; height: 100%; aspect-ratio: auto; }
+  :global(html.motion) .node { justify-self: start; align-self: center; margin: 0; }
+  :global(html.motion) .seg { display: none; }
+  :global(html.motion) .copy { padding-right: 8px; }
+  :global(html.motion) .stText { font-size: 15.5px; max-width: 32ch; }
+
+  :global(html.motion) .end {
+    width: max(520px, 52vw);
+    margin-left: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--vis) var(--node) auto;
+  }
+  :global(html.motion) .endNode { grid-row: 2; justify-self: start; align-self: center; margin: 0; }
+  :global(html.motion) .endCopy { grid-column: 1; grid-row: 3; max-width: 520px; }
+  :global(html.motion) .sun {
+    display: block; position: absolute; z-index: -1; pointer-events: none;
+    width: 78vh; aspect-ratio: 1; left: calc(11px - 39vh); top: calc(var(--vis) + var(--node) / 2 - 39vh);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(242, 201, 160, 0.7) 0%, rgba(246, 229, 209, 0.55) 30%, rgba(142, 230, 207, 0.18) 62%, transparent 100%);
+    opacity: 0; scale: 0.7;
+    transition: opacity 1600ms var(--ease-clear), scale 1800ms var(--ease-clear);
+  }
+  :global(html.motion) .end[data-on] .sun { opacity: 1; scale: 1; }
+
+  :global(html.motion) .progress {
+    display: block; position: absolute; left: 0; right: 0; bottom: clamp(20px, 4.5vh, 44px); z-index: 3; pointer-events: none;
+  }
+}
+
+.progress { transition: opacity 600ms var(--ease-clear), translate 700ms var(--ease-clear); }
+.root[data-arrived] .progress { opacity: 0; translate: 0 8px; }
+.progressIn {
+  max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter);
+  display: flex; align-items: center; gap: 16px;
+}
+.count { display: inline-flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.count b { font-family: var(--f-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
+.count span { font-size: 13px; color: var(--ink-muted); }
+.labels { position: relative; display: block; height: 20px; min-width: 220px; }
+.labels span {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  font-size: 14px; line-height: 20px; color: var(--ink);
+  opacity: 0; translate: 0 6px; filter: blur(4px);
+  transition: opacity 500ms var(--ease-clear), translate 600ms var(--ease-clear), filter 500ms var(--ease-clear);
+}
+.labels span[data-on] { opacity: 1; translate: none; filter: none; }
+.mini { position: relative; margin-left: auto; width: clamp(160px, 16vw, 240px); height: 1px; background: rgba(14, 42, 45, 0.16); }
+.miniFill { position: absolute; inset: 0; background: var(--teal); transform-origin: left center; scale: 0 1; }
+.mini b {
+  position: absolute; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+  background: var(--surface-page); box-shadow: inset 0 0 0 1px rgba(14, 42, 45, 0.32);
+  transition: background-color 400ms var(--ease), box-shadow 400ms var(--ease);
+}
+.mini b[data-on] { background: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }

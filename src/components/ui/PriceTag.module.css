@@ -1,0 +1,9 @@
+.row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.tag { display: inline-grid; gap: 2px; line-height: 1.15; color: var(--ink); text-align: left; }
+.nums { display: inline-flex; align-items: baseline; gap: 8px; }
+.nums s { font-size: 15px; color: var(--ink-muted); text-decoration-thickness: 1.5px; text-decoration-color: currentColor; }
+.nums b { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.tag small { font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: var(--teal); }
+.light { color: #F5F7F5; }
+.light .nums s { color: rgba(245, 247, 245, 0.7); }
+.light small { color: var(--lume); }

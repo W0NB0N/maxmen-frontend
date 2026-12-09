@@ -1,0 +1,199 @@
+.section {
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-page);
+  padding-block: var(--space-9);
+  overflow-x: clip;
+}
+@media (min-width: 1024px) { .section { padding-block: var(--space-10); } }
+
+/* The light field fades out at both ends so the section meets its neighbours without an edge. */
+.field { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+
+.head { display: grid; gap: var(--space-5); justify-items: center; text-align: center; margin-bottom: var(--space-7); }
+.title { font-size: var(--t-heading); max-width: 16ch; }
+.intro { max-width: 40ch; }
+
+/* ---- The panel: mist with two orbs of light (cool Lume behind the phone, a little dawn low right),
+   a hairline light edge from the top left and grain. The orbs lean toward the pointer. ---------- */
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(620px, 62vw, 780px);
+  border-radius: var(--r-panel);
+  display: grid; justify-items: center; align-items: start;
+  padding-top: clamp(40px, 5vw, 72px);
+  background: linear-gradient(170deg in oklab, #F9FBFA 0%, #EEF3F1 55%, #E9F0ED 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(14, 42, 45, 0.05), var(--shadow-soft);
+}
+.orb {
+  position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  transition: opacity 1600ms var(--ease-clear), scale 1800ms var(--ease-clear);
+}
+.orbA {
+  width: min(980px, 110%); aspect-ratio: 1; left: 50%; top: 58%;
+  translate: calc(-50% + var(--fx, 0) * 18px) calc(-50% + var(--fy, 0) * 14px);
+  background: radial-gradient(closest-side, rgba(142, 230, 207, 0.62) 0%, rgba(142, 230, 207, 0.4) 28%,
+    rgba(207, 224, 228, 0.22) 55%, rgba(207, 224, 228, 0.06) 78%, transparent 100%);
+}
+.orbB {
+  width: min(620px, 70%); aspect-ratio: 1; right: -12%; bottom: -34%;
+  translate: calc(var(--fx, 0) * -22px) calc(var(--fy, 0) * -16px);
+  background: radial-gradient(closest-side, rgba(242, 201, 160, 0.6) 0%, rgba(246, 229, 209, 0.35) 40%, transparent 100%);
+}
+.panelGrain {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+  background-image: var(--grain); background-size: 180px; opacity: 0.14; mix-blend-mode: overlay;
+}
+html.motion .panel:not([data-seen]) .orb { opacity: 0; scale: 0.82; }
+
+/* ---- The phone ----------------------------------------------------------------------- */
+.device {
+  --w: clamp(280px, 30vw, 380px);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 71.5 / 147.6;
+  border-radius: calc(var(--w) * 0.175);
+  padding: calc(var(--w) * 0.012);
+  background: linear-gradient(90deg, #a9b3b1 0%, #66716f 2%, #2e3837 6%, #1d2526 50%, #2e3837 94%, #78827f 98%, #b2bbb9 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 2px 1px rgba(255, 255, 255, 0.3),
+    0 40px 60px -40px rgba(14, 42, 45, 0.45), 0 90px 120px -60px rgba(11, 110, 104, 0.35);
+  transition: translate 1300ms var(--ease-clear), opacity 900ms var(--ease-clear);
+}
+html.motion .panel:not([data-seen]) .device { translate: 0 70px; opacity: 0; }
+.btn { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #8a9493, #2f3737); }
+.action { left: -2px; top: 18%; height: 5%; }
+.volUp { left: -2px; top: 27%; height: 9%; }
+.volDown { left: -2px; top: 38%; height: 9%; }
+.power { right: -2px; top: 30%; height: 14%; background: linear-gradient(270deg, #8a9493, #2f3737); }
+.bezel { height: 100%; border-radius: calc(var(--w) * 0.163); padding: calc(var(--w) * 0.026); background: #030505; }
+.screen {
+  position: relative; isolation: isolate; height: 100%; overflow: hidden;
+  border-radius: calc(var(--w) * 0.137);
+  container-type: inline-size;
+  color: var(--ink);
+  background: linear-gradient(180deg in oklab, #E6F2EE 0%, #F1F6F4 50%, #F6F8F7 100%);
+}
+.glow, .glowWarm { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.glow {
+  left: 50%; top: 30cqw; width: 150cqw; aspect-ratio: 1; translate: -50% -20%;
+  background: radial-gradient(closest-side, rgba(142, 230, 207, 0.75) 0%, rgba(142, 230, 207, 0.45) 25%, rgba(142, 230, 207, 0.18) 50%, rgba(142, 230, 207, 0.05) 72%, transparent 90%);
+}
+.glowWarm {
+  right: -40cqw; top: 120cqw; width: 110cqw; aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(242, 201, 160, 0.5), rgba(246, 229, 209, 0.2) 55%, transparent);
+}
+.screenGrain {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background-image: var(--grain); background-size: 140px; opacity: 0.12; mix-blend-mode: overlay;
+}
+.island { position: absolute; top: 3.2cqw; left: 50%; translate: -50% 0; width: 31cqw; height: 9cqw; border-radius: 99px; background: #000; z-index: 2; }
+.status { position: absolute; top: 4.6cqw; left: 9cqw; right: 7cqw; display: flex; justify-content: space-between; align-items: center; font-size: 4.6cqw; font-weight: 600; }
+.statusIcons { display: inline-flex; align-items: center; gap: 2cqw; }
+.statusIcons svg { height: 3.4cqw; fill: var(--ink); }
+.battery { position: relative; width: 8cqw; height: 3.8cqw; border-radius: 1.2cqw; border: 1px solid rgba(14, 42, 45, 0.5); padding: 0.5cqw; }
+.battery i { display: block; width: 74%; height: 100%; border-radius: 0.6cqw; background: var(--ink); }
+
+/* Rings around the week: frosted planes, each with a hairline light edge from the top left. */
+.rings { position: absolute; left: 50%; top: 22cqw; width: 78cqw; aspect-ratio: 1; translate: -50% 0; display: grid; place-items: center; }
+.ring3, .ring2, .ring1 { position: absolute; border-radius: 50%; }
+.ring3 {
+  inset: 0;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.5) 100%);
+  box-shadow: inset 0.6cqw 0.6cqw 0 -0.2cqw rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+.ring2 {
+  inset: 13%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12));
+  box-shadow: inset 0.5cqw 0.5cqw 0 -0.15cqw #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 3cqw 8cqw -4cqw rgba(11, 110, 104, 0.3);
+}
+.ring1 {
+  inset: 28%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+  box-shadow: inset 0.5cqw 0.5cqw 0 -0.1cqw #fff, 0 4cqw 9cqw -4cqw rgba(11, 110, 104, 0.4);
+}
+html.motion .panel:not([data-seen]) .ring3, html.motion .panel:not([data-seen]) .ring2 { scale: 0.86; opacity: 0; }
+.ring3, .ring2 { transition: scale 1300ms var(--ease-clear) 350ms, opacity 1000ms var(--ease-clear) 350ms; }
+.ring2 { transition-delay: 250ms; }
+.arc { position: absolute; inset: 9%; width: 82%; height: 82%; overflow: visible; }
+.arc text { font-family: var(--f-sans); font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em; fill: rgba(11, 110, 104, 0.7); }
+.core { position: relative; display: grid; place-items: center; width: 16cqw; aspect-ratio: 1; }
+.core svg { width: 100%; fill: var(--teal); }
+
+/* Plan track: started · this week · ongoing */
+.track { position: absolute; left: 9cqw; right: 9cqw; top: 104cqw; display: grid; gap: 3cqw; }
+.rail { position: relative; height: 1.6cqw; border-radius: 2cqw; background: rgba(14, 42, 45, 0.08); }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: inherit; background: linear-gradient(90deg, rgba(142, 230, 207, 0.6), var(--teal)); }
+.knob {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 7cqw; height: 7cqw; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #f2fbf8 60%, #dff3ec 100%);
+  box-shadow: 0 1cqw 3cqw -1cqw rgba(14, 42, 45, 0.4), 0 0 0 1.4cqw rgba(142, 230, 207, 0.28);
+  transition: left 1300ms var(--ease-clear) 600ms;
+}
+.fill { transition: width 1300ms var(--ease-clear) 600ms; }
+html.motion .panel:not([data-seen]) .knob { left: 6%; }
+html.motion .panel:not([data-seen]) .fill { width: 6%; }
+.labels { display: flex; justify-content: space-between; font-size: 3.4cqw; font-weight: 500; color: rgba(14, 42, 45, 0.55); }
+.labels span:nth-child(2) { color: var(--teal); font-weight: 600; }
+.line { position: absolute; left: 10cqw; right: 10cqw; top: 120cqw; text-align: center; font-size: 4.2cqw; line-height: 1.4; color: var(--ink); }
+
+/* Three glyph tiles: sleep, food, check-in */
+.tiles { position: absolute; left: 5cqw; right: 5cqw; top: 141cqw; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.tiles > span { display: grid; justify-items: center; gap: 1cqw; }
+.tileGlyph { --s: 15cqw !important; margin-bottom: 1cqw; }
+.tiles b { font-size: 4.2cqw; font-weight: 600; letter-spacing: -0.01em; }
+.tiles small { font-size: 3.4cqw; font-weight: 500; color: var(--ink-muted); }
+.home { position: absolute; bottom: 2.4cqw; left: 50%; translate: -50% 0; width: 34cqw; height: 1.4cqw; border-radius: 1cqw; background: rgba(14, 42, 45, 0.85); z-index: 4; }
+
+/* ---- Glass notes floating off the phone ------------------------------------------------ */
+.float {
+  position: absolute; z-index: 3;
+  display: grid; gap: 10px;
+  width: min(400px, 40%);
+  padding: 16px 20px 20px 16px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+  -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(14, 42, 45, 0.04), 0 24px 50px -24px rgba(14, 42, 45, 0.3);
+  transition: translate 1200ms var(--ease-clear) 450ms, opacity 1000ms var(--ease-clear) 450ms, filter 1100ms var(--ease-clear) 450ms;
+}
+.floatL { left: 4%; top: 46%; }
+.floatR { right: 4%; top: 20%; transition-delay: 650ms; }
+html.motion .panel:not([data-seen]) .floatL { translate: -24px 16px; opacity: 0; filter: blur(10px); }
+html.motion .panel:not([data-seen]) .floatR { translate: 24px 16px; opacity: 0; filter: blur(10px); }
+@media (min-width: 1200px) { .floatL { left: 8%; } .floatR { right: 8%; } }
+.fHead { display: flex; align-items: center; gap: 12px; }
+.fHead b { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+.badge {
+  margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 8px; border-radius: 99px; background: rgba(11, 110, 104, 0.1); color: var(--teal);
+  font-size: 12px; font-weight: 600;
+}
+.badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+.fText { font-size: 16px; line-height: 1.5; color: var(--ink); padding-left: 52px; }
+.tags { display: flex; gap: 8px; padding-left: 52px; }
+.tags em { font-style: normal; padding: 4px 11px; border-radius: 99px; background: rgba(14, 42, 45, 0.05); box-shadow: inset 0 0 0 1px rgba(14, 42, 45, 0.06); font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+
+/* Phone: notes sit over the phone's lower half, stacked and narrower. */
+@media (max-width: 767px) {
+  .panel { height: 700px; border-radius: var(--r-card); }
+  .float { width: auto; left: 12px; right: 12px; padding: 12px 14px; gap: 6px; }
+  .floatR { top: auto; bottom: 168px; }
+  .floatL { top: auto; bottom: 16px; }
+  .fHead b { font-size: 15px; }
+  .fText { font-size: 14px; padding-left: 0; }
+  .tags { padding-left: 0; }
+}
+
+/* ---- The three promises, beneath ------------------------------------------------------- */
+.points { margin-top: var(--space-8); display: grid; gap: var(--space-6); }
+@media (min-width: 768px) { .points { grid-template-columns: repeat(3, 1fr); gap: var(--space-7); } }
+.points li { display: grid; gap: 8px; align-content: start; }
+.points li > span:first-child { margin: 0 0 10px -6px; }
+.points h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.points p { font-size: 16px; line-height: 1.55; color: var(--ink-muted); max-width: 34ch; }

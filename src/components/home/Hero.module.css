@@ -1,0 +1,112 @@
+.hero {
+  --exit: 0;
+  position: relative;
+  min-height: max(660px, 100svh);
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--night);
+  color: var(--bone);
+}
+
+/* Photograph: drifts against the pointer (depth), fog mask set here (custom shape). */
+.media { position: absolute; inset: 0; z-index: -1; }
+.photo {
+  position: absolute; inset: -2%; overflow: hidden;
+  translate: calc(var(--fx, 0) * -10px) calc(var(--fy, 0) * -8px);
+}
+.move { position: absolute; inset: -8% 0; }
+.img, .fog { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; }
+/* Mist on the words' side and along the bottom; the couple stays sharp. Pre-blurred copy, no live blur. */
+.fog {
+  pointer-events: none; scale: 1.04;
+  --mask: linear-gradient(90deg, #000 0%, rgba(0,0,0,.85) 22%, rgba(0,0,0,.35) 42%, transparent 58%),
+          linear-gradient(0deg, #000 0%, rgba(0,0,0,.4) 22%, transparent 40%);
+  -webkit-mask-image: var(--mask); mask-image: var(--mask);
+}
+.grain { position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: overlay; }
+@media (max-width: 899px) {
+  .img, .fog { object-position: 50% 28%; }
+  .fog { --mask: linear-gradient(0deg, #000 0%, rgba(0,0,0,.9) 28%, rgba(0,0,0,.4) 50%, transparent 64%); }
+}
+/* Shade: keeps the Bone type at AA over any part of the photo, and darkens as the hero leaves. */
+.shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 31, 34, 0.62) 0%, rgba(10, 31, 34, 0.32) 38%, rgba(10, 31, 34, 0) 62%),
+    linear-gradient(0deg, rgba(10, 31, 34, 0.55) 0%, rgba(10, 31, 34, 0) 45%),
+    linear-gradient(180deg, rgba(10, 31, 34, 0.38) 0%, rgba(10, 31, 34, 0) 18%);
+  opacity: calc(1 + var(--exit) * 0.4);
+}
+.shade::after { /* the fog closes back in as you scroll away */
+  content: ""; position: absolute; inset: 0; background: var(--night); opacity: calc(var(--exit) * 0.55);
+}
+@media (max-width: 899px) {
+  .shade {
+    background:
+      linear-gradient(0deg, rgba(10, 31, 34, 0.78) 0%, rgba(10, 31, 34, 0.5) 38%, rgba(10, 31, 34, 0) 64%),
+      linear-gradient(180deg, rgba(10, 31, 34, 0.4) 0%, rgba(10, 31, 34, 0) 20%);
+  }
+}
+
+.inner {
+  display: grid; grid-template-columns: 1fr; align-items: end; gap: 32px;
+  padding-top: calc(var(--nav-h) + 48px);
+  padding-bottom: clamp(36px, 7vh, 80px);
+}
+@media (min-width: 900px) { .inner { grid-template-columns: minmax(0, 1fr) 340px; } }
+
+.copy { max-width: 760px; }
+.title {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: var(--t-hero); line-height: 0.9; letter-spacing: -0.025em;
+  margin-left: -0.04em; /* optical: the F's serif hangs into the margin */
+}
+.title em { font-style: italic; color: var(--lume); letter-spacing: -0.02em; }
+.line { display: block; }
+.line:nth-child(2) { padding-left: 0.5em; }
+.sub { margin-top: 22px; max-width: 32ch; font-size: var(--t-lead); line-height: 1.45; color: rgba(245, 247, 245, 0.86); letter-spacing: -0.01em; }
+.cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+
+/* Glass consultation card (desktop) */
+.card {
+  display: none; padding: 18px; border-radius: 26px;
+  translate: calc(var(--fx, 0) * 8px) calc(var(--fy, 0) * 6px);
+  --grain-o: 0.1;
+}
+@media (min-width: 900px) { .card { display: block; } }
+.cardHead { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.cardHead strong { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.cardHead small { display: block; font-size: 12.5px; color: rgba(245, 247, 245, 0.7); }
+.tile { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(160deg, #1d5a5e, #0E2A2D); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.tile svg { width: 22px; fill: var(--lume); }
+.live { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; background: rgba(142, 230, 207, 0.14); color: var(--lume); }
+.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 0 0 rgba(142,230,207,.6); animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(142,230,207,0); } 100% { box-shadow: 0 0 0 0 rgba(142,230,207,0); } }
+.rows { margin-top: 14px; display: grid; gap: 4px; }
+.rows li { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 14.5px; color: rgba(245, 247, 245, 0.92); border-top: 1px solid rgba(255,255,255,.08); }
+.tick { margin-top: 10px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.35; color: rgba(245, 247, 245, 0.78); }
+.tick svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--lume); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+@keyframes cue { 0% { translate: 0 -100%; } 60%, 100% { translate: 0 100%; } }
+
+/* ---- Entrance (gated on html.motion). Plays at once on repeat visits, after the preloader otherwise. */
+@keyframes lineIn { from { opacity: 0; translate: 0 0.3em; filter: blur(14px); } }
+@keyframes rise { from { opacity: 0; translate: 0 18px; filter: blur(6px); } }
+@keyframes photoIn { from { scale: 1.1; } }
+@keyframes fogIn { from { -webkit-mask-image: none; mask-image: none; } }
+@keyframes tickDraw { from { stroke-dashoffset: 1; } }
+:global(html.motion:not(.intro)) .line, :global(html.motion.release) .line {
+  animation: lineIn 1300ms var(--ease-clear) both; animation-delay: calc(180ms + var(--l) * 110ms);
+}
+:global(html.motion:not(.intro)) .sub, :global(html.motion.release) .sub { animation: rise 1100ms var(--ease-clear) 520ms both; }
+:global(html.motion:not(.intro)) .cta, :global(html.motion.release) .cta { animation: rise 1100ms var(--ease-clear) 640ms both; }
+:global(html.motion:not(.intro)) .card, :global(html.motion.release) .card { animation: rise 1300ms var(--ease-clear) 760ms both; }
+:global(html.motion:not(.intro)) .tick svg, :global(html.motion.release) .tick svg { animation: tickDraw 900ms var(--ease-clear) 1500ms both; }
+:global(html.motion:not(.intro)) .img, :global(html.motion.release) .img { animation: photoIn 2200ms var(--ease-clear) both; }
+:global(html.motion:not(.intro)) .fog, :global(html.motion.release) .fog { animation: fogIn 1800ms var(--ease-clear) both; }
+:global(html.intro:not(.release)) .line,
+:global(html.intro:not(.release)) .sub,
+:global(html.intro:not(.release)) .cta,
+:global(html.intro:not(.release)) .card { opacity: 0; }

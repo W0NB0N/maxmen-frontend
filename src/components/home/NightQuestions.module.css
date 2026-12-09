@@ -1,0 +1,273 @@
+/* Section 2 · Night theme (tokens switch through data-theme="night"): ink is Bone, teal is Lume.
+   The ground is Night; the light comes from a night field (cursor-reactive teal glow) and grain. The
+   section above fades into it (IconStrip's dusk band); Programs below rises out of it (its own seam). */
+.section {
+  position: relative;
+  isolation: isolate;
+  background: var(--night);
+  color: var(--ink);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-7);
+  padding: var(--space-9) var(--gutter); /* static: the stage (and its light field) fills the section */
+  text-align: center;
+}
+.stage > :global(.field) { --grain-o: 0.14; }
+
+.title {
+  position: relative;
+  font-size: var(--t-heading);
+  max-width: 14ch;
+}
+
+/* ----------------------------------------------------------------------- atmosphere */
+/* Low dawn glow, under the answer: appears as the fog clears. Static: always on. */
+.glow {
+  position: absolute; left: 50%; bottom: -30%; width: min(1100px, 140vw); aspect-ratio: 1.6;
+  translate: -50% 0; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(142, 230, 207, 0.16), rgba(142, 230, 207, 0.07) 45%,
+    rgba(201, 138, 75, 0.05) 70%, transparent);
+}
+/* The top stays as dark as the dusk band above it hands over (no line where the field begins). */
+.topfade, .bottomfade {
+  position: absolute; left: 0; right: 0; top: 0; height: 30%; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--night) 0%, rgba(10, 31, 34, 0.7) 35%, rgba(10, 31, 34, 0) 100%);
+}
+.bottomfade { top: auto; bottom: 0; rotate: 180deg; }
+/* A band of mist that passes through the room at the answer. Live only. */
+.veil { display: none; }
+
+/* ----------------------------------------------------------------------- static (no JS / reduced) */
+.scene { position: relative; width: min(680px, 100%); }
+.history { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 22px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  color: rgba(245, 247, 245, 0.78);
+  border-bottom: 1px solid rgba(245, 247, 245, 0.08);
+}
+.q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t, .time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+.glyphSm {
+  width: 16px; height: 16px; color: var(--lume); opacity: 0.7;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.field { display: none; }
+
+.resolve { position: relative; display: grid; justify-items: center; gap: var(--space-7); }
+.answer { width: 100%; }
+.answer .answerLine { max-width: 12ch; margin-inline: auto; }
+.answerLine {
+  font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5.5rem); /* 40 → 88 */
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+}
+.answerLine em { color: var(--lume); }
+
+/* The cited figure: a small frosted card, the number in Instrument Serif. */
+.figure {
+  max-width: 460px; display: grid; gap: 14px; justify-items: center;
+  padding: 22px 28px 20px; border-radius: var(--r-card);
+}
+.figureLine {
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(245, 247, 245, 0.92);
+}
+.value {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--f-display);
+  font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--lume);
+  font-variant-numeric: lining-nums;
+}
+.ref, .source sup { font-size: 0.62em; vertical-align: super; line-height: 0; color: var(--ink-muted); margin-left: 2px; }
+.source {
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 247, 245, 0.1);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-muted);
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+/* ----------------------------------------------------------------------- live scroll scene */
+.section[data-live] {
+  padding: 0;
+  height: 340svh;
+}
+@media (max-width: 767px) {
+  .section[data-live] { height: 300svh; }
+}
+.section[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  display: block;
+  padding: 0 var(--gutter);
+  overflow: clip;
+}
+
+.section[data-live] .glow { opacity: 0; will-change: opacity; }
+.section[data-live] .veil {
+  display: block; position: absolute; left: -10%; right: -10%; top: 18%; height: 70%;
+  pointer-events: none; z-index: 1; opacity: 0; will-change: opacity, transform;
+  background:
+    radial-gradient(50% 50% at 50% 50%, rgba(206, 236, 228, 0.32), rgba(206, 236, 228, 0.12) 55%, transparent 80%),
+    radial-gradient(40% 35% at 28% 60%, rgba(245, 247, 245, 0.14), transparent 75%),
+    radial-gradient(40% 35% at 74% 40%, rgba(142, 230, 207, 0.14), transparent 75%);
+}
+
+.section[data-live] .title {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--nav-h) + clamp(28px, 7vh, 72px));
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  will-change: opacity;
+}
+
+.section[data-live] .scene {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  translate: -50% -50%;
+  width: min(760px, calc(100% - 2 * var(--gutter)));
+  will-change: opacity, transform, filter;
+}
+@media (max-width: 767px) {
+  .section[data-live] .scene { top: 66%; }
+}
+
+/* The history stacks upward from the top of the field: quiet rows, a hairline under each. */
+.section[data-live] .history { position: absolute; left: 0; right: 0; bottom: 100%; height: 0; gap: 0; }
+.section[data-live] .item {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -8px;
+  padding: 0 14px;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity, filter;
+}
+@media (min-width: 768px) {
+  .section[data-live] .item { height: 56px; font-size: 19px; left: 26px; right: 26px; padding: 0 18px; gap: 16px; }
+}
+
+/* The search field: frosted dark glass, a lens glyph, a quiet hairline that lights when sent. */
+.section[data-live] .field {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 22px 0 10px;
+  border-radius: var(--radius-pill);
+  text-align: left;
+  background: color-mix(in oklab, var(--deep-teal) 52%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(245, 247, 245, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 80px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 0 rgba(142, 230, 207, 0);
+  transition: border-color 500ms var(--ease-clear), box-shadow 700ms var(--ease-clear);
+}
+.section[data-live] .field::after { /* grain on the glass */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background-image: var(--grain); background-size: 180px; opacity: 0.12; mix-blend-mode: overlay;
+}
+@media (min-width: 768px) {
+  .section[data-live] .field { height: 80px; padding: 0 28px 0 14px; gap: 16px; }
+}
+.field[data-state="sent"] {
+  border-color: rgba(142, 230, 207, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 80px -30px rgba(0, 0, 0, 0.7),
+    0 0 40px -6px rgba(142, 230, 207, 0.22);
+}
+.lens { --s: 44px; }
+@media (max-width: 767px) { .lens { --s: 40px !important; } }
+
+.input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+@media (min-width: 768px) { .input { font-size: 22px; } }
+.placeholder { position: absolute; left: 0; color: rgba(245, 247, 245, 0.5); }
+.field:not([data-state="empty"]) .placeholder { display: none; }
+.caret {
+  flex: none;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: var(--lume);
+  box-shadow: 0 0 8px rgba(142, 230, 207, 0.6);
+  animation: blink 1.05s steps(1, end) infinite;
+}
+.field[data-state="empty"] .caret { position: absolute; left: 0; }
+.field[data-state="sent"] .caret { opacity: 0; animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.time { display: inline-flex; align-items: center; gap: 12px; }
+.note {
+  display: none; padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 500;
+  background: rgba(142, 230, 207, 0.1); color: var(--lume); letter-spacing: 0;
+}
+@media (min-width: 768px) { .note { display: inline-block; } }
+
+.section[data-live] .resolve {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(50% + var(--nav-h) / 2);
+  translate: -50% -50%;
+  width: min(960px, calc(100% - 2 * var(--gutter)));
+  gap: clamp(24px, 5vh, 48px);
+  pointer-events: none;
+}
+.section[data-live] .answer { opacity: 0; will-change: opacity, transform, filter; }
+.section[data-live] .answer .answerLine { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6rem); }
+.section[data-live] .figure { opacity: 0; will-change: opacity, transform; }
+
+@media (max-width: 767px) {
+  .figure { padding: 18px 20px 16px; }
+  .figureLine { font-size: 16px; line-height: 24px; }
+}

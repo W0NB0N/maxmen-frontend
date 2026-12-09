@@ -1,0 +1,111 @@
+/* Icon strip · one sentence on Bone, between the dark hero and the 2 a.m. scene. */
+.band {
+  --mist-h: clamp(88px, 13vh, 128px);
+  --dusk-h: clamp(180px, 30vh, 300px);
+  position: relative;
+  z-index: 1; /* paints over the hero's bottom edge, where the mist rises */
+  isolation: isolate;
+  background: var(--surface-page);
+  padding-top: clamp(96px, 13vw, 176px);
+  padding-bottom: calc(var(--dusk-h) + clamp(64px, 9vw, 128px));
+}
+
+/* The hero's fog continues: a band of morning mist rises over the photo's lower edge and becomes
+   the Bone ground. The photo blurs progressively into it (one backdrop layer, masked). */
+.mist {
+  position: absolute; left: 0; right: 0; top: calc(-1 * var(--mist-h)); height: calc(var(--mist-h) * 1.6 + 40px);
+  pointer-events: none; z-index: 0;
+  background: linear-gradient(180deg,
+    rgba(245, 247, 245, 0) 0%,
+    rgba(230, 238, 235, 0.16) 22%,
+    rgba(221, 240, 233, 0.52) 42%,
+    rgba(240, 245, 243, 0.92) 58%,
+    var(--surface-page) 66%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  /* fades in over the photo, holds at the hero's edge, then gives way to the light field */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 64%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 64%, transparent 100%);
+}
+.mist::after {
+  content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px;
+  opacity: 0.1; mix-blend-mode: overlay;
+}
+
+/* Dusk: the light fades into the night of the next section (no hard edge). */
+.dusk {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--dusk-h);
+  pointer-events: none; z-index: 0;
+  background: linear-gradient(180deg,
+    rgba(14, 40, 43, 0) 0%,
+    rgba(14, 40, 43, 0.05) 14%,
+    rgba(14, 40, 43, 0.17) 28%,
+    rgba(13, 38, 41, 0.38) 42%,
+    rgba(12, 35, 38, 0.62) 56%,
+    rgba(11, 33, 36, 0.8) 68%,
+    rgba(10, 31, 34, 0.91) 80%,
+    rgba(10, 31, 34, 0.97) 90%,
+    var(--night) 100%);
+}
+.dusk::after { /* grain swells mid-band and fades at both ends, so it never starts or stops on a line */
+  content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px;
+  opacity: 0.16; mix-blend-mode: overlay;
+  -webkit-mask-image: linear-gradient(180deg, transparent 15%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 15%, #000 55%, transparent 100%);
+}
+
+.inner { position: relative; z-index: 1; }
+
+.line {
+  max-width: 19.5ch;
+  margin-inline: auto;
+  text-align: center;
+  font-family: var(--f-sans);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 0.9rem + 5.2vw, 6rem); /* 36 → 96 */
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* A slot sits in the line. Open: a tile's width plus a word space each side. */
+.slot {
+  display: inline-block;
+  position: relative;
+  width: 1.04em;
+  height: 0.8em;
+  margin-inline: 0.14em 0.02em;
+  vertical-align: -0.04em;
+}
+.tile {
+  position: absolute !important;
+  left: 50%; top: 50%;
+  translate: -54% -52%;
+  --s: 1.08em !important; /* the tile is sized to the type, not in px */
+}
+
+/* Live (JS + motion): slots start closed, then open one after another, pushing words apart; each
+   tile clears in out of a soft blur while its line draws (Glyph draws when [data-in] is set). */
+:global(html.motion) .line .slot {
+  width: 0;
+  margin-inline: 0;
+  transition:
+    width 900ms var(--ease-clear) calc(var(--n) * 140ms),
+    margin 900ms var(--ease-clear) calc(var(--n) * 140ms);
+}
+:global(html.motion) .line .tile {
+  opacity: 0;
+  scale: 0.55;
+  filter: blur(8px);
+  transition:
+    opacity 700ms var(--ease-clear) calc(var(--n) * 140ms + 220ms),
+    scale 1100ms var(--ease-clear) calc(var(--n) * 140ms + 160ms),
+    filter 900ms var(--ease-clear) calc(var(--n) * 140ms + 220ms);
+}
+:global(html.motion) .line[data-open] .slot { width: 1.04em; margin-inline: 0.14em 0.02em; }
+:global(html.motion) .line[data-open] .tile { opacity: 1; scale: 1; filter: blur(0); }
+
+@media (max-width: 599px) {
+  .line { line-height: 1.14; }
+}

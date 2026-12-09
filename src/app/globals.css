@@ -1,0 +1,273 @@
+@import "../styles/tokens.css";
+
+/* ---------------------------------------------------------------------------
+   maxmen · "Fog lifting" (December 2026 redesign).
+   Colours, spacing and radii come from tokens.css; this file adds the fluid type scale, layout,
+   motion and the atmosphere layer (grain, fog, light fields, glass). See DESIGN.md.
+--------------------------------------------------------------------------- */
+:root {
+  --f-display: var(--font-display), Georgia, serif;
+  --f-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+
+  /* Fluid type */
+  --t-hero: clamp(3.75rem, 1.6rem + 8.4vw, 10rem);         /* 60 → 160 */
+  --t-display-xl: clamp(3.5rem, 2.2rem + 5.6vw, 8rem);      /* 56 → 128 */
+  --t-display-l: clamp(3rem, 2rem + 4.2vw, 6.25rem);        /* 48 → 100 */
+  --t-display-m: clamp(2.75rem, 1.9rem + 3.4vw, 5rem);      /* 44 → 80 */
+  --t-headline: clamp(2rem, 1.6rem + 1.6vw, 3rem);          /* 32 → 48 */
+  --t-heading: clamp(2.5rem, 1.7rem + 3.3vw, 4.75rem);      /* 40 → 76 */
+  --t-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);       /* 18 → 22 */
+
+  /* Grounds. Night is the deepest ground (2 a.m., footer); Mist is a pale cool band. */
+  --night: #0A1F22;
+  --mist: #E6ECE9;
+
+  /* Atmosphere tints: built from the brand hues, used only inside gradients, fields and bento tiles */
+  --lume-mist: #DDF5EC;      /* Lume at ~25% on Bone */
+  --sun-haze: #F6E5D1;       /* Sun at ~25% on Bone */
+  --dawn: #F2C9A0;           /* warm edge of golden hour */
+  --sage: #CFE3D6;
+  --sky: #CFE0E4;
+  --deep-teal: #0F3437;
+
+  /* CTA: one colour that means "book", everywhere. Ember, a brighter cut of the brand's Sun.
+     Ink label 6.45:1. */
+  --cta: #EE9443;
+  --cta-hover: #F7A85A;
+  --on-cta: #0E2A2D;
+  --cta-shadow: 0 12px 28px -14px rgba(214, 120, 40, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* Glass */
+  --glass: color-mix(in oklab, var(--surface-raised) 62%, transparent);
+  --glass-strong: color-mix(in oklab, var(--surface-raised) 80%, transparent);
+  --glass-dark: color-mix(in oklab, var(--petrol) 42%, transparent);
+  --glass-line: color-mix(in oklab, #fff 55%, transparent);
+  --shadow-soft: 0 1px 1px rgba(14,42,45,.04), 0 12px 32px -12px rgba(14,42,45,.18), 0 40px 80px -40px rgba(14,42,45,.22);
+  --shadow-lift: 0 2px 2px rgba(14,42,45,.04), 0 24px 48px -18px rgba(14,42,45,.28), 0 60px 120px -60px rgba(14,42,45,.3);
+
+  /* Film grain: a static fractal-noise tile, rasterised once and tiled (never animated). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Layout */
+  --max: 1280px;
+  --gutter: var(--space-4);
+  --nav-h: 56px;
+  --r-card: 28px;
+  --r-panel: 36px;
+
+  /* Motion. Brand ease for UI; "clear" for things coming into focus (long, soft landing). */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-clear: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+  --d-micro: 160ms;
+  --d-standard: 240ms;
+  --d-entrance: 400ms;
+  --d-progress: 600ms;
+  --d-clear: 1000ms;
+
+  --z-header: 50;
+  --z-bar: 60;
+  --z-drawer: 80;
+  --z-overlay: 90;
+  --z-loader: 100;
+}
+@media (min-width: 768px) {
+  :root { --gutter: var(--space-6); --nav-h: 60px; }
+}
+
+/* Foundation ------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  background: var(--surface-page);
+  color: var(--ink);
+  scroll-padding-top: calc(var(--nav-h) + var(--space-4));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) { scroll-behavior: smooth; }
+}
+/* Lenis (desktop, fine pointer only) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  min-height: 100dvh;
+  font-family: var(--f-sans);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
+  overflow-x: clip;
+}
+img, picture, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; text-wrap: balance; }
+p { text-wrap: pretty; }
+:where(ul[role="list"], ol[role="list"]) { list-style: none; padding: 0; }
+::selection { background: var(--lume); color: var(--ink); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Accessibility ---------------------------------------------------------- */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[data-theme="night"] :focus-visible, .on-dark :focus-visible { outline-color: var(--lume); }
+#main:focus { outline: none; }
+.skip-link {
+  position: fixed; left: var(--space-4); top: var(--space-4); z-index: calc(var(--z-loader) + 1);
+  padding: var(--space-3) var(--space-5); border-radius: var(--radius-pill);
+  background: var(--action); color: var(--on-action); font-weight: 600; font-size: var(--body-size);
+  translate: 0 -200%;
+}
+.skip-link:focus-visible { translate: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Type primitives --------------------------------------------------------- */
+.eyebrow {
+  font-family: var(--f-sans);
+  font-size: var(--eyebrow-size);
+  line-height: var(--eyebrow-lh);
+  font-weight: 600;
+  letter-spacing: var(--eyebrow-ls);
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.display { font-family: var(--f-display); font-weight: 400; color: var(--ink); }
+.display em { font-style: italic; color: var(--teal); }
+
+/* Section headlines: Host Grotesk light, large and tight. One <em> per headline switches to
+   Instrument Serif italic. */
+.heading {
+  font-family: var(--f-sans);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.heading em {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 1.1em;
+  color: var(--teal);
+  padding-right: 0.04em;
+}
+[data-theme="night"] .heading, .on-dark .heading { color: var(--bone); }
+[data-theme="night"] .heading em, .on-dark .heading em { color: var(--lume); }
+
+.lead { font-size: var(--t-lead); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-muted); }
+.container { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Motion verb: "clear". Things arrive out of a soft blur and settle into focus, like fog lifting.
+   Content is fully visible without JS and under reduced motion: hiding is gated on html.motion,
+   which the head script sets before first paint. */
+html.motion [data-reveal] {
+  transition: opacity var(--d-clear) var(--ease-clear), translate var(--d-clear) var(--ease-clear),
+    filter var(--d-clear) var(--ease-clear);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+html.motion [data-reveal]:not([data-in]) { opacity: 0; translate: 0 20px; filter: blur(8px); }
+html.motion [data-reveal="soft"]:not([data-in]) { filter: none; translate: 0 14px; }
+
+/* Line-by-line heading reveal: wrap each line in <span data-line> inside a [data-lines] block. */
+[data-lines] [data-line] { display: block; }
+html.motion [data-lines] [data-line] {
+  transition: opacity 1100ms var(--ease-clear), translate 1100ms var(--ease-clear), filter 1100ms var(--ease-clear);
+  transition-delay: calc(var(--l, 0) * 90ms + var(--i, 0) * 70ms);
+}
+html.motion [data-lines]:not([data-in]) [data-line] { opacity: 0; translate: 0 0.35em; filter: blur(10px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Atmosphere
+--------------------------------------------------------------------------- */
+
+/* Grain: add .grain to any positioned element; the noise sits on top, never catches the pointer. */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background-image: var(--grain); background-size: 180px;
+  opacity: var(--grain-o, 0.11); mix-blend-mode: overlay; border-radius: inherit;
+}
+
+/* Light field: soft gradients behind a flat section that drift toward the pointer.
+   Markup: <Field tone="…"/> as the first child of a positioned section. The motion controller
+   writes --fx/--fy (-1..1, lagged) while the field is on screen; each light moves by its own depth. */
+.field {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  contain: strict;
+}
+.field > i {
+  position: absolute; display: block; border-radius: 50%;
+  width: var(--w, 60vmax); aspect-ratio: 1;
+  left: var(--x, 50%); top: var(--y, 50%);
+  translate: calc(-50% + var(--fx, 0) * var(--d, 4) * 1vw) calc(-50% + var(--fy, 0) * var(--d, 4) * 1vh);
+  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in oklab, var(--c) 55%, transparent) 38%,
+    color-mix(in oklab, var(--c) 18%, transparent) 70%, transparent 100%);
+  opacity: var(--o, 1);
+  will-change: translate;
+}
+.field::after {
+  content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px;
+  opacity: var(--grain-o, 0.08); mix-blend-mode: overlay;
+}
+
+/* Seams: sections of different grounds hand over through a soft band instead of a hard edge.
+   Put <span class="seam" data-from="bone"> at the top (or data-edge="bottom") of a dark section. */
+.seam {
+  position: absolute; left: 0; right: 0; height: clamp(120px, 18vh, 220px); pointer-events: none; z-index: 0;
+  top: 0;
+  background: linear-gradient(180deg, var(--seam, var(--surface-page)) 0%,
+    color-mix(in oklab, var(--seam, var(--surface-page)) 60%, transparent) 35%, transparent 100%);
+}
+.seam[data-edge="bottom"] { top: auto; bottom: 0; rotate: 180deg; }
+
+/* Glass */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.glass-dark {
+  background: color-mix(in oklab, var(--night) 38%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,.14);
+  color: var(--bone);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--glass-strong); }
+  .glass-dark { background: color-mix(in oklab, var(--night) 82%, transparent); }
+}
+
+/* Halo ground (kept for sections that use it): one soft source of Lume light. */
+.halo-ground { position: relative; isolation: isolate; }
+.halo-ground::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(75% 60% at var(--hx, 50%) var(--hy, 0%),
+    rgba(142, 230, 207, 0.16) 0%, rgba(142, 230, 207, 0.11) 22%, rgba(142, 230, 207, 0.06) 42%,
+    rgba(142, 230, 207, 0.025) 62%, rgba(142, 230, 207, 0) 82%);
+}
+
+/* Parallax targets are moved by the motion controller with transforms only. */
+[data-parallax] { will-change: transform; }

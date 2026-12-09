@@ -1,0 +1,147 @@
+/* The booking sheet: the page fogs over behind it, and a frosted glass panel with its own two orbs
+   of light (Lume top right, dawn low left) and grain clears in. Choices are glass cards with glyph
+   tiles; the arrow chip inverts and its arrow travels on hover. */
+.sheet {
+  /* reset UA dialog */
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet[open] { display: flex; }
+.sheet::backdrop {
+  background: rgba(10, 31, 34, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fade 600ms var(--ease-clear) both;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: linear-gradient(170deg in oklab, #FBFCFB 0%, #F3F7F5 60%, #EEF4F1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 #fff, 0 -20px 60px -30px rgba(10, 31, 34, 0.45);
+  animation: rise 700ms var(--ease-clear) both;
+}
+/* Grain over the panel (static tile). */
+.panel::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background-image: var(--grain); background-size: 180px; opacity: 0.1; mix-blend-mode: overlay;
+}
+.light { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.lightA {
+  width: 420px; aspect-ratio: 1; right: -160px; top: -200px;
+  background: radial-gradient(closest-side, rgba(142, 230, 207, 0.55), rgba(142, 230, 207, 0.18) 55%, transparent);
+}
+.lightB {
+  width: 360px; aspect-ratio: 1; left: -170px; bottom: -190px;
+  background: radial-gradient(closest-side, rgba(242, 201, 160, 0.55), rgba(246, 229, 209, 0.2) 55%, transparent);
+}
+@media (min-width: 768px) {
+  .sheet { align-items: center; padding: var(--space-6); }
+  .panel {
+    max-width: 580px;
+    padding: var(--space-6) var(--space-7) var(--space-6);
+    border-radius: var(--r-panel);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, 0.7), var(--shadow-lift);
+    animation-name: clear-in;
+  }
+}
+
+.grip { width: 40px; height: 4px; margin: 0 auto var(--space-4); border-radius: 2px; background: rgba(14, 42, 45, 0.16); }
+@media (min-width: 768px) { .grip { display: none; } }
+
+.head { display: flex; align-items: center; justify-content: space-between; }
+.step { font-size: 13px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.close {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-items: center; width: 44px; height: 44px; margin-right: -6px;
+  border-radius: 50%; color: var(--ink);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.6);
+  transition: color 400ms var(--ease-clear), border-color 400ms var(--ease-clear), rotate 600ms var(--ease-clear);
+}
+.close::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--ink);
+  clip-path: circle(0% at 50% 50%); transition: clip-path 520ms var(--ease-clear);
+}
+.close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+@media (hover: hover) {
+  .close:hover { color: var(--bone); border-color: var(--ink); rotate: 90deg; }
+  .close:hover::before { clip-path: circle(75% at 50% 50%); }
+}
+.close:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.progress { height: 3px; margin: var(--space-3) 0 var(--space-6); background: rgba(14, 42, 45, 0.08); border-radius: 3px; overflow: hidden; }
+.progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lume), var(--teal)); transition: width var(--d-progress) var(--ease); }
+
+.title { font-size: clamp(1.875rem, 1.55rem + 1.2vw, 2.5rem); line-height: 1.04; }
+.lede { margin-top: var(--space-3); color: var(--ink-muted); font-size: 16px; line-height: 24px; }
+
+.choices { display: grid; gap: 10px; margin-top: var(--space-6); }
+.choice {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; min-height: 80px; padding: 12px 12px 12px 12px;
+  text-align: left; border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(14, 42, 45, 0.05), 0 10px 26px -20px rgba(14, 42, 45, 0.35);
+  -webkit-tap-highlight-color: transparent;
+  transition: translate 600ms var(--ease-clear), box-shadow 600ms var(--ease-clear), background-color 400ms var(--ease-clear), scale var(--d-micro) var(--ease);
+}
+.choiceCopy { flex: 1; min-width: 0; }
+.choiceTitle { display: block; font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.015em; }
+.choiceText { display: block; margin-top: 1px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.choiceArrow {
+  flex: none; position: relative; display: grid; place-items: center; overflow: hidden;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--mist); color: var(--ink);
+  transition: background-color 420ms var(--ease-clear), color 420ms var(--ease-clear);
+}
+.choiceArrow svg {
+  grid-area: 1 / 1; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: translate 560ms var(--ease-clear);
+}
+.choiceArrow svg + svg { translate: -170% 0; }
+@media (hover: hover) {
+  .choice:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1px rgba(11, 110, 104, 0.28), 0 18px 34px -22px rgba(14, 42, 45, 0.45); }
+  .choice:hover .choiceArrow { background: var(--ink); color: var(--cta); }
+  .choice:hover .choiceArrow svg { translate: 170% 0; }
+  .choice:hover .choiceArrow svg + svg { translate: 0 0; }
+}
+.choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.choice:focus-visible .choiceArrow { background: var(--ink); color: var(--cta); }
+.choice:active { scale: 0.99; }
+
+.back {
+  margin-top: var(--space-5); min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--line-strong); color: var(--ink); font-size: 15px; font-weight: 560;
+  transition: background-color 400ms var(--ease-clear), color 400ms var(--ease-clear);
+}
+@media (hover: hover) { .back:hover { background: var(--ink); color: var(--bone); } }
+.foot { display: flex; align-items: center; gap: 8px; margin-top: var(--space-6); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.foot svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .choiceArrow svg { translate: none !important; }
+  .choiceArrow svg + svg { visibility: hidden; }
+}
+
+@keyframes rise { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes clear-in { from { opacity: 0; translate: 0 18px; scale: 0.985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

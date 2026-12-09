@@ -1,0 +1,73 @@
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-header);
+  padding-top: env(safe-area-inset-top);
+  transition: translate 620ms var(--ease-clear), background-color 500ms var(--ease-clear),
+    box-shadow 500ms var(--ease-clear), color 400ms var(--ease);
+  background: color-mix(in oklab, var(--surface-page) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+.nav[data-over] {
+  background: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: none;
+  color: var(--bone);
+}
+.nav[data-away] { translate: 0 -110%; }
+.nav:focus-within { translate: none; }
+
+.bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { position: relative; display: grid; border-radius: 8px; }
+.lockup { grid-area: 1 / 1; height: 20px; width: auto; transition: opacity 400ms var(--ease); }
+@media (min-width: 768px) { .lockup { height: 22px; } }
+.onPhoto { opacity: 0; }
+.nav[data-over] .onPhoto { opacity: 1; }
+.nav[data-over] .onBone { opacity: 0; }
+
+.right { display: flex; align-items: center; gap: 6px; }
+
+/* Text links: the letters roll up on hover (desktop only) */
+.link {
+  display: none; position: relative; height: 40px; padding: 0 14px; align-items: center;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.005em; border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.link span { position: relative; display: inline-block; transition: translate 520ms var(--ease-clear); }
+.link span::after {
+  content: attr(data-t); position: absolute; left: 0; top: 100%; padding-top: 6px;
+}
+@media (min-width: 1024px) { .link { display: inline-flex; } }
+@media (hover: hover) { .link:hover span { translate: 0 calc(-100% - 6px); } }
+.link:focus-visible span { translate: 0 calc(-100% - 6px); }
+
+.cta { display: none !important; margin-left: 6px; }
+@media (min-width: 900px) { .cta { display: inline-flex !important; } }
+
+/* Menu button: a 44 px circle; two lines that cross into an X while the drawer is open */
+.burger {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 42px; padding: 0 6px 0 14px; margin-left: 4px; border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 500;
+  background: color-mix(in oklab, currentColor 8%, transparent);
+  border: 1px solid color-mix(in oklab, currentColor 16%, transparent);
+  transition: background-color 300ms var(--ease);
+}
+.burgerLabel { display: none; }
+@media (min-width: 640px) { .burgerLabel { display: inline; } }
+@media (max-width: 639px) { .burger { padding: 0; width: 42px; justify-content: center; } }
+.lines { position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; }
+@media (min-width: 640px) { .lines { background: currentColor; } .lines i { background: var(--surface-page) !important; } .nav[data-over] .lines i { background: var(--ink) !important; } }
+.lines i {
+  position: absolute; width: 13px; height: 1.6px; border-radius: 2px; background: currentColor;
+  transition: translate 420ms var(--ease-clear), rotate 420ms var(--ease-clear), width 420ms var(--ease-clear);
+}
+.lines i:first-child { translate: 0 -3px; }
+.lines i:last-child { translate: 0 3px; width: 9px; margin-left: 4px; }
+@media (hover: hover) {
+  .burger:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+  .burger:hover .lines i:last-child { width: 13px; margin-left: 0; }
+}
+.burger[aria-expanded="true"] .lines i:first-child { translate: 0 0; rotate: 45deg; }
+.burger[aria-expanded="true"] .lines i:last-child { translate: 0 0; rotate: -45deg; width: 13px; margin-left: 0; }

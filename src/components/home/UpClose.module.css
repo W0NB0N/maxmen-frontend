@@ -1,0 +1,72 @@
+.section { background: var(--surface-page); padding-block: var(--space-9); overflow-x: clip; }
+@media (min-width: 1024px) { .section { padding-block: var(--space-10) var(--space-9); } }
+
+.head { display: grid; gap: var(--space-4); justify-items: center; text-align: center; margin-bottom: var(--space-8); }
+.title { font-size: var(--t-heading); }
+.intro { max-width: 34ch; }
+
+/* Phone: a snap rail with the next card peeking. Desktop: four across, like Ro's row. */
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  outline: none;
+}
+.row::-webkit-scrollbar { display: none; }
+.row:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+@media (min-width: 768px) { .row { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 0; gap: 14px; } }
+
+.card {
+  position: relative;
+  scroll-snap-align: start;
+  aspect-ratio: 3 / 4.2;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--petrol);
+}
+.media { position: absolute; inset: 0; z-index: -1; }
+.still, .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.still { transition: scale 900ms var(--ease); }
+@media (hover: hover) { .card:hover .still { scale: 1.04; } }
+.shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 24, 27, 0.55) 0%, rgba(8, 24, 27, 0) 32%, rgba(8, 24, 27, 0) 62%, rgba(8, 24, 27, 0.35) 100%);
+}
+
+.cardTitle {
+  position: absolute; left: 22px; right: 22px; top: 20px;
+  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #F5F7F5;
+}
+
+/* A glass chip of the product, like Ro's message and plan cards. */
+.chip {
+  position: absolute; left: 14px; right: 14px; bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  color: #F5F7F5;
+  background: rgba(245, 247, 245, 0.16);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25);
+  backdrop-filter: blur(10px) saturate(1.25);
+  border: 1px solid rgba(245, 247, 245, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  translate: 0 6px; opacity: 0.94;
+  transition: translate var(--d-entrance) var(--ease), opacity var(--d-entrance) var(--ease);
+}
+@media (hover: hover) { .card:hover .chip { translate: 0 0; opacity: 1; } }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 0 3px rgba(142, 230, 207, 0.25); }
+.chip > span:last-child { display: grid; line-height: 1.3; min-width: 0; }
+.chip strong { font-size: 12px; font-weight: 600; opacity: 0.8; }
+.chip span span { font-size: 14px; }

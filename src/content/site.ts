@@ -1,0 +1,305 @@
+// All homepage copy lives here. Source: claude/homepage-copy.md (project).
+// Anything in [brackets] is a placeholder to confirm before launch.
+
+export const site = {
+  name: "maxmen",
+  url: "https://www.maxmen.in", // [placeholder: production domain]
+  title: "maxmen · Men's health, privately",
+  description:
+    "Private online care for Indian men, led by doctors. Start with a 30-minute root-cause call for ₹69.",
+  cta: {
+    label: "Book your Private Consultation",
+    short: "Book consultation",
+    reassurance: ["Private", "No obligation", "Video or audio, your choice"],
+  },
+  nav: [
+    { label: "Sexual health", href: "#programs" },
+    { label: "Weight loss", href: "#programs" },
+    { label: "How it works", href: "#how-it-works" },
+    { label: "FAQ", href: "#faq" },
+  ],
+  mobileBar: { price: "₹69", detail: "30 min with a doctor" },
+  // Introductory pricing shown beside every booking button. LEGAL: the struck price must be a
+  // genuine regular price actually charged (Consumer Protection Act / ASCI on reference pricing).
+  offer: { was: "₹499", now: "₹69", note: "Introductory offer" },
+} as const;
+
+export const hero = {
+  // One italic word per headline: the `em` part. Centred, nothing else on the first screen.
+  title: { before: "Feel like", em: "yourself", after: "again." },
+  // One full-bleed image. Couple image for now, until the owner sends the final hero.
+  image: {
+    desktop: { src: "/photos/hero/couple-close.webp", width: 1672, height: 941, position: "50% 45%" },
+    mobile: { src: "/photos/hero/couple-close.webp", width: 1672, height: 941, position: "54% 50%" },
+    alt: "A couple close together, foreheads touching and eyes closed, her hand resting on his cheek in warm evening light.",
+  },
+} as const;
+
+export type Program = "sexual-health" | "weight-loss" | "unsure";
+
+// Icon strip: one sentence about the method. Icons open inside the line on scroll.
+// Each part is text, or an icon id that sits right after the text before it.
+export const strip = {
+  parts: [
+    { text: "We find" }, { icon: "find" },
+    { text: " what's really holding men back" }, { icon: "knot" },
+    { text: " and build them a way forward" }, { icon: "forward" },
+    { text: "." },
+  ],
+} as const;
+
+// Section 2 · The questions you ask at 2 a.m.
+export const night = {
+  title: { before: "The questions you ask at", em: "2 a.m." },
+  field: "Search privately",
+  queries: [
+    { q: "why am I tired even after 8 hours of sleep", t: "1:58 am" },
+    { q: "how to lose belly fat after 30", t: "2:03 am" },
+    { q: "is it normal to lose interest in sex", t: "2:09 am" },
+    { q: "trouble keeping an erection at 32, is that normal", t: "2:14 am" },
+    { q: "how do I even talk to a doctor about this", t: "2:21 am" },
+  ],
+  answer: { before: "You're not the only one", em: "asking." },
+  figure: {
+    value: "27.3%",
+    text: "of Indian men aged 15 to 49 are overweight or obese, up from 22.9% in the previous survey.",
+    source: "National Family Health Survey (NFHS-6), 2023-24, Ministry of Health and Family Welfare. Previous survey: NFHS-5, 2019-21.",
+  },
+} as const;
+
+// Section 3 · Where would you like to start?
+// [placeholder] Card photos are stand-ins until the owner sends the final program images.
+export const programs = {
+  title: { before: "Where would you like to", em: "start?" },
+  cards: [
+    {
+      program: "sexual-health" as Program,
+      name: "Sexual health",
+      line: "Closer, calmer, confident.",
+      body: "For erectile dysfunction, early ejaculation, low desire and performance anxiety. A doctor and a therapist work on it together, in private.",
+      cta: "Start here",
+      image: { src: "/photos/programs/hand-rings.webp", width: 1122, height: 1402, position: "50% 42%", alt: "A woman's hand, wearing two gold rings, resting on a man's shoulder in warm light." },
+    },
+    {
+      program: "weight-loss" as Program,
+      name: "Weight loss",
+      line: "Built for the life you already have.",
+      body: "For belly fat, stubborn weight and low energy. Planned around Indian food, your work hours and the way you actually live.",
+      cta: "Start here",
+      image: { src: "/photos/programs/man-joy.webp", width: 1536, height: 1024, position: "42% 30%", alt: "A man laughing with his head tilted back, fist to his chest." },
+    },
+  ],
+  unsure: "Not sure which one fits? That's normal. Book a private consultation and your doctor will point you the right way.",
+} as const;
+
+// Section 4 · It's rarely just one thing. Tangle → untangle → one shared thread.
+export const onePlan = {
+  title: { before: "It's rarely just", em: "one", after: "thing." },
+  intro: "A stressful month, short sleep, a slow metabolism and a doubt that won't switch off can all show up as the same problem. So we look at all of it.",
+  payoff: "One plan. Three experts who talk to each other, so you never have to repeat yourself.",
+  tangle: ["stress", "short sleep", "slow metabolism", "a doubt that won't switch off"],
+  knot: "Same symptom.",
+  experts: [
+    { role: "Doctor", covers: "metabolism, sleep, hormones" },
+    { role: "Therapist", covers: "stress, the doubt" },
+    { role: "Health coach", covers: "food, movement, routine" },
+  ],
+  thread: {
+    title: "Your care thread",
+    note: "Illustrative example",
+    messages: [
+      { who: "Dr. Mehta", role: "Doctor", initial: "M", text: "Sleep averaging 5.2h. Holding off on medication for now." },
+      { who: "Coach Aarav", role: "Health coach", initial: "A", text: "Moved dinner earlier, added a 20-min evening walk." },
+      { who: "Riya", role: "Therapist", initial: "R", text: "Work stress peaks on Mondays. Session moved to Sunday." },
+    ],
+  },
+} as const;
+
+// Section 5 · Your first 30 minutes. Certainty: nothing about the call is a surprise.
+export const firstCall = {
+  title: { before: "Your first", em: "30", after: "minutes." },
+  intro: "One unhurried call with a doctor, by video or audio. No waiting room, no forms to dread, nobody you know.",
+  steps: [
+    { at: "00", title: "A doctor says hello.", text: "A registered doctor, by name. You can see their qualification and council registration before you join." },
+    { at: "05", title: "You tell it your way.", text: "Sleep, work, food, stress, what you've already tried. Nothing is too small or too awkward to bring up." },
+    { at: "15", title: "What's really going on.", text: "Your doctor connects the dots and tells you plainly what they think sits behind it." },
+    { at: "25", title: "A clear next step.", text: "You leave with a recommendation you understand, and no obligation to go further." },
+  ],
+  doctor: { name: "Dr [Name]", meta: "MBBS, MD · Reg. no. [number]" },
+  image: { src: "/photos/consult-home.jpg", width: 1024, height: 1536, alt: "A man on his sofa at home, smiling at his phone during a call." },
+  note: "₹69 · 30 minutes · Private",
+} as const;
+
+// Section 6 · Then, a plan that lives in your pocket. A tangible future (no outcomes, no numbers).
+export const pocket = {
+  title: { before: "Then, a plan that lives in your", em: "pocket." },
+  intro: "After the call, your care team builds one plan and stays with you on it. Quietly, on your phone, at your pace.",
+  points: [
+    { icon: "checkin", title: "Weekly check-ins", text: "Short, private and on your schedule. Your team sees how the week really went.", detail: "3 of 4 this week" },
+    { icon: "thread", title: "One team, one thread", text: "Your doctor, therapist and nutritionist read the same notes. You never start from zero.", detail: "Doctor · Therapist · Nutritionist" },
+    { icon: "adjust", title: "A plan that adjusts", text: "Late meetings, travel, a festival week. The plan bends around your life, not the other way round.", detail: "Plan updated today" },
+  ],
+  phone: {
+    greeting: "Good evening",
+    week: "Week 3 of your plan",
+    message: { from: "Your nutritionist", text: "Saw your note about late meetings. I've moved your bigger meal to lunch this week." },
+    today: [
+      { label: "Check-in with your therapist", meta: "7:30 pm · Audio" },
+      { label: "A 20 minute walk after dinner", meta: "Habits" },
+      { label: "Lights out by 11:15", meta: "Sleep" },
+    ],
+  },
+} as const;
+
+// Section 7 · Statement band. Conversion point 2.
+export const statement = {
+  title: { before: "Strength isn't a body type. It's a", em: "habit." },
+  steps: ["Find the root cause", "Build one plan", "Make it a habit"],
+  image: { src: "/photos/stretch-rooftop.jpg", width: 1536, height: 1024, alt: "A man stretching on a rooftop above the city at sunrise." },
+} as const;
+
+// Section 8 · The people on your side. Layout after Ro's advisor rail.
+// PLACEHOLDERS: the portraits are stand-ins supplied for layout only (logos blurred) and every name,
+// qualification and registration number must be replaced with your real doctors before launch
+// (Telemedicine Practice Guidelines 2020: name, qualification, council registration).
+export const experts = {
+  title: { before: "The people on your", em: "side." },
+  intro: "Every maxmen plan is built and reviewed by registered medical professionals. You'll see your doctor's name, qualification and registration before your call.",
+  proof: [
+    { title: "Registered doctors", text: "Every doctor holds a State Medical Council registration" },
+    { title: "Men's health focus", text: "[X]+ years of clinical experience" },
+    { title: "One team on your case", text: "Doctor, therapist and nutritionist read the same notes" },
+  ],
+  people: [
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Medical lead", text: "[Specialty, e.g. internal medicine]. Leads root-cause calls and reviews every plan.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-1.webp" },
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Sexual health physician", text: "[Specialty]. Erectile, ejaculation and desire concerns, with your therapist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-2.webp" },
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Metabolic health physician", text: "[Specialty]. Weight, blood sugar and energy, with your nutritionist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-3.webp" },
+  ],
+  footnote: "Photos, names and registration details are placeholders until your doctors are confirmed.",
+} as const;
+
+// Section 9 · Privacy. The page's quiet promise. Every line here is a product rule, not marketing.
+export const privacy = {
+  title: { before: "Nobody needs to know but", em: "you." },
+  intro: "Privacy isn't a setting at maxmen. It's how everything is built, from the box to the notification on your phone.",
+  promises: [
+    { icon: "box", title: "A plain box", text: "Unmarked packaging. Nothing on the outside says what's inside, or who it's from." },
+    { icon: "lock", title: "Private records", text: "Your notes are seen only by the people treating you. Never sold, never shared for ads." },
+    { icon: "bell", title: "Quiet notifications", text: "No condition is ever named on your lock screen, in an email subject or on a bank statement." },
+    { icon: "toggle", title: "Your data, your choice", text: "You choose what you share, item by item, and can withdraw consent any time." },
+  ],
+  lock: { time: "9:41", date: "Tuesday, 8 December", app: "maxmen", ago: "now", text: "You have a new message from maxmen." },
+} as const;
+
+// Section 10 · Questions men actually ask.
+export const faq = {
+  title: { before: "Questions men actually", em: "ask." },
+  items: [
+    { q: "Will anyone find out?", a: "No. Your records are seen only by your care team, packaging is plain, and messages, emails and bank statements never name a condition. You decide what you share, item by item." },
+    { q: "What happens on the ₹69 call?", a: "Thirty minutes with a registered doctor, by video or audio. You talk it through your way, the doctor explains what they think sits behind it, and you leave with a clear next step." },
+    { q: "Do I have to sign up for anything after?", a: "No. The call is complete on its own. If a plan makes sense, your doctor explains what it involves and what it costs, and the decision is yours." },
+    { q: "Will I have to take medicines?", a: "Not necessarily. Many plans start with sleep, food, stress and movement. If your doctor thinks medicine would help, they'll explain why, and the choice stays with you." },
+    { q: "Who are the doctors?", a: "Registered medical practitioners in India. You'll see your doctor's name, qualification and State Medical Council registration number before your call." },
+    { q: "What if I need to cancel or reschedule?", a: "[Refund and reschedule policy to be confirmed.]" },
+  ],
+  card: {
+    price: "₹69",
+    detail: "30 minutes with a doctor",
+    points: ["Video or audio, your choice", "No obligation after the call", "Private from the first click"],
+  },
+} as const;
+
+// Section 11 · Closing. Conversion point 3.
+export const closing = {
+  title: { before: "Make today the day you feel like", em: "yourself." },
+  sub: "Private, doctor-led care that looks at the whole of you. Start with one unhurried conversation.",
+} as const;
+
+export const footer = {
+  links: [
+    { label: "Sexual health", href: "#programs" },
+    { label: "Weight loss", href: "#programs" },
+    { label: "How it works", href: "#how-it-works" },
+    { label: "Our experts", href: "#experts" },
+    { label: "FAQ", href: "#faq" },
+  ],
+  legal: ["Privacy policy", "Terms of use", "Refunds", "Medical disclaimer", "Grievance officer"],
+  company: "[Company legal name] · CIN [number] · [Registered address]",
+  disclaimer: "maxmen provides online consultations with registered medical practitioners under the Telemedicine Practice Guidelines, 2020. It is not for emergencies: if you need urgent help, call 112 or go to your nearest hospital. Results vary from person to person.",
+  contact: "[care@maxmen.in]",
+} as const;
+
+// Care, up close. Four looping macro films (poster stills until the videos arrive). Each card:
+// a line, a still/video, and one small glass chip of the product so it reads as care, not stock.
+// To add a film: set `video` to "/video/<name>.mp4" (and a .webm beside it); the poster stays.
+export const upClose = {
+  title: { before: "Care, up", em: "close." },
+  intro: "What a maxmen plan actually feels like, week to week.",
+  cards: [
+    { title: "A doctor who listens", poster: "/photos/hero/hand-on-chest.webp", w: 1670, h: 941, pos: "60% 50%", video: "", chip: { who: "Your doctor", text: "Let's start with your sleep." } },
+    { title: "One plan, written for you", poster: "/photos/hero/held-forearm.webp", w: 1672, h: 941, pos: "55% 50%", video: "", chip: { who: "Your plan", text: "Week 3 · 3 experts" } },
+    { title: "Habits that fit your day", poster: "/photos/meal-overhead.jpg", w: 1536, h: 1024, pos: "50% 50%", video: "", chip: { who: "Today", text: "20 minute walk after dinner" } },
+    { title: "Private, start to finish", poster: "/photos/texture-water.jpg", w: 1536, h: 1024, pos: "50% 50%", video: "", chip: { who: "Delivered", text: "Plain box, no labels" } },
+  ],
+} as const;
+
+// How it works (replaces "Your first 30 minutes"). Voy-style timeline, four steps.
+// Each step's `image` is a stand-in from the library until the generated stills arrive
+// (prompts in the project doc claude/how-it-works-image-prompts.md).
+export const howItWorks = {
+  title: { before: "How it", em: "works." },
+  steps: [
+    {
+      title: "Book your care session",
+      text: "Pick a time that suits you and pay ₹69. It takes about two minutes, and nothing on your statement says what it's for.",
+      checks: ["30 minutes, video or audio", "Private from the first click", "No obligation after the call"],
+      image: { src: "/photos/consult-home.jpg", w: 1024, h: 1536, pos: "50% 40%", alt: "A man on his sofa at home, smiling at his phone." },
+      chip: { icon: "calendar", title: "Care session booked", meta: "Tue · 7:30 pm" },
+      pills: ["Video", "Audio"],
+      cta: true,
+    },
+    {
+      title: "Connect with a care expert",
+      text: "A registered doctor joins you at your time. You talk it through your way, and they work out what's really behind it.",
+      checks: ["Doctor's name and registration shown before you join", "Video or audio, your choice", "Private and confidential"],
+      image: { src: "/photos/portrait-45.jpg", w: 1024, h: 1536, pos: "50% 30%", alt: "A man in a linen shirt listening calmly, warm light on his face." },
+      chip: { icon: "video", title: "Call with Dr [Name]", meta: "Live · 12:04" },
+      pills: [],
+      cta: false,
+    },
+    {
+      title: "Start your treatment",
+      text: "Your doctor, therapist and nutritionist agree one plan. If medicine is part of it, it arrives in a plain box with no labels.",
+      checks: ["One plan from three experts", "Medicine only if your doctor recommends it", "Discreet delivery"],
+      image: { src: "/photos/meal-overhead.jpg", w: 1536, h: 1024, pos: "45% 50%", alt: "A home-cooked Indian meal on a stone counter in morning light." },
+      chip: { icon: "plan", title: "Your plan is ready", meta: "3 experts · 1 plan" },
+      pills: ["Doctor", "Therapist", "Nutritionist"],
+      cta: false,
+    },
+    {
+      title: "Experience personalised care",
+      text: "Short weekly check-ins, and a plan that adjusts as your week does. Your care team is a message away between sessions.",
+      checks: ["Weekly check-ins", "Your plan adapts to your life", "Message your team between sessions"],
+      image: { src: "/photos/run-dawn.jpg", w: 1536, h: 1024, pos: "38% 50%", alt: "A man running along the sea front at sunrise." },
+      chip: { icon: "check", title: "Weekly check-in", meta: "Plan updated today" },
+      pills: [],
+      cta: false,
+    },
+  ],
+} as const;
+
+// Care that fits your life (replaces "Care, up close."). Voy-style bento of four soft cards.
+export const fitsLife = {
+  title: { before: "Care that fits your", em: "life." },
+  cards: {
+    call: "See your doctor from anywhere",
+    box: "Delivered in a plain box",
+    calendar: "Move check-ins around your week",
+    chat: "Your care team, a message away",
+  },
+  chat: [
+    { from: "team", who: "Your care team", text: "Hi! Just checking in. How did this week go?" },
+    { from: "you", text: "Better than last week. Sleeping earlier now." },
+  ],
+  month: "January 2027",
+} as const;

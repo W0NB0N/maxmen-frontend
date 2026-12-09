@@ -1,0 +1,173 @@
+# maxmen web: design decisions
+
+Sources of truth: brand book + design system (tokens/tokens.json), `claude/homepage-structure.md`
+and `claude/homepage-copy.md` in the claude.ai project. This file records build-level decisions.
+
+## Concept card
+- **Idea:** the best clinic in the city, lit by golden hour. Precise like a medical record, warm like late sun.
+- **Metaphor:** a clinical chart laid on a sunlit table: hairline rules, small exact labels, one human face.
+- **Entrance (every page load):** a dark-teal screen plays the supplied animation
+  "maxmen-6-mark-outline-fill-dark" (6 s, the slowest in the pack: a hairline draws the mark, then it
+  fills with Lume), with the mark at roughly 140 px on phones and 225 px on desktop. When the video
+  ends, the screen washes away into the hero photograph.
+- **Hero:** full-bleed golden-hour scenes that crossfade slowly with a gentle push-in (landscape frames on
+  desktop, portraits on phones), Bone serif headline over a Petrol scrim, and the "clinical record" card
+  whose review tick draws in Teal. A pause control with a progress ring satisfies WCAG 2.2.2.
+- **Emotion (first 3 s):** calm, exact, safe. "This is a real clinic, and nobody here will judge me."
+- **Motion verb:** *settle.* Things fade in and rise 12 px, then rest. Nothing bounces, nothing spins.
+- **Screenshot:** the serif "Feel like *yourself* again." beside the sunlit face, with the record card.
+
+## System
+- **Palette (tokens only):** ground Bone #F4EFE6 · ink #0E2A2D · muted #56625F · line #D8CFBF ·
+  voice Teal #0B6E68 · deep Petrol #143E42 · light Lume #8EE6CF (dark grounds only).
+- **Type:** Instrument Serif (display only, 1 italic word per headline, never bold, ≥ 28 px);
+  Host Grotesk for everything else; eyebrows SemiBold caps 0.12em. Fluid display: 56 → 104 px.
+- **Grid:** 12 cols, 1280 max, 32 gutter desktop; 4 cols, 16 gutter mobile.
+- **Shape:** radii 24 (cards) and 36 (hero panels); every button is a pill.
+- **Motion:** ease `cubic-bezier(0.2, 0.7, 0.2, 1)` (registered as GSAP CustomEase "brand");
+  160 / 240 / 400 / 600 ms. Fades + 12 px rises only. Ambient loops (the breath) are the one
+  exception to the duration range, are ≤ 1.5% amplitude, pause off-screen and are off under
+  reduced motion.
+
+## Build decisions
+- **Next.js 15 App Router + TypeScript, plain CSS modules on generated tokens.** Tokens are generated
+  from `tokens/tokens.json` by `scripts/build-tokens.mjs` (runs before every build).
+- **No Lenis (native scroll).** Most visitors are on mid-range Android over 4G; smooth-scroll JS
+  costs main-thread time and fights native momentum. Calm comes from layout and pacing instead.
+- **The entrance needs no JS bundle:** a head script sets html.intro; an inline script gives the video
+  its source (only when the intro will play) and releases the hero on the video's `ended` event, with
+  safety nets for a play error, blocked autoplay and a 9–10 s cap. Never under reduced motion.
+- **Extra hero scenes mount after the entrance**, so only the first image competes with first paint.
+- **Scroll states use IntersectionObserver** (nav solid, nav CTA, mobile bar): sturdier than scroll
+  maths when a slow phone shifts layout after hydration, and no work while scrolling.
+- **GSAP owns everything scroll-driven** (nav state, mobile booking bar, later section signatures),
+  on one clock, through `usePage`-style effects that clean up on unmount.
+- **Booking overlays, not routes:** CTAs call `openBooking(program?)`. The URL never carries a
+  condition. Overlays close with Escape and the Android back gesture.
+- **Primary-button treatment:** a Petrol fill rises inside the pill on hover (clip-path), the arrow
+  settles 4 px right; press scales to 0.98. One treatment, reused everywhere.
+- **One primary per view:** on mobile the nav shows no booking button; the sticky booking bar takes
+  over once the hero CTA has left the screen.
+
+## Homepage sections 2–4 (motion thesis)
+- **Icon strip (Sand):** one sentence about the method. Custom line icons in the stroke language of the
+  sentence open *inside* the line when it enters view, pushing the words apart: the method literally
+  makes room. One-shot, 700 ms per icon, staggered 120 ms. Static icons under reduced motion.
+- **2 a.m. (Night theme, the page's one dark scroll scene):** focal moment. A private search field types
+  his real questions; each one "submits" and rises into a history stack that recedes in depth (fade,
+  blur, scale) while the clock beside it moves later into the night. Scrolling is time passing. Then the
+  stack dissolves and the answer settles: "You're not the only one asking." plus one cited figure.
+  Scroll-scrubbed (sticky stage), reversible; static list + answer without JS or with reduced motion.
+- **Programs (Bone):** two tall photo cards, the whole card is the button; image eases in scale on hover
+  (child moves, card stays still). The one primary button sits in the "Not sure?" bar.
+- **One plan (Sand):** scroll story. Three hairline threads (body, mind, habits) draw one after another
+  while the matching expert's sentence takes the stage, then converge into a single trunk that ends in
+  the maxmen mark. Scroll-scrubbed (sticky stage), reversible; full diagram + all steps without JS.
+- Scroll scenes start live only after hydration (data-live), so no-JS and reduced-motion visitors get
+  complete static content; the switch happens below the fold, so it never shifts what is on screen.
+
+## December 2026 update: lighter grounds, sans headlines, glass and light
+- Light sections are all Bone (#F4EFE6); Sand is no longer used as a section ground. Depth comes from
+  soft halos (`.halo-ground`, radial Lume + Sun at low opacity) instead of a second ground colour.
+- Section headlines are Host Grotesk (`.heading`: 560, -0.045em, 40→76px). The one accent word in a
+  headline (`<em>`) is Instrument Serif italic in Teal. Instrument Serif on its own is reserved for
+  signature moments: the hero line, "You're not the only one asking.", minute numerals, the ₹69
+  price and the closing line.
+- Glass (frosted, hairline white edge, soft shadow) is used for UI that sits on photography or light:
+  call cards, notes, promises, the FAQ booking card. Never on plain Bone body copy.
+- Rendered devices (phone, lock screen) are built in CSS, not screenshots, and never show outcomes,
+  numbers or condition names.
+- Sections: Hero · Icon strip · 2 a.m. · Programs · One plan · First 30 minutes · Pocket · Statement ·
+  Experts · Privacy (Petrol) · FAQ · Closing · Footer.
+
+## Paused 8 Dec 2026 · homepage "Voy quality" pass (in progress)
+Decided: light (300) headlines sitewide; sticky booking bar on every device; landing pages at
+/sexual-health and /weight-loss (built after the homepage).
+Done in code, built, NOT yet reviewed or published to the preview:
+- `.heading` is now weight 300, -0.04em (italic serif accent word unchanged).
+- Nav: Voy layout (menu + "What we treat" left, lockup centred, "How it works" pill right), always on Bone; nav CTA removed.
+- Hero photo sits in a rounded frame inset under the nav.
+- Booking bar (MobileBookBar) now shows on all devices: glass bar, mark tile, "₹69 root-cause call", Ember button.
+Next: review those screens, publish, then the "Care, up close" video-card row (clinical macro loops,
+poster stills until the videos arrive), soft light washes between sections, Voy-style closing card.
+After the homepage: the two landing pages (structure agreed in chat: hero, pill wheel, self-check, dark
+"why it happens", sticky timeline, plan bento, comparison, experts, FAQ, closing).
+
+## 9 Dec 2026 · Redesign: "Fog lifting"
+Supersedes the earlier decisions below where they conflict (history kept above).
+
+### Concept
+- **Idea:** care that arrives the way morning fog clears. Everything starts private and soft, and comes
+  into focus as you move toward a plan.
+- **Metaphor:** golden-hour light through mist on a clinic window. Frosted glass is privacy; clearing is
+  clarity.
+- **Motion verb:** *clear.* Things arrive out of a soft blur and settle into focus (opacity, a 14 to 20 px
+  rise and a blur of 6 to 14 px to 0, 0.9 to 1.3 s on `--ease-clear`). Hovers lift fog (a blurred layer
+  thins, a photo leans in) or flood light (fills grow from the pointer).
+- **Signature moments:** the preloader clearing into the hero; the How it works lifeline (pinned
+  horizontal journey, a single line drawing through every station); the footer wordmark.
+
+### System
+- **Palette (tokens + atmosphere tints in globals.css):** Bone #F5F7F5 ground · Mist #E6ECE9 · Ink #0E2A2D ·
+  Muted #56625F · Petrol #143E42 · Night #0A1F22 · Teal #0B6E68 (voice) · Lume #8EE6CF (dark grounds) ·
+  Sun #C98A4B · Ember #EE9443 (booking only). Tints for gradients/bento only: `--lume-mist` #DDF5EC,
+  `--sun-haze` #F6E5D1, `--dawn` #F2C9A0, `--sage` #CFE3D6, `--sky` #CFE0E4, `--deep-teal` #0F3437.
+  No purple, no blue-violet, no neon.
+- **Type:** Host Grotesk for everything; section headlines `.heading` weight 300, -0.045em. One `<em>` per
+  headline in Instrument Serif italic (Teal on light, Lume on dark). Hero line is Instrument Serif at
+  `--t-hero` (60→160 px). Labels are sentence case; no tracked-uppercase eyebrows above every heading.
+- **Shape:** cards 28 px (`--r-card`), panels 36 px (`--r-panel`), every button a pill, glyph tiles ~0.3×size.
+- **Grid:** 12 columns, 1280 max, gutter 16 → 24 px (`.container`).
+
+### Atmosphere (src/components/atmosphere, globals.css)
+- **Grain:** `.grain` (overlay noise on any positioned box, `--grain-o` to tune) and built into `.field`,
+  `FogImage` and glyph planes. Static tile, never animated.
+- **Fog on photographs:** `<FogImage fog="edges|bottom|left|right|top|veil|heavy|custom">` stacks the sharp
+  photo, its own pre-blurred copy (public/photos/fog, `node scripts/build-fog.mjs`) under a mask, and
+  grain. In a `[data-fog-host]` parent, hover/focus lifts the fog. No live CSS blur on photographs.
+- **Light fields:** `<Field tone="bone|mist|night|petrol|dawn" />` as the first child of a section with
+  `position: relative; isolation: isolate`. Soft gradients drift toward the lagged pointer (MotionRoot
+  writes `--fx/--fy`), breathe slowly at rest, breathe only on touch, hold still under reduced motion.
+  Any element with `data-pointer` also receives `--fx/--fy`.
+- **Seams:** different grounds hand over through soft bands (`.seam`) or fields, never a hard edge.
+- **Glass:** `.glass` (light) and `.glass-dark` only on photography, fields and dark grounds; never on
+  plain Bone body copy. At most a handful of backdrop-filter layers on screen at once.
+
+### Illustration language
+One system for every icon, spot illustration and rendered device: a soft **orb of light** in a brand tone,
+a **frosted glass plane** laid over it with a hairline light edge (top-left light source), **fine grain**,
+and a **1.5 px rounded line drawing** on a 24 grid (Ink on light, Bone on dark) that draws itself in as
+its section clears into view. `<Glyph name tone size />` is the smallest unit; bigger scenes are composed
+from the same parts (orbs, planes, hairlines). Never outcomes, numbers, condition names or anatomy beyond
+the existing abstract figure. No emoji, no stock 3D blobs, no clip-art.
+
+### Buttons (src/components/ui/Btn.tsx, Button.module.css)
+One treatment, five colourways: `primary` Ember (booking, floods Ink), `lume` (dark grounds, floods
+Bone), `ink` (secondary on Bone, floods Teal), `glass` (on photos, floods Bone), `ghost` / `ghostLight`
+(hairline). Hover: the fill floods from the pointer's entry point, the label eases 2 px, the arrow chip
+inverts and its arrow travels out right while a twin travels in from the left; large buttons have a light
+magnetic pull. Focus-visible shows the hover state; touch floods on press; reduced motion keeps the
+colour change only. One primary per view.
+
+### Motion (src/components/motion/MotionRoot.tsx)
+One clock (GSAP ticker). Lenis smooth scroll on desktop with a fine pointer only; touch keeps native
+scroll. `[data-reveal]` / `[data-lines] > [data-line]` clear in once. `[data-parallax="0.12"]` moves by
+±12% of its height. Reduced motion: no smooth scroll, parallax, pins, scrubs or pointer fields; all
+content visible.
+
+### Navigation, preloader, booking bar
+- **Nav:** slim (56/60 px) after hims.com; lockup left; "How it works", "Our doctors" (≥1024), a small
+  Ember "Book · ₹69" pill (≥900) and a round Menu button. Clear over the hero, frosted Bone after it,
+  steps away on scroll down and returns on scroll up. Menu = right-side drawer (`Drawer.tsx`).
+- **Preloader:** replaces the 6 s video. Once per tab session, ≤ 2.4 s, driven by real loading (fonts,
+  hero image, load). Mark draws and fills with Lume, counter climbs, the screen clears into the hero.
+- **Booking bar:** phones and small tablets only (< 900 px); desktop uses the nav pill.
+
+### Sections as built (9 Dec 2026)
+- Page order: Hero → IconStrip → NightQuestions → Programs → FitsLife (bento) → ConnectedCare → Lifeline (How it works) → Pocket → Statement → Experts → Faq → Closing → Footer.
+- Lifeline (`Lifeline.tsx`, copy in `content/lifeline.ts`): pinned horizontal track ≥1024 px with fine pointer; vertical line on touch; ordered list under reduced motion.
+- Bento (`FitsLife.tsx`, `home/bento/`): six tiles on palette tints, tilt + sheen via `gsap.quickTo`, per-tile object animation; plays once in view on touch.
+- Footer (`layout/footer/`): edge-to-edge lockup; "light through fog" hover (masked gradient fill + glyph wave) on the GSAP ticker while on screen.
+- Buttons use a fixed `--btn-ink` so the night theme's flipped `--ink` never lightens a button's dark parts.
+- Keyboard + Lenis: MotionRoot scrolls focus into view when Lenis has overridden the native focus scroll.
+- New copy lives in `content/sections-a.ts`, `sections-b.ts`, `bento.ts`, `lifeline.ts`, `footer-extra.ts`; `site.ts` still holds the shared content.
