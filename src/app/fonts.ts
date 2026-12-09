@@ -1,4 +1,7 @@
-import { Archivo, Geist, Hanken_Grotesk } from "next/font/google";
+import {
+  Archivo, Bricolage_Grotesque, Calistoga, Caprasimo, Fraunces, Funnel_Display, Gabarito, Geist, Gloock,
+  Hanken_Grotesk, Syne, Unbounded, Young_Serif,
+} from "next/font/google";
 import localFont from "next/font/local";
 
 // Type. Three candidate systems, all sans (no decorative serif), switchable for review with
@@ -45,4 +48,23 @@ export const host = localFont({
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
 });
 
-export const fontClasses = [geist.variable, archivo.variable, hanken.variable, host.variable].join(" ");
+// Accent (secondary) face candidates, for review with the accent picker (components/dev/AccentSwitch).
+// Two families: characterful serifs (soft, a little wonky, personal: Fraunces and its kin) and bold
+// display sans (Bricolage and its kin). None preloads; the browser fetches only the one in use.
+// Remove the unused ones once one is chosen. (next/font needs literal options in each call.)
+export const fraunces = Fraunces({ subsets: ["latin"], display: "swap", preload: false, style: ["normal", "italic"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces" });
+export const youngSerif = Young_Serif({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--font-young" });
+export const gloock = Gloock({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--font-gloock" });
+export const caprasimo = Caprasimo({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--font-caprasimo" });
+export const calistoga = Calistoga({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--font-calistoga" });
+export const bricolage = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-bricolage" });
+export const syne = Syne({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-syne" });
+export const unbounded = Unbounded({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-unbounded" });
+export const gabarito = Gabarito({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-gabarito" });
+export const funnel = Funnel_Display({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-funnel" });
+
+export const fontClasses = [
+  geist.variable, archivo.variable, hanken.variable, host.variable,
+  fraunces.variable, youngSerif.variable, gloock.variable, caprasimo.variable, calistoga.variable,
+  bricolage.variable, syne.variable, unbounded.variable, gabarito.variable, funnel.variable,
+].join(" ");

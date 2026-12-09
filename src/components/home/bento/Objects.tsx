@@ -220,37 +220,24 @@ export function CallMode() {
   const [mode, setMode] = useState<"Video" | "Audio">("Video");
   return (
     <div className={s.mode}>
-      {/* A small call window. Video: your doctor on screen with your own view in the corner.
-          Audio: a voice, rings of sound and a waveform, camera off. Same controls underneath. */}
+      {/* A small call window, tilted on a frosted plane like the phone tile. Video: your doctor on
+          screen. Audio: the picture blurs away to a small portrait with rings of sound and a
+          waveform, and the camera button is struck through. */}
       <span className={s.modeArt} aria-hidden="true" data-mode={mode}>
+        <span className={s.modePlane} />
         <span className={s.win}>
-          <span className={s.scene} data-k="video">
-            <svg viewBox="0 0 160 104" className={s.person}>
-              <defs>
-                <linearGradient id="fl-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F2C9A0" /><stop offset="1" stopColor="#D9A274" /></linearGradient>
-                <linearGradient id="fl-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F5F7F5" /><stop offset="1" stopColor="#DCE6E4" /></linearGradient>
-              </defs>
-              <circle cx="80" cy="44" r="17" fill="url(#fl-skin)" />
-              <path d="M66 40c1-11 9-17 16-16 8 1 14 7 13 16-3-5-8-8-15-8-6 0-11 3-14 8Z" fill="#1F2B2C" />
-              <path d="M44 104c2-22 17-34 36-34s34 12 36 34Z" fill="url(#fl-coat)" />
-              <path d="M73 71l7 13 7-13" fill="none" stroke="#0B6E68" strokeWidth="3" strokeLinejoin="round" />
-              <path d="M60 80c2 8 6 12 10 14" fill="none" stroke="#0B6E68" strokeWidth="2.2" strokeLinecap="round" />
-              <circle cx="71" cy="96" r="3.2" fill="#0B6E68" />
-            </svg>
-            <span className={s.self}><i /></span>
-            <span className={s.live}><i />Live</span>
+          <Image src="/photos/portrait-45.jpg" alt="" width={1024} height={1536} sizes="200px" className={s.winFeed} />
+          <span className={s.winShade} />
+          <span className={s.winTag}><i />{mode === "Video" ? "Video" : "Voice"}</span>
+          <span className={s.voice}>
+            <span className={s.rings}><i /><i /></span>
+            <Image src="/photos/portrait-45.jpg" alt="" width={1024} height={1536} sizes="64px" className={s.voiceFace} />
           </span>
-          <span className={s.scene} data-k="audio">
-            <span className={s.rings}><i /><i /><i /></span>
-            <span className={s.avatar}>
-              <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" /><path d="M7 36c1-8 6.5-12.5 13-12.5S32 28 33 36Z" /></svg>
-            </span>
-            <span className={s.wave}>{[5, 9, 14, 8, 12, 6, 10, 4].map((h, i) => <i key={i} style={{ "--h": h, "--k": i } as React.CSSProperties} />)}</span>
-          </span>
-          <span className={s.ctrls}>
-            <i data-k="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" /></svg></i>
-            <i data-k="cam"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2.5" /><path d="m15 11 5.5-3v8L15 13" /><path className={s.slash} d="M3.5 4.5 20 20" /></svg></i>
-            <i data-k="end"><svg viewBox="0 0 24 24"><path d="M3.5 13.5c4.7-4 12.3-4 17 0l-1.8 2.6-3.6-1.2v-2.4a12 12 0 0 0-6.2 0v2.4l-3.6 1.2Z" /></svg></i>
+          <span className={s.wave}>{[4, 8, 13, 7, 11, 5, 9].map((h, i) => <i key={i} style={{ "--h": h, "--k": i } as React.CSSProperties} />)}</span>
+          <span className={s.winBar}>
+            <i><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" /><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0M12 18v3" /></svg></i>
+            <i><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="3" /><path d="m15.5 10.5 5-3v9l-5-3" /><path className={s.slash} d="M3.5 4 20.5 21" /></svg></i>
+            <i className={s.winEnd}><svg viewBox="0 0 24 24"><path d="M3.5 13.5c4.7-4.2 12.3-4.2 17 0l-1.8 2.3a1 1 0 0 1-1.3.2l-2.2-1.4a1 1 0 0 1-.4-1v-1.5a11 11 0 0 0-5.6 0v1.5a1 1 0 0 1-.4 1L6.6 16a1 1 0 0 1-1.3-.2z" /></svg></i>
           </span>
         </span>
       </span>

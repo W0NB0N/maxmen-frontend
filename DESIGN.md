@@ -252,3 +252,51 @@ content visible.
 - **Connected care:** an undrawn connector hid its round cap only once it started drawing, which
   left a stray dot by the plan card; undrawn paths are now hidden.
 
+
+## 10 Dec 2026 (later) · Arch gap and bowl, 1 in 6, bento back to v1, accent review
+- **Arches:** each curtain section sits one arch height (`--arch-h`) below the section before; its
+  `ArchEdge` fills that gap. The hold starts when the arch's top meets the screen's bottom, so the
+  screen before is whole (the icon line centred, the 2 a.m. figures, the bento's last row) before
+  anything covers it. Into the light the edge is a bowl (the dark bulges down), into the night a
+  dome; both have a broad, diffused ember band. With curtains off (`html.curtains` absent) the gap
+  is painted in the previous section's colour (`from`).
+- **Nav:** no booking button (the glass bar carries booking). "How it works" and "Our doctors" get
+  the same drawn hairline on hover as "What we treat".
+- **2 a.m. figures:** number and line beside each graphic (from 1000 px), sources in a row under
+  their own figure (phones: each source shows with its figure). The second figure leads with
+  "1 in 6" beside six men (one lit amber); the age bars run under both.
+- **Bento:** restored to the first version (main branch), then a new video/audio visual: a small
+  tilted glass call window with the doctor's photo; Audio blurs the picture to a round portrait with
+  sound rings and a waveform, and strikes through the camera.
+- **Statement steps:** one width, each a step left of the one above (both edges step).
+- **Doctors:** no booking button, no seal above the title; arrows above the rail, on screen with the cards.
+- **Accent font review:** `components/dev/AccentSwitch` (always shown, bottom left; under the nav on
+  phones) switches the accent face live: Sans, Instrument Serif, Fraunces, Playfair Display,
+  Cormorant Garamond, DM Serif Display, Newsreader, Bricolage Grotesque. Remove it, its script and
+  the unused faces in `app/fonts.ts` before production.
+
+## 10 Dec 2026 (evening) · Rising dome, accent shortlist, quieter CTAs
+- **Arches, after the ohimark reveal:** each boundary is now a dome that rises from the bottom of
+  the incoming section (`ArchEdge`, an overlay one `--arch-h` (14svh) above the section and one
+  screen tall). A `radial-gradient(80% 100svh at 50% 100%)` lays wide colour bands (new ground →
+  ember → peach → old ground) and GSAP scrubs its `scaleY` 1 → 0 (`power1.in`, section top at the
+  screen's bottom → 8 % from the top; `motion/Curtains`). The bands are wide and curved at first,
+  then thin and flatten as it rises. Both directions use the dome (round 5's bowl is gone); colours are
+  fixed (Bone, Night) because a night section redefines the surface tokens.
+- **Accent shortlist** (dev picker, now bottom right on desktop): characterful serifs (Fraunces with
+  SOFT/WONK, Young Serif, Gloock, Caprasimo, Calistoga) and bold display sans (Bricolage, Syne,
+  Unbounded, Gabarito, Funnel Display). None preloads. Remove the losers once one is chosen.
+- **2 a.m. figures:** the sources sit at the scene's bottom left, clear of the booking bar (just above
+  it between 900 and 1279 px); on phones each still shows with its own figure. Figure 2 reads
+  "1 in 6 Indian men had erectile dysfunction in a community study (15.8%)".
+- **Bento:** the plain box is larger and set lower, so the tile's edge cuts its front corner.
+- **How it works:** every station is illustrated (no photos): a glass call window, three experts
+  whose threads run unbroken into the plan, and a progress line over the check-in week. Lines reveal
+  with a clip-path wipe (a dash offset broke on stretched, non-scaling strokes).
+- **Doctors:** three cards in a static grid, clear portraits (no fog), no rail or arrows.
+- **Icon line:** plain type, no icon tiles; "a way forward" carries the accent.
+- **Booking bar:** shows whenever no other booking button is on screen (an observer over every
+  `[data-btn]` outside the bar, nav and dialogs).
+- **CTA hover, everywhere:** a subtle shift of the button's own colour, and the chip's arrow turns
+  to point up and right (−45°). Same on program cards and the booking sheet's choices. Replaces the
+  flood and the travelling twin arrow.

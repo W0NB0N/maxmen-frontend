@@ -2,7 +2,7 @@
 // The booking bar (every device): shortly after the page settles, the maxmen mark rises at
 // the foot of the screen in a glass circle, then slides left while the glass stretches into a pill,
 // revealing the offer and the one Ember button. It folds back into the mark and sinks when it steps
-// aside (sections with their own booking button, or while the booking sheet is open).
+// aside whenever another booking button is on screen, and while the booking sheet is open.
 import { useEffect, useRef, useState } from "react";
 import { BookButton } from "@/components/booking/BookButton";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -31,18 +31,34 @@ export function MobileBookBar() {
     return [[r.left + 30, y], [r.left + r.width / 2, y], [r.right - 30, y]];
   }) === "dark";
   const { isOpen } = useBooking();
-  // One primary button per view: step aside while the closing card (which has its own) is on screen.
+  // Shown whenever no other booking button is on screen, hidden while one is (one primary per
+  // view). Every pill button carries [data-btn]; those in the bar, the nav and dialogs don't count,
+  // nor does one that is hidden (a scene can keep its button invisible until it clears in).
   const [atEnd, setAtEnd] = useState(false);
   useEffect(() => {
-    // Sections that carry their own booking button.
-    const own = ["statement", "start", "connected", "experts", "faq"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const seen = new Set<Element>();
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const any = [...seen].some((el) => getComputedStyle(el).visibility !== "hidden" && el.getClientRects().length > 0);
+      setAtEnd(any);
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(check); };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-      setAtEnd(seen.size > 0);
-    }, { threshold: 0.01 });
-    own.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+      schedule();
+    }, { threshold: 0.5 });
+    const scan = () => {
+      io.disconnect(); seen.clear();
+      document.querySelectorAll("[data-btn]").forEach((el) => {
+        if (bar.current?.contains(el) || el.closest('header, [role="dialog"], [aria-modal="true"]')) return;
+        io.observe(el);
+      });
+    };
+    scan();
+    const t = window.setTimeout(scan, 2500); // late scenes
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => { io.disconnect(); window.clearTimeout(t); window.removeEventListener("scroll", schedule); cancelAnimationFrame(raf); };
   }, []);
   const visible = shown && !isOpen && !atEnd;
   return (

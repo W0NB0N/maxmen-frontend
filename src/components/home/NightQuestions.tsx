@@ -66,7 +66,8 @@ export function NightQuestions() {
     const source = q<HTMLDivElement>("[data-source]");
     const panelA = q<HTMLDivElement>('[data-panel="a"]');
     const panelB = q<HTMLDivElement>('[data-panel="b"]');
-    const num2 = q<HTMLSpanElement>("[data-num2]");
+    const srcA = q<HTMLParagraphElement>('[data-for="a"]');
+    const srcB = q<HTMLParagraphElement>('[data-for="b"]');
     const bars = Array.from(el.querySelectorAll<HTMLElement>("[data-bar]"));
     const ageNums = Array.from(el.querySelectorAll<HTMLElement>("[data-age]"));
     let lastOn = -1;
@@ -155,10 +156,12 @@ export function NightQuestions() {
       panelA.style.opacity = String(1 - sw * (narrow ? 1 : 0));
       panelB.style.opacity = String(b2);
       panelB.style.transform = `translate3d(0, ${18 * (1 - b2)}px, 0)`;
+      // Phones: each source shares one place and shows with its own figure.
+      srcA.style.opacity = narrow ? String(1 - sw) : "";
+      srcB.style.opacity = narrow ? String(sw) : "";
       const g = ease(clamp(narrow ? (p - 0.92) / 0.06 : (p - 0.87) / 0.09));
       bars.forEach((bar) => { bar.style.scale = `${g.toFixed(4)} 1`; });
       ageNums.forEach((n) => { n.textContent = (parseFloat(n.dataset.age!) * g).toFixed(1); });
-      num2.textContent = (SEX.value * g).toFixed(1);
       el.toggleAttribute("data-people", g > 0.15);
     };
 
@@ -174,7 +177,7 @@ export function NightQuestions() {
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh, { once: true });
     return () => { st.kill(); window.removeEventListener("load", refresh); gsap.set([scene, title, answer, figure, veil, glow, source, ...items], { clearProps: "all" }); dots.forEach((d) => d.setAttribute("data-on", "")); num.textContent = String(STAT_VALUE);
-      gsap.set([panelA, panelB, ...bars], { clearProps: "all" }); num2.textContent = String(SEX.value); ageNums.forEach((n) => { n.textContent = n.dataset.age!; }); el.removeAttribute("data-people"); };
+      gsap.set([panelA, panelB, srcA, srcB, ...bars], { clearProps: "all" }); ageNums.forEach((n) => { n.textContent = n.dataset.age!; }); el.removeAttribute("data-people"); };
   }, [live]);
 
   return (
@@ -239,15 +242,16 @@ export function NightQuestions() {
             </div>
             <div className={styles.panel} data-panel="b">
               <div className={styles.stat}>
-                <p className={styles.value}><span data-num2>{SEX.value}</span><span className={styles.pct}>%</span></p>
+                <p className={styles.value} aria-label="1 in 6"><span>1</span><span className={styles.of}>in</span><span>6</span></p>
                 <p className={styles.statLead}>{SEX.lead}<sup className={styles.ref}>2</sup></p>
               </div>
-              <div className={styles.ageChart} role="img" aria-label={SEX.ages.map((g) => `${g.label}: ${g.value}%`).join(", ")}>
-                <span className={styles.people} aria-hidden="true">
-                  {Array.from({ length: 6 }, (_, k) => (
-                    <svg key={k} viewBox="0 0 24 24" data-lit={k === 0 || undefined}><circle cx="12" cy="7.5" r="4" /><path d="M4 22c.6-5.4 3.8-8.5 8-8.5s7.4 3.1 8 8.5Z" /></svg>
-                  ))}
-                </span>
+              {/* Six men, one lit: the figure at a glance. */}
+              <span className={styles.people} aria-hidden="true">
+                {Array.from({ length: 6 }, (_, k) => (
+                  <svg key={k} viewBox="0 0 24 24" data-lit={k === 1 || undefined}><circle cx="12" cy="7" r="4.2" /><path d="M3.8 23c.6-6 4-9.4 8.2-9.4s7.6 3.4 8.2 9.4Z" /></svg>
+                ))}
+              </span>
+              <div className={styles.ageChart} role="img" aria-label={`About 1 in 6 men. ${SEX.ages.map((g) => `${g.label}: ${g.value}%`).join(", ")}`}>
                 {SEX.ages.map((g, i) => (
                   <span key={g.label} className={styles.ageRow} data-k={i}>
                     <span className={styles.ageLabel}>{g.label}</span>
@@ -260,9 +264,11 @@ export function NightQuestions() {
             </div>
           </figure>
         </div>
+        {/* Sources: bottom left of the scene on wide screens (clear of the booking bar), above the
+            bar on phones, each with its own figure. */}
         <div className={styles.source} data-source>
-          <p><sup>1</sup> {nightCopy.figureSource}</p>
-          <p><sup>2</sup> {SEX.source}</p>
+          <p data-for="a"><sup>1</sup> {nightCopy.figureSource}</p>
+          <p data-for="b"><sup>2</sup> {SEX.source}</p>
         </div>
       </div>
     </section>

@@ -112,9 +112,9 @@
 }
 .chip svg {
   grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
-  stroke-linecap: round; stroke-linejoin: round; transition: translate 560ms var(--ease-clear);
+  stroke-linecap: round; stroke-linejoin: round; transition: rotate 520ms var(--ease-clear);
 }
-.chip svg + svg { translate: -170% 0; }
+.chip svg + svg { display: none; }
 
 /* The card's one button, laid over everything. */
 .hit {
@@ -124,23 +124,22 @@
 .hit:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--r-card); }
 
 /* Hover / focus: the fog lifts and the photo leans in (FogImage, via data-fog-host), the panel
-   rises and clears a little, the chip inverts and its arrow travels. */
+   rises and clears a little, the chip shifts colour and its arrow turns up and right. */
 @media (hover: hover) {
   .card:hover { box-shadow: var(--shadow-lift); }
   .card:hover .panel { translate: 0 -6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 34px 60px -28px rgba(10, 31, 34, 0.6); }
   .card:hover .cta { translate: 2px 0; }
-  .card:hover .chip { background: var(--cta); color: var(--ink); scale: 1.06; }
-  .card:hover .chip svg { translate: 170% 0; }
-  .card:hover .chip svg + svg { translate: 0 0; }
+  .card:hover .chip { background: color-mix(in oklab, var(--ink) 80%, var(--teal)); }
+  .card:hover .chip svg { rotate: -45deg; }
 }
 .card:has(.hit:focus-visible) { --fog-o: 0.25; }
 .card:has(.hit:focus-visible) .panel { translate: 0 -6px; }
-.card:has(.hit:focus-visible) .chip { background: var(--cta); color: var(--ink); }
-.card:has(.hit:focus-visible) .chip svg { translate: 170% 0; }
-.card:has(.hit:focus-visible) .chip svg + svg { translate: 0 0; }
+.card:has(.hit:focus-visible) .chip { background: color-mix(in oklab, var(--ink) 80%, var(--teal)); }
+.card:has(.hit:focus-visible) .chip svg { rotate: -45deg; }
 .card:has(.hit:active) .panel { scale: 0.99; }
 @media (hover: none) {
-  .card:has(.hit:active) .chip { background: var(--cta); color: var(--ink); }
+  .card:has(.hit:active) .chip { background: color-mix(in oklab, var(--ink) 80%, var(--teal)); }
+  .card:has(.hit:active) .chip svg { rotate: -45deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .panel, .cta, .chip svg { translate: none !important; }

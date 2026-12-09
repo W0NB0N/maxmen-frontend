@@ -42,12 +42,7 @@ export type Program = "sexual-health" | "weight-loss" | "unsure";
 // Icon strip: one sentence about the method. Icons open inside the line on scroll.
 // Each part is text, or an icon id that sits right after the text before it.
 export const strip = {
-  parts: [
-    { text: "We find" }, { icon: "search" },
-    { text: "what's really holding men back" }, { icon: "link" },
-    { text: "and build them a way forward" }, { icon: "growth" },
-    { text: "." },
-  ],
+  line: { before: "We find what's really holding men back and build them", em: "a way forward", after: "." },
 } as const;
 
 // Section 2 · The questions you ask at 2 a.m.

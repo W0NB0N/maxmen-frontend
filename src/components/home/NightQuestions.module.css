@@ -92,19 +92,22 @@
   text-align: left;
 }
 @media (min-width: 900px) { .figure { grid-template-columns: 1fr 1fr; } }
-/* Each figure: the number and its line, then its graphic. */
+/* Each figure: the number and its line, then its graphic; side by side from 1000 px, so the
+   whole answer fits one screen above the booking bar. */
 .panel { display: grid; gap: 22px; align-content: start; justify-items: start; }
+@media (min-width: 1000px) { .panel { grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: start; } }
 .stat { display: grid; gap: 14px; justify-items: start; }
 .value {
   display: flex; align-items: baseline;
   font-family: var(--f-display); font-weight: var(--display-weight, 300);
-  font-size: clamp(3.75rem, 2.4rem + 4.2vw, 7rem);
+  font-size: clamp(3.5rem, 2.2rem + 3.6vw, 6rem);
   line-height: 0.9; letter-spacing: var(--display-tracking, -0.05em);
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--bone);
 }
 .pct { font-size: 0.5em; margin-left: 0.06em; color: var(--lume); }
-.statLead { max-width: 26ch; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.4; letter-spacing: -0.015em; color: rgba(245, 247, 245, 0.9); }
+.of { font-size: 0.42em; margin-inline: 0.22em; color: #F2B27A; letter-spacing: -0.02em; }
+.statLead { max-width: 24ch; font-size: clamp(1rem, 0.92rem + 0.3vw, 1.1875rem); line-height: 1.4; letter-spacing: -0.015em; color: rgba(245, 247, 245, 0.9); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: rgba(245, 247, 245, 0.7); }
 .legend li { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 10px rgba(142, 230, 207, 0.6); }
@@ -126,11 +129,19 @@
 .dotsCaption { position: absolute; left: 0; right: 0; bottom: 0; font-size: 12px; color: rgba(245, 247, 245, 0.55); white-space: nowrap; }
 
 /* Sexual wellness figure: six men, one lit (about 1 in 6), then two age bars on a 0 to 30% scale. */
-.ageChart { position: relative; display: grid; gap: 12px; width: min(440px, 100%); padding-bottom: 26px; }
-.people { display: flex; gap: 6px; margin-bottom: 4px; }
-.people svg { width: 26px; height: 26px; fill: rgba(245, 247, 245, 0.14); transition: fill 600ms var(--ease), filter 600ms var(--ease); }
-.section:not([data-live]) .people svg[data-lit], .section[data-people] .people svg[data-lit] { fill: #F2B27A; filter: drop-shadow(0 0 8px rgba(242, 178, 122, 0.7)); }
-.ageRow { display: grid; grid-template-columns: 7.5em 1fr 3.6em; align-items: center; gap: 12px; font-size: 13px; color: rgba(245, 247, 245, 0.7); }
+.ageChart { position: relative; display: grid; gap: 10px; width: min(420px, 100%); padding-bottom: 26px; }
+/* Second figure: "1 in 6" beside the six men; the age bars run under both. */
+@media (min-width: 1000px) { .panel[data-panel="b"] .ageChart { grid-column: 1 / -1; } }
+/* Six men in two rows of three; one lights amber, larger, with a halo. */
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; justify-items: center; }
+.people svg {
+  width: clamp(40px, 3.4vw, 52px); height: auto; aspect-ratio: 1; overflow: visible;
+  fill: rgba(245, 247, 245, 0.13); transition: fill 600ms var(--ease), filter 600ms var(--ease), scale 700ms var(--spring);
+}
+.section:not([data-live]) .people svg[data-lit], .section[data-people] .people svg[data-lit] {
+  fill: #F2B27A; scale: 1.12; filter: drop-shadow(0 0 14px rgba(242, 178, 122, 0.75));
+}
+.ageRow { display: grid; grid-template-columns: 6.2em 1fr 3em; align-items: center; gap: 10px; font-size: 12.5px; color: rgba(245, 247, 245, 0.72); }
 .ageTrack { position: relative; height: 10px; border-radius: 99px; background: rgba(245, 247, 245, 0.08); overflow: hidden; }
 .ageTrack i {
   position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--w) * 100%); border-radius: inherit; transform-origin: 0 50%;
@@ -139,15 +150,16 @@
 .ageRow[data-k="1"] .ageTrack i { background: linear-gradient(90deg, #8EE6CF, #F2B27A); box-shadow: 0 0 14px rgba(242, 178, 122, 0.6); }
 .ageValue { font-weight: 500; color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
 
-.ref, .source sup { font-size: 0.62em; vertical-align: super; line-height: 0; color: var(--ink-muted); margin-left: 2px; }
-/* Source: small, bottom right of the scene. */
+.ref, .source sup { font-size: 0.62em; vertical-align: super; line-height: 0; color: rgba(245, 247, 245, 0.7); margin-left: 2px; }
+/* Sources: a row under the figures, each under its own. */
 .source {
-  justify-self: end;
-  display: grid; gap: 4px;
-  max-width: 52ch;
-  font-size: 11.5px; line-height: 1.5; text-align: right;
-  color: rgba(245, 247, 245, 0.5);
+  grid-column: 1 / -1;
+  display: grid; gap: 6px clamp(24px, 4vw, 64px);
+  font-size: 11.5px; line-height: 1.5; text-align: left;
+  color: rgba(245, 247, 245, 0.62);
 }
+.source p { max-width: 58ch; }
+@media (min-width: 900px) { .source { grid-template-columns: 1fr 1fr; } }
 
 /* ----------------------------------------------------------------------- live scroll scene */
 .section[data-live] {
@@ -298,23 +310,37 @@
 .section[data-live] .answer .answerLine { font-size: clamp(3.5rem, 1.6rem + 7.5vw, 9.5rem); max-width: none; white-space: nowrap; }
 /* The figure sits under the centre; the answer rises above it. */
 .section[data-live] .figure { position: absolute; left: 50%; top: 100%; translate: -50% 0; opacity: 0; will-change: opacity, transform, filter; }
-.section[data-live] .source {
-  position: absolute; z-index: 2; right: var(--gutter); bottom: calc(84px + env(safe-area-inset-bottom));
-  opacity: 0;
-}
-@media (min-width: 900px) { .section[data-live] .source { bottom: 28px; } }
 
 @media (max-width: 767px) {
   .figure { gap: 22px; justify-items: center; }
   .panel { justify-items: center; }
   .stat { justify-items: center; text-align: center; }
   .legend { justify-content: center; }
+  .source { text-align: center; }
+  .source p { margin-inline: auto; }
+}
+
+/* Live: the sources sit at the scene's foot, clear of the booking bar (bottom left on wide
+   screens; on phones above the bar, one at a time with its figure). */
+.section[data-live] .source {
+  position: absolute; z-index: 3; left: var(--gutter); bottom: 22px; opacity: 0;
+  grid-template-columns: 1fr; gap: 4px;
+  /* Ends before the centred booking bar (about 620 px wide). */
+  width: calc((100vw - 640px) / 2 - var(--gutter) - 20px);
+  font-size: 11px; line-height: 1.45; text-align: left;
+}
+/* Too narrow beside the bar: sit just above it instead, still on the left. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .section[data-live] .source { width: min(46vw, 440px); bottom: 104px; }
+}
+@media (max-width: 899px) {
+  .section[data-live] .source { right: var(--gutter); width: auto; bottom: calc(92px + env(safe-area-inset-bottom)); text-align: center; font-size: 10.5px; }
 }
 
 /* Live, phones and tablets: the two figures share one place; the second replaces the first. */
 @media (max-width: 899px) {
   .section[data-live] .figure { grid-template-columns: 1fr; }
   .section[data-live] .panel { grid-area: 1 / 1; }
-  .section[data-live] .source { font-size: 10.5px; }
+  .section[data-live] .source p { grid-area: 1 / 1; }
 }
 .section[data-live] .panel[data-panel="b"] { opacity: 0; will-change: opacity, transform; }

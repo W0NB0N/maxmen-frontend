@@ -14,7 +14,7 @@ export const nightCopy = {
   // figure, so the lead says so. Only the two age groups the paper states in its text are shown.
   sexual: {
     value: 15.8,
-    lead: "of men in a South Indian community study had erectile dysfunction: about 1 in 6, and more with age.",
+    lead: "Indian men had erectile dysfunction in a community study (15.8%). It grows more common with age.",
     ages: [
       { label: "Age 26 to 30", value: 8.6 },
       { label: "Age 51 to 60", value: 27.6 },

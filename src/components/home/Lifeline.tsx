@@ -56,7 +56,7 @@ export function Lifeline() {
 
   return (
     <section ref={root} id="how-it-works" data-curtain className={styles.root} aria-labelledby="lifeline-title">
-      <ArchEdge to="light" />
+      <ArchEdge to="light" from="#0A2428" />
       <Field tone="bone" />
       <span className={styles.fadeTop} aria-hidden="true" />
       <span className={styles.fadeBottom} aria-hidden="true" />

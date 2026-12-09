@@ -105,10 +105,58 @@
 /* 7 · Plan: three experts' threads converge into one plan */
 .threads { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .threads path { fill: none; stroke: var(--teal); stroke-opacity: 0.55; stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-:global(html.motion) .threads path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--ease-clear) 300ms; }
-:global(html.motion) :global([data-on]) .threads path { stroke-dashoffset: 0; }
-.trio { position: absolute; z-index: 3; left: 0; right: 0; top: 30cqh; translate: 0 -50%; display: flex; justify-content: space-between; padding-inline: calc(18cqw - 23px); }
-.planCard { left: 12cqw; right: 12cqw; top: 56cqh; padding: 4.6cqw 5cqw; gap: 3cqw; }
+/* Revealed by a downward wipe, not a dash offset (dashes break on a stretched, non-scaling line). */
+:global(html.motion) .threads { clip-path: inset(0 0 100% 0); transition: clip-path 1200ms var(--ease-clear) 300ms; }
+:global(html.motion) :global([data-on]) .threads { clip-path: inset(0 0 0 0); }
+.trio { position: absolute; z-index: 3; left: 0; right: 0; top: 24cqh; translate: 0 -50%; display: flex; justify-content: space-between; padding-inline: calc(20cqw - 23px); }
+.planCard { left: 12cqw; right: 12cqw; top: 56cqh; padding: 4.6cqw 5cqw; gap: 3cqw; overflow: visible; }
+/* Where each thread meets the card: a small Lume bead on its top edge (32%, 50%, 68% of the scene). */
+.joins { position: absolute; left: 0; right: 0; top: 0; height: 0; }
+.joins i { position: absolute; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(142, 230, 207, 0.45); }
+.joins i:nth-child(1) { left: calc((32 - 12) / 76 * 100%); }
+.joins i:nth-child(2) { left: 50%; }
+.joins i:nth-child(3) { left: calc((68 - 12) / 76 * 100%); }
+
+/* 6 · Consultation call: a glass call window, the doctor's tile at its heart */
+.call {
+  left: 12cqw; right: 12cqw; top: 20cqh; bottom: 10cqh; padding: 0; gap: 0; align-items: center; justify-content: center;
+  background: linear-gradient(165deg, rgba(29, 90, 94, 0.92), rgba(14, 42, 45, 0.96)); border-color: rgba(255, 255, 255, 0.18);
+}
+.call::after { opacity: 0.12; }
+.callWho { position: relative; display: grid; place-items: center; margin-top: -6cqh; }
+.callRings { position: absolute; inset: -30%; }
+.callRings i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(142, 230, 207, 0.55); }
+.callRings i + i { inset: -22%; border-color: rgba(142, 230, 207, 0.25); }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.motion) :global([data-on]) .callRings i { animation: llRing 2.6s var(--ease) infinite; }
+  :global(html.motion) :global([data-on]) .callRings i + i { animation-delay: 1.3s; }
+  :global(html.motion) :global([data-on]) .callWave i { animation: llWave 1.1s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -0.15s); }
+}
+@keyframes llRing { from { scale: 0.92; opacity: 1; } to { scale: 1.25; opacity: 0; } }
+@keyframes llWave { from { scale: 1 0.4; } to { scale: 1 1; } }
+.callWave { position: absolute; left: 0; right: 0; bottom: 21cqh; display: flex; justify-content: center; align-items: center; gap: 1.2cqw; height: 6cqh; }
+.callWave i { width: 1.1cqw; min-width: 3px; height: calc(var(--h) * 0.6cqh); border-radius: 2px; background: var(--lume); opacity: 0.85; }
+.callSelf {
+  position: absolute; right: 4cqw; top: 4cqw; width: 17cqw; aspect-ratio: 3 / 4; border-radius: 3cqw; overflow: hidden;
+  display: grid; place-items: end center; background: linear-gradient(160deg, #F3E6D8, #E2CBB2);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.callSelf svg { width: 80%; fill: rgba(14, 42, 45, 0.45); }
+.callBar { position: absolute; left: 0; right: 0; bottom: 5cqh; display: flex; justify-content: center; gap: 3cqw; }
+.callBar i {
+  width: 10cqw; min-width: 32px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.14); color: var(--bone); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.callBar i[data-hangup] { background: var(--cta); color: var(--ink); box-shadow: none; }
+.cTopOut { left: 6cqw; top: 8cqh; }
+
+/* 8 · Sessions and growth: progress drawn as a gentle climb, check-in days under it */
+.progress { left: 10cqw; right: 14cqw; top: 16cqh; gap: 3cqw; }
+.spark { width: 100%; height: 26cqh; overflow: visible; }
+.sparkLine { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+:global(html.motion) .spark { clip-path: inset(-10% 100% -10% 0); transition: clip-path 1400ms var(--ease-clear) 250ms; }
+:global(html.motion) :global([data-on]) .spark { clip-path: inset(-10% 0 -10% 0); }
+.gOngoing { position: absolute; z-index: 3; right: 6cqw; top: 6cqh; }
 .planHead { display: flex; align-items: center; gap: 2.6cqw; }
 .planHead strong { display: block; font-weight: 600; letter-spacing: -0.01em; }
 .planHead small { display: block; font-size: 0.84em; color: var(--ink-muted); }

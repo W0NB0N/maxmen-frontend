@@ -31,22 +31,19 @@
 
 .right { display: flex; align-items: center; gap: 4px; }
 
-/* Text links: the letters roll up on hover (desktop only) */
+/* Text links (desktop only): a hairline draws under the label on hover, as on "What we treat". */
 .link {
   display: none; position: relative; height: 36px; padding: 0 12px; align-items: center;
-  font-size: 13.5px; font-weight: 500; letter-spacing: -0.005em; border-radius: var(--radius-pill);
-  overflow: hidden;
+  font-size: 13.5px; font-weight: 500; letter-spacing: -0.005em;
 }
-.link span { position: relative; display: inline-block; transition: translate 520ms var(--ease-clear); }
-.link span::after {
-  content: attr(data-t); position: absolute; left: 0; top: 100%; padding-top: 6px;
+.link span { position: relative; }
+.link span::after, .burgerLabel::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor;
+  scale: 0 1; transform-origin: left; transition: scale 500ms var(--ease-clear);
 }
 @media (min-width: 1024px) { .link { display: inline-flex; } }
-@media (hover: hover) { .link:hover span { translate: 0 calc(-100% - 6px); } }
-.link:focus-visible span { translate: 0 calc(-100% - 6px); }
-
-.cta { display: none !important; margin-left: 6px; --h: 34px !important; font-size: 13px !important; padding-left: 14px !important; }
-@media (min-width: 900px) { .cta { display: inline-flex !important; } }
+@media (hover: hover) { .link:hover span::after { scale: 1 1; } }
+.link:focus-visible span::after { scale: 1 1; }
 
 /* Menu trigger: plain text with two short lines, no button chrome. */
 .burger {
@@ -56,10 +53,6 @@
   background: none; border: 0;
 }
 .burgerLabel { position: relative; }
-.burgerLabel::after { /* hairline that draws under the label on hover */
-  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor;
-  scale: 0 1; transform-origin: left; transition: scale 500ms var(--ease-clear);
-}
 @media (hover: hover) { .burger:hover .burgerLabel::after { scale: 1 1; } }
 .burger:focus-visible .burgerLabel::after { scale: 1 1; }
 .lines { position: relative; width: 16px; height: 16px; display: grid; place-items: center; }

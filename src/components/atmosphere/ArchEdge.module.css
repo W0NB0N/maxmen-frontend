@@ -1,25 +1,38 @@
-/* A wide ellipse centred on the section's top edge: the core is the section's colour (so the dome
-   continues the section without a seam at the sides), then a crisp ember rim and a soft glow that
-   fades to nothing over the section beneath. */
+/* Overlay: a lead-in (--arch-h, the gap above the section) plus one screen. The dome is an ellipse
+   80% wide and one screen tall sitting on the overlay's floor; inside it (0 to 57%) is clear, then
+   the bands step out to the previous ground (97%). The lead-in fades in through a mask so there
+   is no seam. Curtains scales it from 1 to 0 about the section's top as the section rises. */
 .edge {
+  /* Fixed colours: a night section redefines the surface tokens, so Bone is named outright. */
   --c: var(--night);
-  --h: clamp(200px, 34vh, 380px);
-  position: absolute; z-index: 3; left: 0; right: 0; bottom: 100%;
-  height: var(--h); pointer-events: none;
-  background-repeat: no-repeat;
+  --from: var(--bone);
+  display: none;
+  position: absolute; z-index: 5; left: 0; right: 0;
+  top: calc(-1 * var(--arch-h)); height: calc(var(--arch-h) + 100svh);
+  transform-origin: 50% var(--arch-h);
+  pointer-events: none; will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--arch-h));
+  mask-image: linear-gradient(180deg, transparent 0, #000 var(--arch-h));
 }
+:global(html.curtains) .edge { display: block; }
+.edge::after { /* fine grain over the bands */
+  content: ""; position: absolute; inset: 0; opacity: 0.08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Bone → night (dusk): the night shows through the dome; outward it warms to ember and peach and
+   settles into Bone. */
 .edge[data-to="dark"] {
-  background: radial-gradient(ellipse 150% 100% at 50% 100% in oklab,
-    var(--c) 0%, var(--c) 54%,
-    #5A3A26 55.6%, #D9773A 57.2%, #EE9443 58.6%,
-    rgba(242, 178, 122, 0.78) 62%, rgba(246, 214, 186, 0.42) 69%,
-    rgba(248, 236, 224, 0.14) 78%, rgba(245, 247, 245, 0) 88%);
+  background: radial-gradient(80% 100svh at 50% 100%,
+    rgb(10 36 40 / 0) 0%, rgb(10 36 40 / 0) 57%, var(--c) 62%, #1C2A27 66%, #46271A 70%, #8A3B1D 74%,
+    #CB5A2A 78%, #EE8547 82%, #F6B486 86%, #FAD8C0 89.5%, #FBEEE4 93%, var(--from) 97%);
 }
+/* Night → Bone (dawn): Bone shows through the dome; outward it runs peach, orange and ember down
+   into the night. */
 .edge[data-to="light"] {
-  --c: var(--surface-page);
-  background: radial-gradient(ellipse 150% 100% at 50% 100% in oklab,
-    var(--c) 0%, var(--c) 53%,
-    #FBE6D2 55%, #F2B27A 57%, #EE9443 58.8%,
-    rgba(214, 112, 52, 0.7) 62%, rgba(150, 70, 32, 0.38) 69%,
-    rgba(70, 40, 24, 0.14) 78%, rgba(10, 31, 34, 0) 88%);
+  --c: var(--bone);
+  --from: var(--night);
+  background: radial-gradient(80% 100svh at 50% 100%,
+    rgb(245 247 245 / 0) 0%, rgb(245 247 245 / 0) 57%, var(--c) 62%, #FBEEE4 66%, #F8CFAE 70%, #F29A5E 74%,
+    #D86330 78%, #9A3F1E 82%, #4E2618 86%, #1E2524 89.5%, #0F2528 93%, var(--from) 97%);
 }

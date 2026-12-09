@@ -1,6 +1,7 @@
 // One illustrated station of the lifeline. Composed from the site's illustration language: a soft
 // orb of light, a frosted glass plane with a hairline light edge (top-left light), fine grain and a
-// 1.5 px line drawing (<Glyph>), plus a small UI chip. Three stations use photographs in mist.
+// 1.5 px line drawing (<Glyph>), plus a small UI chip. The stations shown are all illustrated
+// (no photographs).
 // Decorative: the station's own title and text carry the meaning, so the scene is aria-hidden.
 // [data-depth] layers drift at their own rate while the track moves (set by Lifeline.tsx).
 import { FogImage } from "@/components/atmosphere/FogImage";
@@ -130,11 +131,21 @@ function Doctor() {
   const d = S.doctor;
   return (
     <>
-      <Photo p={d.photo} />
-      <Chip icon="video" title={d.chip.title} meta={d.chip.meta} dark live className={styles.cTop} />
-      <span className={styles.controls} data-rise>
-        <i><Ico name="phone" /></i><i><Ico name="video" /></i><i data-hangup><svg viewBox="0 0 24 24" className={styles.ico} aria-hidden="true"><path d="M5 14.5c4-3.6 10-3.6 14 0l-1.8 2.2-3-1.4v-2.1a8 8 0 0 0-4.4 0v2.1l-3 1.4Z" /></svg></i>
-      </span>
+      <Orb tone="lume" className={styles.oTR} />
+      {/* A call window drawn in the site's glass: the doctor's tile with rings of voice, your own
+          view in the corner, the controls underneath. */}
+      <div className={`${styles.plane} ${styles.call}`}>
+        <span className={styles.callSelf} aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" /><path d="M7 38c1-9 6.5-13.5 13-13.5S32 29 33 38Z" /></svg></span>
+        <span className={styles.callWho}>
+          <span className={styles.callRings}><i /><i /></span>
+          <Glyph name="doctor" tone="lume" size={72} />
+        </span>
+        <span className={styles.callWave}>{[3, 6, 10, 6, 8, 4, 7, 3].map((h, i) => <i key={i} style={{ "--h": h, "--k": i } as React.CSSProperties} />)}</span>
+        <span className={styles.callBar} data-rise>
+          <i><Ico name="phone" /></i><i><Ico name="video" /></i><i data-hangup><svg viewBox="0 0 24 24" className={styles.ico} aria-hidden="true"><path d="M5 14.5c4-3.6 10-3.6 14 0l-1.8 2.2-3-1.4v-2.1a8 8 0 0 0-4.4 0v2.1l-3 1.4Z" /></svg></i>
+        </span>
+      </div>
+      <Chip icon="video" title={d.chip.title} meta={d.chip.meta} live className={styles.cTopOut} />
     </>
   );
 }
@@ -144,17 +155,19 @@ function Plan() {
   return (
     <>
       <Orb tone="sage" className={styles.oTC} />
+      {/* Three experts, each with one unbroken thread down into the one plan. */}
       <svg className={styles.threads} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength={1} d="M18 30 C 18 46, 50 40, 50 56" />
-        <path pathLength={1} d="M50 30 L 50 56" />
-        <path pathLength={1} d="M82 30 C 82 46, 50 40, 50 56" />
+        <path pathLength={1} d="M20 24 C 20 42, 32 40, 32 56" />
+        <path pathLength={1} d="M50 24 L 50 56" />
+        <path pathLength={1} d="M80 24 C 80 42, 68 40, 68 56" />
       </svg>
       <span className={styles.trio} data-depth="-0.5">
         <Glyph name="doctor" tone="lume" size={46} />
-        <Glyph name="knot" tone="mist" size={46} />
+        <Glyph name="chat" tone="mist" size={46} />
         <Glyph name="leaf" tone="dawn" size={46} />
       </span>
       <div className={`${styles.plane} ${styles.planCard}`} data-rise>
+        <span className={styles.joins} aria-hidden="true"><i /><i /><i /></span>
         <span className={styles.planHead}><Ico name="plan" /><span><strong>{p.chip.title}</strong><small>{p.chip.meta}</small></span></span>
         <span className={styles.pills}>{p.pills.map((x) => <span key={x}>{x}</span>)}</span>
       </div>
@@ -166,16 +179,24 @@ function Ongoing() {
   const o = S.ongoing;
   return (
     <>
-      <Photo p={o.photo} />
-      <span className={`${styles.chip} ${styles.stackChip} glass ${styles.onPhoto} ${styles.cBottom}`} data-depth="-1" data-rise>
-        <span className={styles.chipRow}>
-          <span className={styles.chipIco}><Ico name="check" /></span>
-          <span className={styles.chipText}><strong>{o.chip.title}</strong><small>{o.chip.meta}</small></span>
-        </span>
+      <Orb tone="sun" className={styles.oBR} />
+      {/* Progress drawn, not photographed: a line that climbs gently over the weeks, the check-in
+          days marked under it. No numbers: nothing here is a promise. */}
+      <div className={`${styles.plane} ${styles.progress}`}>
+        <span className={styles.label}>{o.label}</span>
+        <svg className={styles.spark} viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ll-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8EE6CF" stopOpacity=".55" /><stop offset="1" stopColor="#8EE6CF" stopOpacity="0" /></linearGradient>
+          </defs>
+          <path d="M0 64 C 26 62, 34 54, 58 52 S 96 46, 116 36 S 160 26, 200 12 V 80 H 0 Z" fill="url(#ll-spark)" />
+          <path pathLength={1} className={styles.sparkLine} d="M0 64 C 26 62, 34 54, 58 52 S 96 46, 116 36 S 160 26, 200 12" />
+        </svg>
         <span className={styles.week}>
-          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} data-on={i === 1 || undefined}>{d}</span>)}
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} data-on={i === 1 || i === 4 || undefined}>{d}</span>)}
         </span>
-      </span>
+      </div>
+      <span className={styles.gOngoing} data-depth="-0.6"><Glyph name="growth" tone="dawn" size={50} /></span>
+      <Chip icon="check" title={o.chip.title} meta={o.chip.meta} className={styles.cBL} />
     </>
   );
 }
@@ -185,7 +206,7 @@ const SCENES: Record<SceneKind, () => React.ReactNode> = {
 };
 
 const TINT: Record<SceneKind, string> = {
-  otp: "lume", intake: "sage", pay: "sun", time: "photo", whatsapp: "sky", doctor: "photo", plan: "lume", ongoing: "photo",
+  otp: "lume", intake: "sage", pay: "sun", time: "photo", whatsapp: "sky", doctor: "sky", plan: "lume", ongoing: "sun",
 };
 
 export function Scene({ kind, className }: { kind: SceneKind; className?: string }) {

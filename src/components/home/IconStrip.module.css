@@ -25,56 +25,7 @@
   color: var(--ink);
   text-wrap: balance;
 }
-
-/* A slot sits in the line with an even gap each side (the text parts carry no spaces of their own
-   next to a slot). The tile is a rounded square sized to the type. */
-.slot {
-  --gap: 0.22em; /* before the icon; the word space follows it */
-  display: inline-block;
-  position: relative;
-  width: 0.92em;
-  height: 0.8em;
-  margin-inline: var(--gap) 0;
-  vertical-align: -0.06em;
-}
-.slot[data-last] { margin-right: 0.06em !important; }
-.glue { white-space: nowrap; }
-.tile {
-  position: absolute !important;
-  left: 50%; top: 50%;
-  translate: -50% -50%;
-  --s: 0.92em !important; /* the tile is sized to the type, not in px */
-  border-radius: 0.26em !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0.08em 0.22em -0.06em rgba(14, 42, 45, 0.45) !important;
-  --ic: #fff !important;
-}
-.tile[data-tone="lume"] { --disc: linear-gradient(150deg, #2a8f86 0%, #0B6E68 55%, #0E4F4C 100%) !important; }
-.tile[data-tone="mist"] { --disc: linear-gradient(150deg, #5d7a7d 0%, #2f4d51 60%, #1d3437 100%) !important; }
-.tile[data-tone="dawn"] { --disc: linear-gradient(150deg, #f3b276 0%, #e08a45 55%, #b8642a 100%) !important; }
-
-/* Live (JS + motion): slots start closed, then open one after another, pushing words apart; each
-   tile clears in out of a soft blur while its line draws (Glyph draws when [data-in] is set). */
-:global(html.motion) .line .slot {
-  width: 0;
-  margin-inline: 0;
-  transition:
-    width 900ms var(--ease-clear) calc(var(--n) * 140ms),
-    margin 900ms var(--ease-clear) calc(var(--n) * 140ms);
-}
-:global(html.motion) .line .tile {
-  opacity: 0;
-  scale: 0.55;
-  filter: blur(8px);
-  transition:
-    opacity 700ms var(--ease-clear) calc(var(--n) * 140ms + 220ms),
-    scale 1100ms var(--ease-clear) calc(var(--n) * 140ms + 160ms),
-    filter 900ms var(--ease-clear) calc(var(--n) * 140ms + 220ms);
-}
-:global(html.motion) .line[data-open] .slot { width: 0.92em; margin-inline: var(--gap) 0; }
-:global(html.motion) .line[data-open] .slot[data-last] { margin-right: 0.06em !important; }
-.glue { white-space: nowrap; }
-:global(html.motion) .line[data-open] .tile { opacity: 1; scale: 1; filter: blur(0); }
-
-@media (max-width: 599px) {
-  .line { line-height: 1.14; }
+.line em {
+  font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight);
+  letter-spacing: var(--accent-tracking); font-size: var(--accent-size); color: var(--teal);
 }

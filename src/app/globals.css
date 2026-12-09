@@ -327,6 +327,23 @@ html.motion [data-lines]:not([data-in]) [data-line] { opacity: 0; translate: 0 0
 
 /* Curtains (motion/Curtains): an incoming section paints over the held one before it. In CSS, not
    inline, so a ScrollTrigger pin that rewrites the section's styles keeps it. */
-[data-curtain] { position: relative; z-index: 2; }
+[data-curtain] { position: relative; z-index: 2; margin-top: var(--arch-h); }
+:root { --arch-h: 14svh; } /* the lead-in above each curtain section (ArchEdge) */
 /* Light fields in incoming Bone sections start flat, so the arch's Bone dome meets them without a line. */
 [data-curtain] > .field { -webkit-mask-image: linear-gradient(transparent 0, #000 40%); mask-image: linear-gradient(transparent 0, #000 40%); }
+
+/* ---- Accent (secondary) face, for review (components/dev/AccentSwitch) -------------------- */
+/* After the font variants, so the chosen accent wins over a variant's own. */
+/* Characterful serifs */
+html[data-accent="fraunces"] { --f-accent: var(--font-fraunces), Georgia, serif; --accent-style: italic; --accent-weight: 500; --accent-tracking: -0.025em; --accent-size: 1em; }
+html[data-accent="fraunces"] .heading em, html[data-accent="fraunces"] .display em, html[data-accent="fraunces"] .accent { font-variation-settings: "SOFT" 100, "WONK" 1; }
+html[data-accent="young"] { --f-accent: var(--font-young), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.035em; --accent-size: 0.96em; }
+html[data-accent="gloock"] { --f-accent: var(--font-gloock), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.02em; --accent-size: 1em; }
+html[data-accent="caprasimo"] { --f-accent: var(--font-caprasimo), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.025em; --accent-size: 0.94em; }
+html[data-accent="calistoga"] { --f-accent: var(--font-calistoga), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.03em; --accent-size: 0.94em; }
+/* Bold display sans */
+html[data-accent="bricolage"] { --f-accent: var(--font-bricolage), system-ui, sans-serif; --accent-style: normal; --accent-weight: 600; --accent-tracking: -0.045em; --accent-size: 1em; }
+html[data-accent="syne"] { --f-accent: var(--font-syne), system-ui, sans-serif; --accent-style: normal; --accent-weight: 700; --accent-tracking: -0.04em; --accent-size: 0.96em; }
+html[data-accent="unbounded"] { --f-accent: var(--font-unbounded), system-ui, sans-serif; --accent-style: normal; --accent-weight: 500; --accent-tracking: -0.05em; --accent-size: 0.86em; }
+html[data-accent="gabarito"] { --f-accent: var(--font-gabarito), system-ui, sans-serif; --accent-style: normal; --accent-weight: 700; --accent-tracking: -0.04em; --accent-size: 1em; }
+html[data-accent="funnel"] { --f-accent: var(--font-funnel), system-ui, sans-serif; --accent-style: normal; --accent-weight: 600; --accent-tracking: -0.04em; --accent-size: 1em; }

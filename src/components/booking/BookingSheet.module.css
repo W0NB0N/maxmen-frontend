@@ -115,17 +115,17 @@
 }
 .choiceArrow svg {
   grid-area: 1 / 1; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-  transition: translate 560ms var(--ease-clear);
+  transition: rotate 520ms var(--ease-clear);
 }
-.choiceArrow svg + svg { translate: -170% 0; }
+.choiceArrow svg + svg { display: none; }
 @media (hover: hover) {
   .choice:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1px rgba(11, 110, 104, 0.28), 0 18px 34px -22px rgba(14, 42, 45, 0.45); }
-  .choice:hover .choiceArrow { background: var(--ink); color: var(--cta); }
-  .choice:hover .choiceArrow svg { translate: 170% 0; }
-  .choice:hover .choiceArrow svg + svg { translate: 0 0; }
+  .choice:hover .choiceArrow { background: color-mix(in oklab, var(--mist) 70%, var(--lume)); }
+  .choice:hover .choiceArrow svg { rotate: -45deg; }
 }
 .choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.choice:focus-visible .choiceArrow { background: var(--ink); color: var(--cta); }
+.choice:focus-visible .choiceArrow { background: color-mix(in oklab, var(--mist) 70%, var(--lume)); }
+.choice:focus-visible .choiceArrow svg { rotate: -45deg; }
 .choice:active { scale: 0.99; }
 
 .back {

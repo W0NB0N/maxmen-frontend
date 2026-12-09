@@ -15,51 +15,18 @@
 .field { -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); }
 
 .side { display: grid; justify-items: start; align-content: start; }
-.seal { display: block; margin-left: -6px; }
-.title { margin-top: var(--space-5); font-size: clamp(2.5rem, 1.9rem + 2.4vw, 4rem); max-width: 11ch; }
+.title { margin-top: 0; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 4rem); max-width: 11ch; }
 .intro { margin-top: var(--space-5); max-width: 40ch; font-size: 18px; line-height: 1.55; color: var(--ink-muted); }
 .proof { margin: var(--space-6) 0 var(--space-7); display: grid; gap: var(--space-4); }
 .proof li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; }
 .proof strong { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
 .proof li > span > span { font-size: 15px; color: var(--ink-muted); }
 
-/* Rail: cards snap; on desktop it bleeds to the right edge of the viewport like Ro's. */
-.railWrap { min-width: 0; }
-.rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 78%;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  outline: none;
-  padding-bottom: 4px;
-}
-.rail::-webkit-scrollbar { display: none; }
-.rail:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 12px; }
-@media (min-width: 640px) { .rail { grid-auto-columns: 300px; } }
-@media (min-width: 1024px) {
-  .rail { grid-auto-columns: 300px; margin-right: calc((100vw - min(100vw, var(--max) + 2 * var(--gutter))) / -2 - var(--gutter)); padding-right: var(--gutter); }
-}
-
-/* Card: a quiet glass plate. On hover it lifts, its shadow deepens and the portrait's mist clears.
-   The rail scrolls, so it clips: it carries enough padding for the whole shadow (top, bottom and
-   the leading edge), pulled back with negative margins so the layout doesn't move, and the
-   leading edge fades rather than cuts. */
-.rail {
-  --room: 36px;
-  padding: 24px var(--room) 72px;
-  margin: -24px calc(var(--room) * -1) -72px;
-  scroll-padding-inline: var(--room);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--room));
-  mask-image: linear-gradient(90deg, transparent 0, #000 var(--room));
-}
-@media (min-width: 1024px) {
-  .rail { margin-right: calc((100vw - min(100vw, var(--max) + 2 * var(--gutter))) / -2 - var(--gutter)); padding-right: var(--gutter); }
-}
-.controls { position: relative; }
-.card { scroll-snap-align: start; display: flex; flex-direction: column; }
+/* The three doctors: a plain grid (one column on phones, three from 768 px). */
+.people { min-width: 0; }
+.cards { display: grid; gap: 20px; }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { display: flex; flex-direction: column; }
 .lift {
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(14, 42, 45, 0.06), 0 12px 28px -14px rgba(14, 42, 45, 0.22), 0 30px 56px -30px rgba(14, 42, 45, 0.3);
   flex: 1; padding: 10px 10px 20px; border-radius: var(--r-card);
@@ -70,16 +37,19 @@
   box-shadow: var(--glass-shadow);
   transition: translate 700ms var(--ease-clear), box-shadow 700ms var(--ease-clear), background-color 700ms var(--ease-clear);
 }
-.lift > :not(.photo) { margin-inline: 10px; }
+.lift > :not(.photo) { margin-inline: 8px; }
 @media (hover: hover) {
   .card:hover .lift { translate: 0 -6px; box-shadow: var(--glass-shadow), 0 30px 60px -30px rgba(14, 42, 45, 0.3); }
 }
 .photo {
-  position: relative;
+  position: relative; overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: 20px;
   background: var(--surface-sunk);
 }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--ease-clear); }
+@media (hover: hover) { .card:hover .photo img { scale: 1.03; } }
+@media (max-width: 767px) { .photo { aspect-ratio: 5 / 4; } }
 .name {
   margin-top: var(--space-5);
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -91,50 +61,6 @@
 .rows { margin-top: var(--space-4); display: grid; gap: 10px; }
 .rows li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); }
 
-.controls { margin-top: var(--space-6); display: flex; align-items: center; gap: 8px; }
-.track {
-  position: relative; overflow: hidden;
-  width: 72px; height: 32px; margin-right: 6px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid var(--line);
-}
-.track i {
-  position: absolute; left: 14px; width: 24px; top: 50%; height: 2px; margin-top: -1px;
-  border-radius: 2px; background: var(--ink);
-  transition: translate var(--d-standard) var(--ease);
-}
-/* Round arrow buttons: Ink floods in from the centre, the arrow travels out and its twin travels in. */
-.arrow {
-  --dir: 1;
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; place-items: center;
-  width: 48px; height: 48px; border-radius: 50%;
-  border: 1px solid var(--line-strong); background: transparent;
-  color: var(--ink);
-  -webkit-tap-highlight-color: transparent;
-  transition: color 420ms var(--ease-clear), border-color 420ms var(--ease-clear), scale var(--d-micro) var(--ease), opacity 300ms var(--ease);
-}
-.back { --dir: -1; }
-.arrow::before {
-  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--ink);
-  clip-path: circle(0% at 50% 50%); transition: clip-path 560ms var(--ease-clear);
-}
-.arrow svg {
-  grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-  transition: translate 560ms var(--ease-clear);
-}
-.arrow svg + svg { translate: calc(var(--dir) * -170%) 0; }
-@media (hover: hover) {
-  .arrow:hover:not(:disabled) { color: var(--bone); border-color: var(--ink); }
-  .arrow:hover:not(:disabled)::before { clip-path: circle(75% at 50% 50%); }
-  .arrow:hover:not(:disabled) svg { translate: calc(var(--dir) * 170%) 0; }
-  .arrow:hover:not(:disabled) svg + svg { translate: 0 0; }
-}
-.arrow:active:not(:disabled) { scale: 0.94; }
-.arrow:disabled { opacity: 0.32; cursor: default; }
-.arrow:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .arrow svg { translate: none !important; } .arrow svg + svg { visibility: hidden; } }
 .footnote { margin-top: var(--space-4); font-size: 13px; color: var(--ink-muted); }
 
 /* The team card: a gradient plate in place of a portrait, three glyphs around one plan. */

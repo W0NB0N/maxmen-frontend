@@ -64,13 +64,14 @@
 }
 .title em { color: var(--lume); }
 
-/* Three steps: wide glass cards, each a little wider than the one above (a path that opens out),
-   centred on one another. Number in Lume, step in Bone. */
-.steps { display: grid; gap: 10px; justify-items: center; width: min(100%, 560px); }
+/* Three steps: glass cards of one width, each set a step to the left of the one above, so both
+   edges step like a staircase. Number in Lume, step in Bone. */
+.steps { --s: 30px; display: grid; gap: 10px; justify-items: start; width: min(100%, 560px); }
 .step {
   --k: 0;
   display: flex; align-items: center; gap: 18px;
-  width: calc(100% - var(--k) * 30px);
+  width: calc(100% - 2 * var(--s));
+  margin-left: calc(var(--k) * var(--s));
   min-height: 76px;
   padding: 16px 26px;
   border-radius: 22px;
@@ -90,7 +91,8 @@
   color: var(--lume);
 }
 @media (max-width: 599px) {
-  .step { min-height: 64px; padding: 14px 20px; width: calc(100% - var(--k) * 16px); }
+  .steps { --s: 16px; }
+  .step { min-height: 64px; padding: 14px 20px; }
 }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 4px; }
 
