@@ -1,45 +1,66 @@
-/* The booking bar: one frosted pill at the foot of the screen. Glass with a hairline light edge from
-   the top left and grain, the mark on an orb of light, the offer, and the small Ember pill. It rises
-   and clears into focus when the hero's button has gone, and steps aside for sections that carry
-   their own booking button and while the sheet is open. */
+/* The booking bar: a pill of clear glass at the foot of the screen (every device). Choreography, on
+   show: the mark rises in a glass circle at the centre (1), then slides left while the glass
+   stretches into the full pill (2), and the offer and the Ember button clear in behind it (3).
+   On hide it runs back: the content fades, the pill folds into the mark, the mark sinks.
+   Without html.motion (reduced motion, no JS) it simply fades in place. */
 .bar {
+  --pad: 6px;
+  --tile: 42px;
+  --h: calc(var(--tile) + var(--pad) * 2); /* 54: the collapsed circle */
   position: fixed;
   left: 50%;
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: calc(12px + env(safe-area-inset-bottom));
   z-index: var(--z-bar);
-  width: min(560px, calc(100% - 20px));
+  width: min(620px, calc(100% - 20px));
+  height: var(--h);
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 6px 6px 6px 6px;
-  border-radius: 999px;
+  padding: var(--pad);
   isolation: isolate;
+  translate: -50% 0;
+  /* No opacity on the bar itself: it would cut the glass off from the page it blurs. Children fade. */
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 400ms;
+}
+.bar[data-visible] { visibility: visible; pointer-events: auto; transition: visibility 0s linear 0s; }
+.glass, .offer, .btn { opacity: 0; transition: opacity 400ms var(--ease); }
+.bar[data-visible] .glass, .bar[data-visible] .offer, .bar[data-visible] .btn { opacity: 1; }
+
+/* The glass: mostly clear, a strong blur of the page behind, hairline light edge, a real shadow. */
+.glass {
+  position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%;
+  width: 100%;
+  translate: -50% 0;
+  border-radius: 999px;
   overflow: hidden;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(245, 247, 245, 0.66));
-  -webkit-backdrop-filter: blur(16px) saturate(1.35);
-  backdrop-filter: blur(16px) saturate(1.35);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, 0.7),
-    0 1px 1px rgba(14, 42, 45, 0.05), 0 20px 44px -18px rgba(14, 42, 45, 0.4);
-  translate: -50% calc(100% + 32px);
-  opacity: 0;
-  transition: translate 900ms var(--ease-clear), opacity 600ms var(--ease-clear);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.6), rgba(245, 247, 245, 0.36));
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.4),
+    0 2px 6px rgba(14, 42, 45, 0.1), 0 18px 40px -14px rgba(14, 42, 45, 0.38), 0 40px 80px -40px rgba(14, 42, 45, 0.4);
 }
-.bar::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
-  background-image: var(--grain); background-size: 160px; opacity: 0.12; mix-blend-mode: overlay;
+.glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--grain); background-size: 160px; opacity: 0.1; mix-blend-mode: overlay;
 }
-.bar[data-visible] { translate: -50% 0; opacity: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(245, 247, 245, 0.94); }
+}
 
 .offer { display: flex; align-items: center; gap: 10px; min-width: 0; }
 /* The mark on an orb of light under a dark glass plane (the glyph language, in Petrol). */
 .tile {
   position: relative; isolation: isolate; overflow: hidden;
   flex: none; display: grid; place-items: center;
-  width: 42px; height: 42px; border-radius: 50%;
+  width: var(--tile); height: var(--tile); border-radius: 50%;
   background: radial-gradient(circle at 30% 26%, #2b7a72 0%, #143E42 55%, #0E2A2D 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 6px 14px -6px rgba(14, 42, 45, 0.5);
 }
 .tile::before {
   content: ""; position: absolute; z-index: -1; width: 70%; height: 70%; left: 4%; top: 2%; border-radius: 50%;
@@ -47,10 +68,10 @@
 }
 .tile svg { width: 22px; fill: var(--lume); }
 .price { display: grid; line-height: 1.2; min-width: 0; }
-.amount { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+.amount { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); }
 .amount span { font-weight: 400; color: var(--ink-muted); }
 .amount s { font-weight: 400; font-size: 13px; color: var(--ink-muted); margin-right: 2px; }
-.detail { font-size: 12px; white-space: nowrap; color: var(--teal); font-weight: 500; }
+.detail { font-size: 12px; white-space: nowrap; color: var(--teal); font-weight: 600; }
 .btn { flex: none; }
 .short { display: none; }
 @media (max-width: 479px) {
@@ -60,5 +81,56 @@
 }
 @media (max-width: 359px) { .detail { display: none; } }
 
-/* Desktop carries the booking pill in the nav: the bar is for phones and small tablets. */
-@media (min-width: 900px) { .bar { display: none; } }
+/* ---- Choreography (html.motion only) ----------------------------------------------------------
+   Hidden state: the circle sits low and small at the centre, the mark centred inside it, the
+   content hidden. Transition delays here are the HIDE sequence; [data-visible] holds the SHOW one. */
+:global(html.motion) .bar {
+  translate: -50% 32px;
+  transition: translate 420ms var(--ease-in-out) 560ms, visibility 0s linear 1000ms;
+}
+:global(html.motion) .bar[data-visible] {
+  translate: -50% 0;
+  transition: translate 640ms var(--ease-clear) 0ms, visibility 0s linear 0s;
+}
+
+/* (1) the glass is a circle around the mark; (2) it stretches into the pill. */
+:global(html.motion) .glass,
+:global(html.motion) .offer {
+  transition: opacity 300ms var(--ease) 640ms;
+}
+:global(html.motion) .bar[data-visible] .glass,
+:global(html.motion) .bar[data-visible] .offer {
+  transition: opacity 360ms var(--ease) 0ms;
+}
+:global(html.motion) .glass {
+  width: var(--h); scale: 0.72;
+  transition: opacity 300ms var(--ease) 640ms, width 560ms var(--ease-in-out) 160ms, scale 420ms var(--ease-in-out) 560ms;
+}
+:global(html.motion) .bar[data-visible] .glass {
+  width: 100%; scale: 1;
+  transition: opacity 360ms var(--ease) 0ms, scale 640ms var(--ease-clear) 0ms, width 900ms var(--ease-in-out) 640ms;
+}
+
+/* The mark: centred while the circle is closed (half the bar minus its own centre), then it slides
+   home to the left edge as the pill opens. */
+:global(html.motion) .tile {
+  translate: calc(50cqi - var(--pad) - var(--tile) / 2) 0; scale: 0.72;
+  transition: translate 560ms var(--ease-in-out) 160ms, scale 420ms var(--ease-in-out) 560ms;
+}
+:global(html.motion) .bar[data-visible] .tile {
+  translate: 0 0; scale: 1;
+  transition: translate 900ms var(--ease-in-out) 640ms, scale 640ms var(--ease-clear) 0ms;
+}
+
+/* (3) the offer and the button clear in behind the mark. */
+:global(html.motion) .price,
+:global(html.motion) .btn {
+  opacity: 0; translate: -14px 0; filter: blur(8px);
+  transition: opacity 220ms var(--ease), translate 220ms var(--ease), filter 220ms var(--ease);
+}
+:global(html.motion) .bar[data-visible] .price,
+:global(html.motion) .bar[data-visible] .btn {
+  opacity: 1; translate: 0 0; filter: blur(0);
+  transition: opacity 600ms var(--ease-clear) 1050ms, translate 800ms var(--ease-clear) 1050ms, filter 700ms var(--ease-clear) 1050ms;
+}
+:global(html.motion) .bar[data-visible] .btn { transition-delay: 1150ms; }

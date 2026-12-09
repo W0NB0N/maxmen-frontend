@@ -50,7 +50,7 @@
 
 /* ------------------------------------------------------------------- card */
 .card {
-  --panel: color-mix(in oklab, #F6E5D1 70%, transparent);
+  --panel: linear-gradient(155deg, color-mix(in oklab, #F6E5D1 62%, transparent), color-mix(in oklab, #F6E5D1 36%, transparent));
   --accent: var(--sun-deep, #9A5F27);
   position: relative;
   isolation: isolate;
@@ -65,7 +65,7 @@
   transition: box-shadow 900ms var(--ease-clear);
 }
 .card[data-tint="cool"] {
-  --panel: color-mix(in oklab, #DDF5EC 70%, transparent);
+  --panel: linear-gradient(155deg, color-mix(in oklab, #DDF5EC 62%, transparent), color-mix(in oklab, #DDF5EC 36%, transparent));
   --accent: var(--teal);
 }
 @media (min-width: 1200px) { .card { aspect-ratio: 4 / 4.7; padding: 16px; } }
@@ -94,10 +94,11 @@
   border-radius: 20px;
   color: var(--ink);
   background: var(--panel);
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  backdrop-filter: blur(20px) saturate(1.35);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 50px -28px rgba(10, 31, 34, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 2px 6px rgba(10, 31, 34, 0.1), 0 24px 50px -22px rgba(10, 31, 34, 0.55);
   transition: translate 900ms var(--ease-clear), background-color 900ms var(--ease-clear), box-shadow 900ms var(--ease-clear);
 }
 .panel::after {

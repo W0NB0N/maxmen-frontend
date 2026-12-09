@@ -96,11 +96,10 @@
   border-color: rgba(142, 230, 207, 0.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(142, 230, 207, 0.15), 0 16px 40px -12px rgba(2, 12, 14, 0.6);
 }
-/* Glyph tiles: orb of light under a frosted plane, hairline drawing. Pressed = the orb brightens. */
+/* Icon circles. Pressed = the circle lights up in Lume. */
 .cc-chip .cc-gl { --s: 38px; margin: -2px 0; }
 .cc-chip[aria-pressed="true"] .cc-gl, .cc-row[aria-pressed="true"] .cc-gl {
-  --orb-a: #ffffff; --orb-b: #8EE6CF; --orb-c: rgba(142, 230, 207, 0.5);
-  --plane: rgba(142, 230, 207, 0.32); --edge: rgba(255, 255, 255, 0.8); --stroke: #ffffff;
+  --disc: #8EE6CF; --ring: rgba(255, 255, 255, 0.6); --ic: #0E2A2D;
 }
 .cc-chip strong { display: block; font-weight: 500; font-size: 15px; line-height: 1.2; letter-spacing: -0.01em; }
 .cc-chip small { display: block; margin-top: 1px; font-size: 13px; color: rgba(245, 247, 245, 0.68); line-height: 1.3; }
@@ -108,10 +107,10 @@
 
 /* Frosted Bone-glass cards. */
 .cc-glass {
-  border: 1px solid rgba(245, 247, 245, 0.2);
-  background: linear-gradient(160deg, rgba(245, 247, 245, 0.13), rgba(245, 247, 245, 0.04));
-  -webkit-backdrop-filter: blur(10px) saturate(1.25); backdrop-filter: blur(10px) saturate(1.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 70px -24px rgba(2, 12, 14, 0.7);
+  border: 1px solid var(--glass-dark-edge);
+  background: var(--glass-dark-bg);
+  -webkit-backdrop-filter: var(--glass-dark-blur); backdrop-filter: var(--glass-dark-blur);
+  box-shadow: var(--glass-dark-shadow);
 }
 .cc-panel { position: absolute; z-index: 5; left: max(6vw, 24px); bottom: clamp(28px, 8svh, 88px); width: min(27rem, 35vw); padding: 22px 24px; border-radius: 24px; }
 .cc-panel h3 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; }

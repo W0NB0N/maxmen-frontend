@@ -171,3 +171,17 @@ content visible.
 - Buttons use a fixed `--btn-ink` so the night theme's flipped `--ink` never lightens a button's dark parts.
 - Keyboard + Lenis: MotionRoot scrolls focus into view when Lenis has overridden the native focus scroll.
 - New copy lives in `content/sections-a.ts`, `sections-b.ts`, `bento.ts`, `lifeline.ts`, `footer-extra.ts`; `site.ts` still holds the shared content.
+
+## 9 Dec 2026 · Panels, clear glass, booking bar, solid icons
+- **Hero and Statement are inset rounded panels** (`--r-panel`, 28 px on phones) on Bone, under the nav;
+  the nav stays on frosted Bone (it only goes clear over a `[data-nav-over]` element). Parallax moves
+  only the photo layer inside each panel; type and cards scroll with the panel. The IconStrip mist
+  band over the hero's lower edge is retired.
+- **Glass (after hims):** shared tokens `--glass-bg/-blur/-edge/-shadow` and `--glass-dark-*` in
+  globals.css: mostly transparent, 26–28 px blur with extra saturation, hairline light edge, layered
+  drop shadow. `.glass`, `.glass-dark` and every component pane use them.
+- **Booking bar on every device:** the mark rises in a glass circle, slides left while the glass
+  stretches into the pill, then the offer and the Ember button clear in; it folds back on hide. It
+  steps aside over sections with their own booking button (statement, connected, experts, faq, start).
+- **Icons are solid pictograms in a plain tinted circle** (`<Glyph>`, `SolidIcon`): one SVG mask per
+  icon (solid shapes + bold strokes, details knocked out). Replaces the orb + plane + line drawing.

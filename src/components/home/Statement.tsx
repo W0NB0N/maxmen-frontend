@@ -14,7 +14,8 @@ import styles from "./Statement.module.css";
 // sits (right on desktop, bottom on phones), under a scrim that keeps the Bone type at AA. The image
 // breathes in as it scrolls (a slow settle on our own wrapper) and drifts by parallax (FogImage).
 // The three steps are frosted pills that clear in one by one; the booking button and price follow.
-// The section's top and bottom edges dissolve into the Bone grounds around it.
+// The photograph sits in a rounded panel inset from the page edges; parallax moves only the photo
+// inside it, the type and steps scroll with the panel.
 export function Statement() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
@@ -32,17 +33,16 @@ export function Statement() {
   const [first, rest] = m ? [m[1], m[2]] : ["", statement.title.before];
   return (
     <section ref={root} id="statement" className={styles.section} aria-labelledby="statement-title">
+      <div className={styles.frame}>
       <div className={styles.media}>
         <div className={styles.breathe}>
           <FogImage
             src={image.src} alt={image.alt} width={image.width} height={image.height}
-            sizes="100vw" position="28% 50%" fog="custom" parallax={0.08} className={styles.photo}
+            sizes="100vw" position="28% 50%" fog="custom" parallax={0.14} className={styles.photo}
           />
         </div>
         <span className={styles.scrim} aria-hidden="true" />
       </div>
-      <span className={styles.edgeTop} aria-hidden="true" />
-      <span className={styles.edgeBottom} aria-hidden="true" />
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
@@ -63,6 +63,7 @@ export function Statement() {
             <PriceTag tone="light" />
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

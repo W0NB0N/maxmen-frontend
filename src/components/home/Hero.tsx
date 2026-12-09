@@ -5,6 +5,8 @@
 // Entrance (after the preloader, or at once on repeat visits): the fog thins, the photo settles,
 // the lines clear in. Pointer: the photo and the card drift apart a little (depth). Scrolling away:
 // the photo sinks slower than the page and the fog closes back in over it.
+// Frame: the photograph sits in a rounded panel inset under the nav (Bone shows around it). Parallax
+// moves only the photo layer inside the frame; the type and the card scroll with the frame as usual.
 import { useEffect, useRef } from "react";
 import { getImageProps } from "next/image";
 import { hero, site } from "@/content/site";
@@ -26,7 +28,18 @@ export function Hero() {
       "--exit": 1, ease: "none",
       scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
     });
-    return () => { tween.scrollTrigger?.kill(); tween.kill(); };
+    // Parallax: the photo drifts down (about a third of the frame's height) while the frame leaves.
+    const move = el.querySelector<HTMLElement>("[data-hero-move]");
+    const par = move && !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? gsap.fromTo(move, { yPercent: -10 }, {
+          yPercent: 12, ease: "none",
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
+        })
+      : null;
+    return () => {
+      tween.scrollTrigger?.kill(); tween.kill();
+      par?.scrollTrigger?.kill(); par?.kill();
+    };
   }, []);
 
   const { image } = hero;
@@ -37,9 +50,10 @@ export function Hero() {
   const { props: mob } = getImageProps({ src: phone.src, width: phone.width, height: phone.height, alt: "", sizes: "100vw", quality: 78 });
   return (
     <section ref={root} id="top" className={`${styles.hero} on-dark`} aria-labelledby="hero-title" data-pointer>
+      <div className={styles.frame}>
       <div className={styles.media}>
         <div className={styles.photo}>
-          <div className={styles.move} data-parallax="0.12">
+          <div className={styles.move} data-hero-move>
             <picture>
               <source media="(max-width: 899px)" srcSet={mob.srcSet} sizes="100vw" />
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
@@ -86,6 +100,7 @@ export function Hero() {
             Nothing on your statement says what it&rsquo;s for
           </p>
         </aside>
+      </div>
       </div>
 
     </section>

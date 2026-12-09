@@ -1,7 +1,8 @@
 "use client";
-// The booking bar (every device, after Voy): once the hero's button has scrolled away, a glass bar
-// rises at the bottom with the offer on the left and the one Ember button on the right. It steps
-// aside while the booking sheet is open.
+// The booking bar (every device): once the hero's button has scrolled away, the maxmen mark rises at
+// the foot of the screen in a glass circle, then slides left while the glass stretches into a pill,
+// revealing the offer and the one Ember button. It folds back into the mark and sinks when it steps
+// aside (sections with their own booking button, or while the booking sheet is open).
 import { useEffect, useState } from "react";
 import { BookButton } from "@/components/booking/BookButton";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -17,7 +18,7 @@ export function MobileBookBar() {
   const [atEnd, setAtEnd] = useState(false);
   useEffect(() => {
     // Sections that carry their own booking button.
-    const own = ["start", "connected", "experts"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const own = ["statement", "start", "connected", "experts", "faq"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
@@ -29,6 +30,7 @@ export function MobileBookBar() {
   const visible = shown && !isOpen && !atEnd;
   return (
     <div className={styles.bar} data-visible={visible || undefined} aria-hidden={!visible} inert={!visible ? true : undefined}>
+      <span className={styles.glass} aria-hidden="true" />
       <div className={styles.offer}>
         <span className={styles.tile} aria-hidden="true"><svg viewBox="0 0 172 148"><path d={MARK_PATH} /></svg></span>
         <p className={styles.price}>

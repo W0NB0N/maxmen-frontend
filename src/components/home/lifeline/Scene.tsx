@@ -4,7 +4,7 @@
 // Decorative: the station's own title and text carry the meaning, so the scene is aria-hidden.
 // [data-depth] layers drift at their own rate while the track moves (set by Lifeline.tsx).
 import { FogImage } from "@/components/atmosphere/FogImage";
-import { Glyph, GLYPHS, type GlyphName } from "@/components/atmosphere/Glyph";
+import { Glyph, SolidIcon, type GlyphName } from "@/components/atmosphere/Glyph";
 import { MARK_PATH } from "@/components/brand/paths";
 import { lifeline, type SceneKind } from "@/content/lifeline";
 import styles from "./Scene.module.css";
@@ -12,7 +12,7 @@ import styles from "./Scene.module.css";
 const S = lifeline.scenes;
 
 function Ico({ name }: { name: GlyphName }) {
-  return <svg viewBox="0 0 24 24" className={styles.ico} aria-hidden="true" focusable="false">{GLYPHS[name]}</svg>;
+  return <SolidIcon name={name} className={styles.ico} />;
 }
 
 function Chip({ icon, title, meta, dark, className, live }: { icon: GlyphName; title: string; meta: string; dark?: boolean; className?: string; live?: boolean }) {

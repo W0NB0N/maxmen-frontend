@@ -7,58 +7,58 @@
 // Fog lifting pass: a night light field (drifts toward the pointer) with grain behind the stage, soft
 // mist bands into the Bone sections before and after, glyph tiles (orb + frosted plane + hairline) on
 // the pills and plan rows, and the pill button system for both actions.
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { Btn, BtnInner, btnClass } from "@/components/ui/Btn";
 import { Field } from "@/components/atmosphere/Field";
 import glyph from "@/components/atmosphere/Glyph.module.css";
+import { SolidIcon, type Parts } from "@/components/atmosphere/Glyph";
 import { site } from "@/content/site";
 import type { Program } from "@/content/site";
 import "./connected-care.css";
 import { PriceTag } from "@/components/ui/PriceTag";
 
-/** A glyph tile (the illustration language) with a custom drawing; size comes from CSS (--s). */
-function CcGlyph({ children, className }: { children: ReactNode; className?: string }) {
+/** An icon circle (the site's icon style) with a custom solid pictogram; size comes from CSS (--s). */
+function CcGlyph({ ic, className }: { ic: Parts; className?: string }) {
   return (
     <span className={`${glyph.glyph} cc-gl ${className ?? ""}`} data-tone="night" data-draw aria-hidden="true">
-      <span className={glyph.orb} />
-      <span className={glyph.plane} />
-      <svg viewBox="0 0 24 24" className={glyph.line} focusable="false"><g>{children}</g></svg>
+      <SolidIcon parts={ic} className={glyph.icon} />
     </span>
   );
 }
 
 type Sv = "wl" | "sh";
-const SV: Record<Sv, { k: string; program: Program; plan: string; body: string; ic: ReactNode }> = {
+// Icons: solid shapes (s), bold strokes (b) and knocked-out details (c), as in <Glyph>.
+const SV: Record<Sv, { k: string; program: Program; plan: string; body: string; ic: Parts }> = {
   wl: { k: "Weight loss", program: "weight-loss", plan: "Weight, food and everyday habits",
     body: "Medical guidance, nutrition and everyday habits in one plan, adjusted as your body responds.",
     // A bathroom scale: body, dial, needle.
-    ic: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M7.5 9.5a4.5 4.5 0 0 1 9 0" /><path d="M12 9.5l1.8-2.2" /><path d="M8 16.5h8" /></> },
+    ic: { s: <rect x="3" y="3" width="18" height="18" rx="3.5" />, c: <><path d="M7.5 10a4.5 4.5 0 0 1 9 0" /><path d="M12 10l1.8-2.2" /><path d="M8 16.5h8" /></> } },
   sh: { k: "Sexual health", program: "sexual-health", plan: "Private, expert-led sexual wellness",
     body: "Speak privately with a doctor, get a plan built around you, and keep follow-ups going as things change.",
     // Two linked rings: a couple, closeness.
-    ic: <><circle cx="9" cy="12" r="5.5" /><circle cx="15" cy="12" r="5.5" /></> },
+    ic: { s: <><circle cx="8.8" cy="12" r="6" /><circle cx="15.2" cy="12" r="6" /></>, c: <circle cx="15.2" cy="12" r="6" /> } },
 };
-const F: { k: string; s: string; f: string; sv: Sv; side: "l" | "r"; y: string; body: string; ic: ReactNode }[] = [
+const F: { k: string; s: string; f: string; sv: Sv; side: "l" | "r"; y: string; body: string; ic: Parts }[] = [
   { k: "Brain", s: "Brain", f: "Sleep, stress and mood", sv: "sh", side: "r", y: "9.6%",
     body: "Sleep, stress and mood shape appetite, energy and desire. The brain also sends the signals behind arousal, so how you feel can affect sexual function.",
-    ic: <><path d="M9.5 4.5a3 3 0 0 0-3 2.6 3 3 0 0 0-2 4.9 3 3 0 0 0 1.5 4.7 3 3 0 0 0 3.5 2.8V4.5ZM14.5 4.5a3 3 0 0 1 3 2.6 3 3 0 0 1 2 4.9 3 3 0 0 1-1.5 4.7 3 3 0 0 1-3.5 2.8V4.5Z" /></> },
+    ic: { s: <path d="M11 4.2a3.3 3.3 0 0 0-4.8 2.6 3.3 3.3 0 0 0-2.2 5.3 3.3 3.3 0 0 0 1.6 5.1 3.3 3.3 0 0 0 5.4 2.6ZM13 4.2a3.3 3.3 0 0 1 4.8 2.6 3.3 3.3 0 0 1 2.2 5.3 3.3 3.3 0 0 1-1.6 5.1 3.3 3.3 0 0 1-5.4 2.6Z" />, c: <path d="M6.6 10.4c1 0 1.8.6 2.2 1.4M17.4 10.4c-1 0-1.8.6-2.2 1.4" /> } },
   { k: "Heart", s: "Heart", f: "Circulation", sv: "sh", side: "r", y: "24.5%",
     body: "Healthy blood flow supports the whole body, including erections. Over time, excess weight can strain the heart and blood vessels.",
-    ic: <><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /><path d="M8 12h2l1-2 2 4 1-2h2" /></> },
+    ic: { s: <path d="M12 21s-8.2-4.9-8.2-11.2A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.2 2.9C20.2 16.1 12 21 12 21Z" />, c: <path d="M7.5 12h2.4l1.1-2.2 2 4.4 1.1-2.2h2.4" /> } },
   { k: "Abdomen", s: "Abdomen", f: "Belly fat and insulin", sv: "wl", side: "r", y: "38.2%",
     body: "Fat stored deep around the organs is linked to insulin resistance, which can affect energy, weight and hormone balance.",
-    ic: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /></> },
+    ic: { s: <circle cx="12" cy="12" r="9.5" />, c: <circle cx="12" cy="12" r="3.6" /> } },
   { k: "Liver", s: "Liver", f: "Fatty liver", sv: "wl", side: "l", y: "31.6%",
     body: "Excess weight can lead to fat building up in the liver, a common sign of metabolic strain that often has no symptoms early on.",
-    ic: <><path d="M3.5 10c0-3.3 4.4-5.5 10-5.5 4.2 0 7 1.6 7 4.5 0 4-4.3 9.5-9.5 10.5-4.2.3-7.5-5-7.5-9.5Z" /></> },
+    ic: { s: <path d="M3 10c0-3.6 4.7-6 10.5-6 4.5 0 7.5 1.8 7.5 4.9 0 4.3-4.6 10.1-10.2 11.1C6.4 20.3 3 14.8 3 10Z" />, c: <path d="M13 7.5c-1 2.4-1.3 5-.8 7.8" /> } },
   { k: "Pelvic region", s: "Pelvic", f: "Sexual function", sv: "sh", side: "l", y: "45.4%",
     body: "Erectile function depends on blood flow, nerves and hormones, which is why weight, heart health and stress can all play a part.",
-    ic: <><path d="M3 12h4l2-5 4 10 2-5h6" /></> },
+    ic: { b: <path d="M2.5 12h4.2l2.2-5.5 4.2 11 2.2-5.5h6.2" strokeWidth="2.6" /> } },
   { k: "Lower body", s: "Joints", f: "Joints and mobility", sv: "wl", side: "l", y: "53%",
     body: "Extra weight adds load to the hips and knees, which can make activity harder, and staying active is part of managing weight.",
-    ic: <><path d="M8 3v6.5a4 4 0 0 0 8 0V3M10 21h4M12 13.5V21" /></> },
+    ic: { s: <path d="M7.5 3h9v6.5a4.5 4.5 0 0 1-9 0Z" />, b: <path d="M12 14v7M9.5 21h5" strokeWidth="2.4" /> } },
 ];
 const REGIONS = [
   { x: "50%", y: "9.6%", s: "10%" }, { x: "53.5%", y: "26.8%", s: "9%" }, { x: "50%", y: "38.2%", s: "12%" },
@@ -312,7 +312,7 @@ export function ConnectedCare() {
               <div key={f.k} className="cc-cpos" data-i={i}>
                 <div className="cc-float">
                   <button className="cc-chip" type="button" aria-pressed="false" data-i={i} aria-controls="cc-panel" aria-label={`${f.k}: ${f.f}`} data-glyph-host>
-                    <CcGlyph>{f.ic}</CcGlyph>
+                    <CcGlyph ic={f.ic} />
                     <span><strong><span className="long">{f.k}</span><span className="short">{f.s}</span></strong><small>{f.f}</small></span>
                   </button>
                 </div>
@@ -352,7 +352,7 @@ export function ConnectedCare() {
             <div className="cc-rows" id="cc-rows">
               {(["wl", "sh"] as Sv[]).map((k) => (
                 <button key={k} className="cc-row" type="button" aria-pressed="false" data-k={k} data-glyph-host>
-                  <CcGlyph>{SV[k].ic}</CcGlyph>
+                  <CcGlyph ic={SV[k].ic} />
                   <b>{SV[k].k}</b>
                   <span>{SV[k].plan}</span>
                 </button>

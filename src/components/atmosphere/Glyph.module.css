@@ -1,55 +1,32 @@
-/* Glyph tile: orb of light + frosted plane + hairline drawing. Size from --s. */
+/* Icon: a solid pictogram centred in a plain tinted circle with a hairline ring. Size from --s.
+   Tones set the circle (--disc), its ring (--ring) and the icon colour (--ic). */
 .glyph {
   --s: 56px;
-  --orb-a: #bff2e2; --orb-b: #8EE6CF; --orb-c: rgba(11, 110, 104, 0.35);
-  --plane: rgba(255, 255, 255, 0.5); --edge: rgba(255, 255, 255, 0.85);
-  --stroke: var(--ink);
+  --disc: #DDF5EC; --ring: rgba(11, 110, 104, 0.16); --ic: #0B5F5A;
   position: relative; display: inline-grid; place-items: center; flex: none;
   width: var(--s); height: var(--s);
-  isolation: isolate;
+  border-radius: 50%;
+  background: var(--disc);
+  box-shadow: inset 0 0 0 1px var(--ring);
+  color: var(--ic);
 }
-.orb {
-  position: absolute; width: 74%; height: 74%; left: 4%; top: 2%; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, var(--orb-a) 0%, var(--orb-b) 46%, var(--orb-c) 100%);
-  filter: saturate(1.05);
-  transition: translate 700ms var(--ease-clear), scale 700ms var(--ease-clear);
-}
-.plane {
-  position: absolute; inset: 14% 4% 4% 14%; border-radius: calc(var(--s) * 0.3);
-  background: var(--plane);
-  -webkit-backdrop-filter: blur(calc(var(--s) * 0.09)) saturate(1.4);
-  backdrop-filter: blur(calc(var(--s) * 0.09)) saturate(1.4);
-  box-shadow: inset 0 1px 0 var(--edge), inset 1px 0 0 color-mix(in oklab, var(--edge) 60%, transparent),
-    0 calc(var(--s) * 0.12) calc(var(--s) * 0.3) calc(var(--s) * -0.14) rgba(14, 42, 45, 0.35);
-  transition: translate 700ms var(--ease-clear);
-}
-.plane::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background-image: var(--grain); background-size: 120px; opacity: 0.22; mix-blend-mode: overlay;
-}
-.line {
-  position: relative; z-index: 1; width: 46%; height: 46%; translate: 9% 9%;
-  fill: none; stroke: var(--stroke); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
-  overflow: visible;
-}
+.icon { width: 50%; height: 50%; }
 
-/* Draw-in: when an ancestor clears into view ([data-in]), the line draws itself. */
-:global(html.motion) [data-draw] .line * { stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset 1400ms var(--ease-clear) 250ms; }
-:global(html.motion) :global([data-in]) [data-draw] .line *,
-:global(html.motion) [data-draw]:global([data-in]) .line * { stroke-dashoffset: 0; }
+/* Entrance: when an ancestor clears into view ([data-in]), the icon settles into its circle once.
+   Icons whose section never sets data-in are simply shown (never stuck hidden). */
+@keyframes settle { from { scale: 0.55; opacity: 0; } }
+:global(html.motion) :global([data-in]) [data-draw] .icon,
+:global(html.motion) [data-draw]:global([data-in]) .icon { animation: settle 900ms var(--ease-clear) 200ms both; }
 
-/* Hover on a host card: the light shifts, the glass slides over it. */
+/* Hover on a host card: the circle leans in a touch. */
+.glyph { transition: background-color 400ms var(--ease), color 400ms var(--ease), box-shadow 400ms var(--ease), scale 600ms var(--ease-clear); }
 @media (hover: hover) {
-  :global([data-glyph-host]:hover) .orb { translate: -6% -4%; scale: 1.08; }
-  :global([data-glyph-host]:hover) .plane { translate: 3% 3%; }
+  :global([data-glyph-host]:hover) .glyph { scale: 1.06; }
 }
 
 /* Tones */
-.glyph[data-tone="sun"]   { --orb-a: #fbe0c2; --orb-b: #EE9443; --orb-c: rgba(154, 95, 39, 0.4); }
-.glyph[data-tone="dawn"]  { --orb-a: #fde8d4; --orb-b: #F2C9A0; --orb-c: rgba(238, 148, 67, 0.4); }
-.glyph[data-tone="mist"]  { --orb-a: #ffffff; --orb-b: #CFE0E4; --orb-c: rgba(86, 98, 95, 0.3); }
-.glyph[data-tone="petrol"] { --orb-a: #8EE6CF; --orb-b: #1d6a66; --orb-c: rgba(14, 42, 45, 0.8); --plane: rgba(255,255,255,0.42); }
-.glyph[data-tone="night"] {
-  --orb-a: #8EE6CF; --orb-b: #18615c; --orb-c: rgba(10, 31, 34, 0.6);
-  --plane: rgba(20, 62, 66, 0.45); --edge: rgba(142, 230, 207, 0.45); --stroke: var(--bone);
-}
+.glyph[data-tone="sun"]    { --disc: #F9E3CC; --ring: rgba(154, 95, 39, 0.18); --ic: #9A5F27; }
+.glyph[data-tone="dawn"]   { --disc: #FBEADB; --ring: rgba(201, 138, 75, 0.22); --ic: #A8622A; }
+.glyph[data-tone="mist"]   { --disc: #E3ECEE; --ring: rgba(20, 62, 66, 0.14); --ic: #143E42; }
+.glyph[data-tone="petrol"] { --disc: #143E42; --ring: rgba(142, 230, 207, 0.28); --ic: #8EE6CF; }
+.glyph[data-tone="night"]  { --disc: rgba(142, 230, 207, 0.14); --ring: rgba(142, 230, 207, 0.32); --ic: #8EE6CF; }

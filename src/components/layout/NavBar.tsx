@@ -11,13 +11,15 @@ import { Drawer } from "./Drawer";
 import styles from "./NavBar.module.css";
 
 export function NavBar() {
-  const [over, setOver] = useState(true);
+  const [over, setOver] = useState(false);
   const [away, setAway] = useState(false);
   const [open, setOpen] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const hero = document.getElementById("top");
+    // Clear over a full-bleed photo that sits under the nav ([data-nav-over]); the hero is now an inset
+    // panel below the nav, so on the homepage the nav stays on frosted Bone.
+    const hero = document.querySelector<HTMLElement>("[data-nav-over]");
     const overHero = hero
       ? ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top+=64", onToggle: (s) => setOver(s.isActive), onRefresh: (s) => setOver(s.isActive || window.scrollY < 10) })
       : null;

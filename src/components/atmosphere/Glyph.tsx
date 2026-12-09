@@ -1,41 +1,132 @@
+import { useId } from "react";
 import styles from "./Glyph.module.css";
 
-// The maxmen illustration language, in its smallest form. Every icon on the site is built the same
-// way: a soft orb of light (the tone), a frosted glass plane laid over it with a hairline light edge,
-// fine grain, and a 1.5 px rounded line drawing on a 24 grid that draws itself in when its section
-// clears into view. Light comes from the top left. Never outcomes, numbers, condition names or anatomy.
+// The maxmen icon: a solid, filled pictogram on a 24 grid inside a plain tinted circle. Each icon is
+// drawn as one mask: solid shapes (s) and bold strokes (b) are the ink, cut strokes (c) knock details
+// out of it, so the circle's colour shows through the details on any ground. When its section clears
+// into view ([data-in]) the icon settles in (scale + fade). Never outcomes, numbers, condition names
+// or anatomy.
+export type Parts = { s?: React.ReactNode; b?: React.ReactNode; c?: React.ReactNode };
+
 export const GLYPHS = {
-  find: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></>,
-  knot: <path d="M2.5 15.5c3.2 0 4.6-1.9 6.1-4.4 1.5-2.6 3.1-5.4 6-5.4 2.3 0 3.5 1.9 2.8 3.9-.7 2-3.5 3-5.7 1.8-2.1-1-2.5-3.8-.8-5.1 1.8-1.3 4.3.3 4.9 3.1.6 3.1 1.8 6.1 5.5 6.1" />,
-  forward: <><path d="M2.5 17c3.5 0 3.9-4.2 7.1-4.2s3.5 2.8 6.7 2.8c2.4 0 3.5-3.5 4.6-8.8" /><path d="m17.6 8.8 3.3-2.1 1.2 3.7" /></>,
-  phone: <><rect x="6.5" y="2.5" width="11" height="19" rx="3" /><path d="M10.5 5.5h3" /><path d="M9.2 13h.01M12 13h.01M14.8 13h.01" /></>,
-  form: <><rect x="5" y="4" width="14" height="17" rx="3" /><path d="M9 4.2V3h6v1.2" /><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" /></>,
-  pay: <><rect x="3" y="6" width="18" height="12.5" rx="3" /><path d="M3 10.5h18" /><path d="M7 15h3.5" /></>,
-  clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
-  chat: <><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.3-.2-3.3-.6L4 19.5l1.3-3.7A7.2 7.2 0 0 1 4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5Z" /><path d="m9 11.7 2.1 2.1 4-4.1" /></>,
-  doctor: <><circle cx="12" cy="7.5" r="3.5" /><path d="M5 20.5c.6-3.9 3.4-6 7-6s6.4 2.1 7 6" /><path d="M9.5 15.2v2.3a2.5 2.5 0 0 0 5 0v-2.3" /></>,
-  video: <><rect x="3" y="6.5" width="12.5" height="11" rx="3" /><path d="m15.5 10.5 5.5-3v9l-5.5-3" /></>,
-  plan: <><rect x="5" y="3.5" width="14" height="17" rx="3" /><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" /></>,
-  repeat: <><path d="M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5" /><path d="M19.5 4v4.5H15" /><path d="M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5" /><path d="M4.5 20v-4.5H9" /></>,
-  calendar: <><rect x="4" y="5.5" width="16" height="14.5" rx="3" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>,
-  check: <><circle cx="12" cy="12" r="8.5" /><path d="m8.3 12.3 2.5 2.5 5-5.2" /></>,
-  box: <><path d="M3.5 8 12 4l8.5 4v8.5L12 20.5l-8.5-4Z" /><path d="M3.5 8 12 12l8.5-4M12 12v8.5" /></>,
-  lock: <><rect x="4.5" y="10.5" width="15" height="10" rx="3" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /><path d="M12 14.5v2" /></>,
-  bell: <><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15Z" /><path d="M10 20.5h4" /></>,
-  toggle: <><rect x="2.5" y="7" width="19" height="10" rx="5" /><circle cx="16.5" cy="12" r="3" /></>,
-  seal: <><path d="M12 2.6l2.3 1.7 2.8-.2 1 2.7 2.4 1.5-.9 2.7.9 2.7-2.4 1.5-1 2.7-2.8-.2L12 21.4l-2.3-1.7-2.8.2-1-2.7-2.4-1.5.9-2.7-.9-2.7 2.4-1.5 1-2.7 2.8.2z" /><path d="m8.6 12.2 2.2 2.2 4.6-4.6" /></>,
-  team: <><circle cx="8" cy="8.5" r="3" /><circle cx="16.5" cy="9.5" r="2.5" /><path d="M2.5 19c.5-3.3 2.6-5 5.5-5s5 1.7 5.5 5" /><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.5 0 4.2 1.5 4.6 4.5" /></>,
-  leaf: <><path d="M5 19c0-8 5-13.5 14-14 .5 9-5 14-13 14" /><path d="M5 19c3-4 6-6.5 9.5-8.5" /></>,
-  moon: <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" />,
-  home: <><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19Z" /><path d="M9.5 20.5v-5.5h5v5.5" /></>,
-} as const;
+  find: {
+    s: <circle cx="10.5" cy="10.5" r="7" />,
+    b: <path d="m16 16 4.6 4.6" strokeWidth="3" />,
+    c: <path d="M7.4 9.6a3.4 3.4 0 0 1 2.9-2.6" />,
+  },
+  knot: {
+    b: <path d="M2.5 15.5c3.2 0 4.6-1.9 6.1-4.4 1.5-2.6 3.1-5.4 6-5.4 2.3 0 3.5 1.9 2.8 3.9-.7 2-3.5 3-5.7 1.8-2.1-1-2.5-3.8-.8-5.1 1.8-1.3 4.3.3 4.9 3.1.6 3.1 1.8 6.1 5.5 6.1" strokeWidth="2.6" />,
+  },
+  forward: {
+    b: <><path d="M2.5 17c3.5 0 3.9-4.2 7.1-4.2s3.5 2.8 6.7 2.8c2.4 0 3.5-3.5 4.6-8.8" strokeWidth="2.6" /><path d="m17.4 8.9 3.5-2.3 1.3 3.9" strokeWidth="2.6" /></>,
+  },
+  phone: {
+    s: <rect x="6" y="2" width="12" height="20" rx="3.2" />,
+    c: <><path d="M10.5 5.2h3" /><path d="M9.2 13h.01M12 13h.01M14.8 13h.01" strokeWidth="2.2" /></>,
+  },
+  form: {
+    s: <><rect x="4.5" y="3.5" width="15" height="18" rx="3" /><rect x="8.5" y="2" width="7" height="3.6" rx="1.4" /></>,
+    c: <><path d="M8 6.6h8" strokeWidth="1.2" /><path d="M8.5 10.5h7M8.5 14h7M8.5 17.5h4" /></>,
+  },
+  pay: {
+    s: <rect x="2.5" y="5.5" width="19" height="13" rx="3" />,
+    c: <><path d="M2.5 10h19" strokeWidth="2.2" /><path d="M6.5 14.8h3.6" /></>,
+  },
+  clock: {
+    s: <circle cx="12" cy="12" r="9.5" />,
+    c: <path d="M12 7v5.2l3.3 2" strokeWidth="1.9" />,
+  },
+  chat: {
+    s: <path d="M20.5 11.5c0 4.4-3.8 8-8.5 8-1.2 0-2.4-.2-3.4-.6L3.5 20l1.4-4A7.6 7.6 0 0 1 3.5 11.5C3.5 7.1 7.3 3.5 12 3.5s8.5 3.6 8.5 8Z" />,
+    c: <path d="m8.6 11.6 2.3 2.3 4.4-4.4" strokeWidth="1.9" />,
+  },
+  doctor: {
+    s: <><circle cx="12" cy="7" r="4.2" /><path d="M4 21.2c.6-4.5 3.7-7.1 8-7.1s7.4 2.6 8 7.1Z" /></>,
+    c: <path d="M9.4 14.6v2.6a2.6 2.6 0 0 0 5.2 0v-2.6" />,
+  },
+  video: {
+    s: <><rect x="2.5" y="6" width="13.5" height="12" rx="3" /><path d="M17.2 10.1 21.5 7.6v8.8l-4.3-2.5Z" /></>,
+    c: <path d="M6 9.4h.01" strokeWidth="2.2" />,
+  },
+  plan: {
+    s: <rect x="4.5" y="3" width="15" height="18" rx="3" />,
+    c: <path d="M8.5 8h7M8.5 11.8h7M8.5 15.6h4" />,
+  },
+  repeat: {
+    b: <><path d="M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5" strokeWidth="2.4" /><path d="M19.5 4v4.5H15" strokeWidth="2.4" /><path d="M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5" strokeWidth="2.4" /><path d="M4.5 20v-4.5H9" strokeWidth="2.4" /></>,
+  },
+  calendar: {
+    s: <rect x="3.5" y="5" width="17" height="16" rx="3" />,
+    b: <path d="M8.2 2.8v3.6M15.8 2.8v3.6" strokeWidth="2.2" />,
+    c: <><path d="M3.5 10h17" strokeWidth="1.6" /><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.4h.01M12 17.4h.01" strokeWidth="2.2" /></>,
+  },
+  check: {
+    s: <circle cx="12" cy="12" r="9.5" />,
+    c: <path d="m7.9 12.3 2.8 2.8 5.4-5.6" strokeWidth="2" />,
+  },
+  box: {
+    s: <path d="M3 7.7 12 3.4l9 4.3v8.8L12 21l-9-4.5Z" />,
+    c: <path d="M3.6 8 12 12l8.4-4M12 12v8.6" />,
+  },
+  lock: {
+    s: <rect x="4" y="10" width="16" height="11.5" rx="3" />,
+    b: <path d="M7.9 10.5V8a4.1 4.1 0 0 1 8.2 0v2.5" strokeWidth="2.4" />,
+    c: <path d="M12 14.3v3" strokeWidth="2" />,
+  },
+  bell: {
+    s: <path d="M5.5 16.8V11a6.5 6.5 0 0 1 13 0v5.8l1.6 1.7H3.9Z" />,
+    b: <path d="M10 21h4" strokeWidth="2.4" />,
+  },
+  toggle: {
+    s: <rect x="2" y="6.5" width="20" height="11" rx="5.5" />,
+    c: <circle cx="16.4" cy="12" r="3.1" fill="#000" stroke="none" />,
+  },
+  seal: {
+    s: <path d="M12 2.2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.9 2.9.9 2.9-2.6 1.6-1 2.8-3-.2-2.4 1.8-2.4-1.8-3 .2-1-2.8-2.6-1.6.9-2.9-.9-2.9 2.6-1.6 1-2.8 3 .2z" />,
+    c: <path d="m8.6 12.2 2.3 2.3 4.6-4.7" strokeWidth="1.9" />,
+  },
+  team: {
+    s: <><circle cx="8.5" cy="8" r="3.4" /><path d="M2 20c.5-3.7 3-5.8 6.5-5.8S14.5 16.3 15 20Z" /><circle cx="17" cy="8.8" r="2.7" /><path d="M16 13.9c.4-.1.8-.1 1.1-.1 2.8 0 4.6 1.9 4.9 5.2h-5.6c-.2-1.9-.6-3.6-1.5-4.9Z" /></>,
+  },
+  leaf: {
+    s: <path d="M4.5 19.5c0-8.6 5.3-14.4 15-15 .6 9.6-5.3 15-15 15Z" />,
+    c: <path d="M6.8 17.4c2.9-3.7 5.9-6.3 9.4-8.4" />,
+  },
+  moon: {
+    s: <path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6Z" />,
+  },
+  home: {
+    s: <path d="M3.5 10.3 12 3.4l8.5 6.9V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" />,
+    c: <rect x="10" y="14.6" width="4" height="6.6" rx="1" fill="#000" stroke="none" />,
+  },
+} satisfies Record<string, Parts>;
 
 export type GlyphName = keyof typeof GLYPHS;
 export type GlyphTone = "lume" | "sun" | "mist" | "petrol" | "night" | "dawn";
 
+/** The bare solid pictogram (fills currentColor), for places that supply their own circle. Pass a
+ *  named glyph, or custom parts in the same format. */
+export function SolidIcon({ name, parts, className }: { name?: GlyphName; parts?: Parts; className?: string }) {
+  const raw = useId();
+  const id = `g${raw.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const p: Parts = parts ?? (name ? GLYPHS[name] : {});
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+          {p.s && <g fill="#fff">{p.s}</g>}
+          {p.b && <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round">{p.b}</g>}
+          {p.c && <g fill="none" stroke="#000" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{p.c}</g>}
+        </mask>
+      </defs>
+      <rect x="-2" y="-2" width="28" height="28" fill="currentColor" mask={`url(#${id})`} />
+    </svg>
+  );
+}
+
 type Props = { name: GlyphName; tone?: GlyphTone; size?: number; className?: string; draw?: boolean };
 
-/** One illustrated icon tile. Decorative: pair it with a visible label. */
+/** One icon in its circle. Decorative: pair it with a visible label. */
 export function Glyph({ name, tone = "lume", size = 56, className, draw = true }: Props) {
   return (
     <span
@@ -45,11 +136,7 @@ export function Glyph({ name, tone = "lume", size = 56, className, draw = true }
       style={{ "--s": `${size}px` } as React.CSSProperties}
       aria-hidden="true"
     >
-      <span className={styles.orb} />
-      <span className={styles.plane} />
-      <svg viewBox="0 0 24 24" className={styles.line} focusable="false">
-        <g>{GLYPHS[name]}</g>
-      </svg>
+      <SolidIcon name={name} className={styles.icon} />
     </span>
   );
 }

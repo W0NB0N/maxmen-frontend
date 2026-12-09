@@ -42,6 +42,18 @@
   --glass-strong: color-mix(in oklab, var(--surface-raised) 80%, transparent);
   --glass-dark: color-mix(in oklab, var(--petrol) 42%, transparent);
   --glass-line: color-mix(in oklab, #fff 55%, transparent);
+  /* Glass (after hims): mostly transparent, a strong blur of whatever is behind, a hairline light
+     edge and a real drop shadow so the pane floats. Light = on Bone/photos; dark = on dark grounds. */
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1));
+  --glass-blur: blur(26px) saturate(1.7);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(14, 42, 45, 0.06), 0 14px 30px -12px rgba(14, 42, 45, 0.2), 0 40px 80px -36px rgba(14, 42, 45, 0.36);
+  --glass-dark-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)), rgba(10, 31, 34, 0.18);
+  --glass-dark-blur: blur(28px) saturate(1.5);
+  --glass-dark-edge: rgba(255, 255, 255, 0.2);
+  --glass-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 2px 6px rgba(0, 0, 0, 0.12), 0 24px 50px -20px rgba(0, 0, 0, 0.5), 0 50px 90px -50px rgba(0, 0, 0, 0.5);
   --shadow-soft: 0 1px 1px rgba(14,42,45,.04), 0 12px 32px -12px rgba(14,42,45,.18), 0 40px 80px -40px rgba(14,42,45,.22);
   --shadow-lift: 0 2px 2px rgba(14,42,45,.04), 0 24px 48px -18px rgba(14,42,45,.28), 0 60px 120px -60px rgba(14,42,45,.3);
 
@@ -241,18 +253,18 @@ html.motion [data-lines]:not([data-in]) [data-line] { opacity: 0; translate: 0 0
 
 /* Glass */
 .glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
-  border: 1px solid var(--glass-line);
-  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.6);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
 }
 .glass-dark {
-  background: color-mix(in oklab, var(--night) 38%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,.14);
+  background: var(--glass-dark-bg);
+  -webkit-backdrop-filter: var(--glass-dark-blur);
+  backdrop-filter: var(--glass-dark-blur);
+  border: 1px solid var(--glass-dark-edge);
+  box-shadow: var(--glass-dark-shadow);
   color: var(--bone);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

@@ -2,8 +2,7 @@
 // The method in one sentence, set large on Bone. When the line comes into view, three illustrated
 // glyph tiles (orb of light, frosted plane, hairline drawing) open inside it one after another,
 // pushing the words apart: the method makes room. One-shot.
-// Atmosphere: a mist band rises over the bottom of the dark hero (the fog continuing), a Bone light
-// field sits behind the sentence, and dusk falls at the bottom edge into the 2 a.m. scene.
+// Atmosphere: a Bone light field sits behind the sentence, and dusk falls at the bottom edge into the 2 a.m. scene.
 // Under reduced motion (or without JS) the tiles are simply there.
 import { useEffect, useRef, useState } from "react";
 import { strip } from "@/content/site";
@@ -43,7 +42,6 @@ export function IconStrip() {
   return (
     <section className={styles.band} aria-label="How maxmen works, in one line">
       <Field tone="bone" />
-      <span className={styles.mist} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <p
           ref={ref}
