@@ -27,6 +27,8 @@ export const site = {
 export const hero = {
   // One italic word per headline: the `em` part. Centred, nothing else on the first screen.
   title: { before: "Feel like", em: "yourself", after: "again." },
+  // Small line, bottom left of the photo.
+  brand: "Private, doctor-led care for men in India.",
   // One full-bleed image. Couple image for now, until the owner sends the final hero.
   image: {
     desktop: { src: "/photos/hero/couple-close.webp", width: 1672, height: 941, position: "50% 45%" },
@@ -41,9 +43,9 @@ export type Program = "sexual-health" | "weight-loss" | "unsure";
 // Each part is text, or an icon id that sits right after the text before it.
 export const strip = {
   parts: [
-    { text: "We find" }, { icon: "find" },
-    { text: " what's really holding men back" }, { icon: "knot" },
-    { text: " and build them a way forward" }, { icon: "forward" },
+    { text: "We find" }, { icon: "search" },
+    { text: "what's really holding men back" }, { icon: "anchor" },
+    { text: "and build them a way forward" }, { icon: "route" },
     { text: "." },
   ],
 } as const;
@@ -59,7 +61,7 @@ export const night = {
     { q: "trouble keeping an erection at 32, is that normal", t: "2:14 am" },
     { q: "how do I even talk to a doctor about this", t: "2:21 am" },
   ],
-  answer: { before: "You're not the only one", em: "asking." },
+  answer: { before: "It's not just", em: "you." },
   figure: {
     value: "27.3%",
     text: "of Indian men aged 15 to 49 are overweight or obese, up from 22.9% in the previous survey.",
@@ -163,18 +165,25 @@ export const statement = {
 // qualification and registration number must be replaced with your real doctors before launch
 // (Telemedicine Practice Guidelines 2020: name, qualification, council registration).
 export const experts = {
-  title: { before: "The people on your", em: "side." },
-  intro: "Every maxmen plan is built and reviewed by registered medical professionals. You'll see your doctor's name, qualification and registration before your call.",
+  title: { before: "Specialists in", em: "men's health." },
+  intro: "Every consultation is with a registered medical practitioner, and every plan is reviewed by a senior physician before it reaches you. You'll know who is treating you, with their qualifications and council registration, before your call begins.",
   proof: [
-    { title: "Registered doctors", text: "Every doctor holds a State Medical Council registration" },
-    { title: "Men's health focus", text: "[X]+ years of clinical experience" },
-    { title: "One team on your case", text: "Doctor, therapist and nutritionist read the same notes" },
+    { title: "Verified registration", text: "Every doctor is registered with a State Medical Council" },
+    { title: "Focused on men's health", text: "[X]+ years of combined clinical experience" },
+    { title: "Reviewed, never rushed", text: "A senior physician signs off every plan" },
   ],
   people: [
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Medical lead", text: "[Specialty, e.g. internal medicine]. Leads root-cause calls and reviews every plan.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-1.webp" },
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Sexual health physician", text: "[Specialty]. Erectile, ejaculation and desire concerns, with your therapist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-2.webp" },
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Metabolic health physician", text: "[Specialty]. Weight, blood sugar and energy, with your nutritionist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-3.webp" },
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Medical lead", text: "[Specialty, e.g. internal medicine]. Leads root-cause consultations and personally reviews every care plan.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-1.webp" },
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Sexual health physician", text: "[Specialty]. Treats erectile, ejaculatory and desire concerns, working alongside your therapist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-2.webp" },
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Metabolic health physician", text: "[Specialty]. Manages weight, blood sugar and energy, working alongside your nutritionist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-3.webp" },
   ],
+  // Fourth card: the wider team, shown as a team (no invented person or photo).
+  team: {
+    title: "Therapists and nutritionists",
+    role: "On your care team",
+    text: "Qualified therapists and nutritionists work from the same notes as your doctor, so every part of your plan holds together.",
+    rows: ["[Qualification, e.g. clinical psychology]", "[Registration or certification]"],
+  },
   footnote: "Photos, names and registration details are placeholders until your doctors are confirmed.",
 } as const;
 
@@ -204,6 +213,8 @@ export const faq = {
   ],
   card: {
     price: "₹69",
+    kicker: "Still have questions?",
+    title: "Get your questions answered by an expert.",
     detail: "30 minutes with a doctor",
     points: ["Video or audio, your choice", "No obligation after the call", "Private from the first click"],
   },

@@ -126,6 +126,8 @@
 .cc-panel .close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (hover: hover) { .cc-panel .close:hover { background: var(--bone); color: var(--ink); rotate: 90deg; } }
 .cc-panel.has .close { display: grid; }
+/* The panel appears only with a selection (no standing hint). */
+.cc-panel:not(.has) { display: none !important; }
 .cc-panel .hint { display: flex; align-items: baseline; gap: 12px; }
 .cc-panel .hint[hidden] { display: none; }
 .cc-hint-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--lume); translate: 0 -1px; box-shadow: 0 0 0 0 rgba(142, 230, 207, 0.6); animation: cc-ping 2.6s var(--ease) infinite; }
@@ -190,7 +192,7 @@
 @media (min-width: 1181px) { .cc-chip .short, .cc-hint .short { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cc-hint-dot { animation: none; } .cc-links .flow { display: none; } .cc-region b::before, .cc-region b::after { animation: none; } }
 
-.cc-plan h3 .cc-em { font-family: var(--f-display); font-style: italic; font-size: 1.12em; color: var(--lume); }
+.cc-plan h3 .cc-em { font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight); color: var(--lume); }
 
 /* Programme rows: a glyph tile, the name, the plan line. */
 .cc-row .cc-gl { --s: 48px; }

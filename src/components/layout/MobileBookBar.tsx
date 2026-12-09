@@ -1,19 +1,29 @@
 "use client";
-// The booking bar (every device): once the hero's button has scrolled away, the maxmen mark rises at
+// The booking bar (every device): shortly after the page settles, the maxmen mark rises at
 // the foot of the screen in a glass circle, then slides left while the glass stretches into a pill,
 // revealing the offer and the one Ember button. It folds back into the mark and sinks when it steps
 // aside (sections with their own booking button, or while the booking sheet is open).
 import { useEffect, useRef, useState } from "react";
 import { BookButton } from "@/components/booking/BookButton";
 import { useBooking } from "@/components/booking/BookingProvider";
-import { useScrolledPast } from "@/lib/useScrolledPast";
 import { useSurfaceUnder } from "@/lib/surface";
 import { MARK_PATH } from "@/components/brand/paths";
 import { site } from "@/content/site";
 import styles from "./MobileBookBar.module.css";
 
 export function MobileBookBar() {
-  const shown = useScrolledPast("hero-cta");
+  // The hero carries no button: the bar is the booking control from the first screen. It rises
+  // a moment after the page has settled (after the preloader on a first visit).
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    let t = 0;
+    const go = () => { t = window.setTimeout(() => setShown(true), 900); };
+    if (!html.classList.contains("intro")) { go(); return () => window.clearTimeout(t); }
+    const mo = new MutationObserver(() => { if (!html.classList.contains("intro")) { mo.disconnect(); go(); } });
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => { mo.disconnect(); window.clearTimeout(t); };
+  }, []);
   // Light or dark glass, from what is under the bar (left, middle, right).
   const bar = useRef<HTMLDivElement>(null);
   const dark = useSurfaceUnder(bar, (r) => {

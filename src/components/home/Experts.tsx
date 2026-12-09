@@ -13,7 +13,7 @@ import styles from "./Experts.module.css";
 // Fog lifting pass: a mist light field behind, glyph tiles for the seal and proof, portraits in mist
 // (FogImage) that clear and lean in as the card lifts on hover or focus, round arrow buttons whose
 // arrow travels out and a twin travels in.
-const PROOF_GLYPH: GlyphName[] = ["seal", "doctor", "team"];
+const PROOF_GLYPH: GlyphName[] = ["seal", "doctor", "check"];
 const ROW_GLYPH: GlyphName[] = ["form", "seal"];
 const Arrow = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">{back ? <path d="M19 12H5M11 6l-6 6 6 6" /> : <path d="M5 12h14M13 6l6 6-6 6" />}</svg>
@@ -88,6 +88,23 @@ export function Experts() {
                 </div>
               </li>
             ))}
+            <li className={`${styles.card} ${styles.teamCard}`} data-glyph-host>
+              <div className={styles.lift}>
+                <div className={styles.teamArt} aria-hidden="true">
+                  <span className={styles.orbit} />
+                  <Glyph name="chat" tone="petrol" size={72} className={styles.tA} />
+                  <Glyph name="doctor" tone="lume" size={88} className={styles.tB} />
+                  <Glyph name="leaf" tone="dawn" size={72} className={styles.tC} />
+                  <span className={styles.teamTag}>One shared plan</span>
+                </div>
+                <h3 className={styles.name}>{experts.team.title}</h3>
+                <p className={styles.role}>{experts.team.role}</p>
+                <p className={styles.text}>{experts.team.text}</p>
+                <ul className={styles.rows} role="list">
+                  {experts.team.rows.map((r, k) => <li key={r}><Glyph name={ROW_GLYPH[k] ?? "seal"} tone="mist" size={32} />{r}</li>)}
+                </ul>
+              </div>
+            </li>
           </ul>
           <div className={styles.controls}>
             <span className={styles.track} aria-hidden="true">

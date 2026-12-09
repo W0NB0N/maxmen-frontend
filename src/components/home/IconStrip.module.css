@@ -1,38 +1,16 @@
 /* Icon strip · one sentence on Bone, between the dark hero and the 2 a.m. scene. */
 .band {
-  --dusk-h: clamp(180px, 30vh, 300px);
   position: relative;
   z-index: 1;
   isolation: isolate;
   background: var(--surface-page);
   padding-top: clamp(96px, 13vw, 176px);
-  padding-bottom: calc(var(--dusk-h) + clamp(64px, 9vw, 128px));
 }
 
 
-/* Dusk: the light fades into the night of the next section (no hard edge). */
-.dusk {
-  position: absolute; left: 0; right: 0; bottom: 0; height: var(--dusk-h);
-  pointer-events: none; z-index: 0;
-  background: linear-gradient(180deg,
-    rgba(14, 40, 43, 0) 0%,
-    rgba(14, 40, 43, 0.05) 14%,
-    rgba(14, 40, 43, 0.17) 28%,
-    rgba(13, 38, 41, 0.38) 42%,
-    rgba(12, 35, 38, 0.62) 56%,
-    rgba(11, 33, 36, 0.8) 68%,
-    rgba(10, 31, 34, 0.91) 80%,
-    rgba(10, 31, 34, 0.97) 90%,
-    var(--night) 100%);
-}
-.dusk::after { /* grain swells mid-band and fades at both ends, so it never starts or stops on a line */
-  content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px;
-  opacity: 0.16; mix-blend-mode: overlay;
-  -webkit-mask-image: linear-gradient(180deg, transparent 15%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 15%, #000 55%, transparent 100%);
-}
-
-.inner { position: relative; z-index: 1; }
+/* The line sticks mid-screen while the arch below rises over it. */
+.inner { position: sticky; z-index: 1; top: max(calc(var(--nav-h) + 24px), calc(50svh - 0.9em)); font-size: clamp(2.25rem, 0.9rem + 5.2vw, 6rem); padding-bottom: clamp(64px, 12vh, 140px); }
+.inner .line { font-size: 1em; }
 
 .line {
   max-width: 19.5ch;
@@ -47,21 +25,31 @@
   text-wrap: balance;
 }
 
-/* A slot sits in the line. Open: a tile's width plus a word space each side. */
+/* A slot sits in the line with an even gap each side (the text parts carry no spaces of their own
+   next to a slot). The tile is a rounded square sized to the type. */
 .slot {
+  --gap: 0.22em; /* before the icon; the word space follows it */
   display: inline-block;
   position: relative;
-  width: 1.04em;
+  width: 0.92em;
   height: 0.8em;
-  margin-inline: 0.14em 0.02em;
-  vertical-align: -0.04em;
+  margin-inline: var(--gap) 0;
+  vertical-align: -0.06em;
 }
+.slot[data-last] { margin-right: 0.06em !important; }
+.glue { white-space: nowrap; }
 .tile {
   position: absolute !important;
   left: 50%; top: 50%;
-  translate: -54% -52%;
-  --s: 1.08em !important; /* the tile is sized to the type, not in px */
+  translate: -50% -50%;
+  --s: 0.92em !important; /* the tile is sized to the type, not in px */
+  border-radius: 0.26em !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0.08em 0.22em -0.06em rgba(14, 42, 45, 0.45) !important;
+  --ic: #fff !important;
 }
+.tile[data-tone="lume"] { --disc: linear-gradient(150deg, #2a8f86 0%, #0B6E68 55%, #0E4F4C 100%) !important; }
+.tile[data-tone="mist"] { --disc: linear-gradient(150deg, #5d7a7d 0%, #2f4d51 60%, #1d3437 100%) !important; }
+.tile[data-tone="dawn"] { --disc: linear-gradient(150deg, #f3b276 0%, #e08a45 55%, #b8642a 100%) !important; }
 
 /* Live (JS + motion): slots start closed, then open one after another, pushing words apart; each
    tile clears in out of a soft blur while its line draws (Glyph draws when [data-in] is set). */
@@ -81,7 +69,9 @@
     scale 1100ms var(--ease-clear) calc(var(--n) * 140ms + 160ms),
     filter 900ms var(--ease-clear) calc(var(--n) * 140ms + 220ms);
 }
-:global(html.motion) .line[data-open] .slot { width: 1.04em; margin-inline: 0.14em 0.02em; }
+:global(html.motion) .line[data-open] .slot { width: 0.92em; margin-inline: var(--gap) 0; }
+:global(html.motion) .line[data-open] .slot[data-last] { margin-right: 0.06em !important; }
+.glue { white-space: nowrap; }
 :global(html.motion) .line[data-open] .tile { opacity: 1; scale: 1; filter: blur(0); }
 
 @media (max-width: 599px) {

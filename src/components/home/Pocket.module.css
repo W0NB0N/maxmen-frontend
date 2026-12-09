@@ -11,20 +11,14 @@
 /* The light field fades out at both ends so the section meets its neighbours without an edge. */
 .field { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
 
-.head { display: grid; gap: var(--space-5); justify-items: center; text-align: center; margin-bottom: var(--space-7); }
-.title { font-size: var(--t-heading); max-width: 16ch; }
-.intro { max-width: 40ch; }
-
 /* ---- The panel: mist with two orbs of light (cool Lume behind the phone, a little dawn low right),
    a hairline light edge from the top left and grain. The orbs lean toward the pointer. ---------- */
 .panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(620px, 62vw, 780px);
   border-radius: var(--r-panel);
-  display: grid; justify-items: center; align-items: start;
-  padding-top: clamp(40px, 5vw, 72px);
+  display: grid; align-items: stretch;
   background: linear-gradient(170deg in oklab, #F9FBFA 0%, #EEF3F1 55%, #E9F0ED 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(14, 42, 45, 0.05), var(--shadow-soft);
@@ -50,9 +44,26 @@
 }
 html.motion .panel:not([data-seen]) .orb { opacity: 0; scale: 0.82; }
 
+/* Words inside the panel, left; the phone's stage, right (stacked on phones and tablets). */
+.copy { position: relative; z-index: 5; display: grid; align-content: center; gap: var(--space-5); padding: clamp(32px, 4.4vw, 72px); }
+.title { font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.75rem); max-width: 13ch; }
+.intro { max-width: 40ch; font-size: 17px; line-height: 1.55; color: var(--ink-muted); }
+.points { margin-top: var(--space-3); display: grid; gap: 14px; }
+.points li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; }
+.points b { display: block; font-size: 16px; font-weight: 560; letter-spacing: -0.015em; }
+.points li > span > span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); max-width: 40ch; }
+.stage {
+  position: relative; display: grid; justify-items: center; align-items: start;
+  height: 480px; padding-top: 40px; overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); height: clamp(560px, 46vw, 640px); }
+  .stage { height: auto; padding-top: clamp(48px, 5vw, 72px); }
+}
+
 /* ---- The phone ----------------------------------------------------------------------- */
 .device {
-  --w: clamp(280px, 30vw, 380px);
+  --w: clamp(270px, 25vw, 340px);
   position: relative;
   width: var(--w);
   aspect-ratio: 71.5 / 147.6;
@@ -153,7 +164,7 @@ html.motion .panel:not([data-seen]) .fill { width: 6%; }
 .float {
   position: absolute; z-index: 3;
   display: grid; gap: 10px;
-  width: min(400px, 40%);
+  width: min(320px, 48%);
   padding: 16px 20px 20px 16px;
   border-radius: 24px;
   background: var(--glass-bg);
@@ -162,11 +173,10 @@ html.motion .panel:not([data-seen]) .fill { width: 6%; }
   box-shadow: var(--glass-shadow);
   transition: translate 1200ms var(--ease-clear) 450ms, opacity 1000ms var(--ease-clear) 450ms, filter 1100ms var(--ease-clear) 450ms;
 }
-.floatL { left: 4%; top: 46%; }
-.floatR { right: 4%; top: 20%; transition-delay: 650ms; }
+.floatL { left: 0; top: 62%; }
+.floatR { right: 2%; top: 13%; transition-delay: 650ms; }
 html.motion .panel:not([data-seen]) .floatL { translate: -24px 16px; opacity: 0; filter: blur(10px); }
 html.motion .panel:not([data-seen]) .floatR { translate: 24px 16px; opacity: 0; filter: blur(10px); }
-@media (min-width: 1200px) { .floatL { left: 8%; } .floatR { right: 8%; } }
 .fHead { display: flex; align-items: center; gap: 12px; }
 .fHead b { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
 .badge {
@@ -181,7 +191,8 @@ html.motion .panel:not([data-seen]) .floatR { translate: 24px 16px; opacity: 0; 
 
 /* Phone: notes sit over the phone's lower half, stacked and narrower. */
 @media (max-width: 767px) {
-  .panel { height: 700px; border-radius: var(--r-card); }
+  .panel { border-radius: var(--r-card); }
+  .stage { height: 520px; }
   .float { width: auto; left: 12px; right: 12px; padding: 12px 14px; gap: 6px; }
   .floatR { top: auto; bottom: 168px; }
   .floatL { top: auto; bottom: 16px; }
@@ -190,10 +201,3 @@ html.motion .panel:not([data-seen]) .floatR { translate: 24px 16px; opacity: 0; 
   .tags { padding-left: 0; }
 }
 
-/* ---- The three promises, beneath ------------------------------------------------------- */
-.points { margin-top: var(--space-8); display: grid; gap: var(--space-6); }
-@media (min-width: 768px) { .points { grid-template-columns: repeat(3, 1fr); gap: var(--space-7); } }
-.points li { display: grid; gap: 8px; align-content: start; }
-.points li > span:first-child { margin: 0 0 10px -6px; }
-.points h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
-.points p { font-size: 16px; line-height: 1.55; color: var(--ink-muted); max-width: 34ch; }

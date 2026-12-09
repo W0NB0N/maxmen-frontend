@@ -95,6 +95,22 @@ export const GLYPHS = {
   moon: {
     s: <path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6Z" />,
   },
+  // A lens: solid glass with a cut rim and a short heavy handle.
+  search: {
+    s: <circle cx="10.2" cy="10.2" r="7.4" />,
+    b: <path d="m15.8 15.8 4.8 4.8" strokeWidth="3.2" />,
+    c: <><circle cx="10.2" cy="10.2" r="4.4" strokeWidth="1.5" /><path d="M8 8.6a2.6 2.6 0 0 1 1.9-1.4" strokeWidth="1.5" /></>,
+  },
+  // What holds you back: an anchor.
+  anchor: {
+    b: <><circle cx="12" cy="5" r="2.3" strokeWidth="2.2" /><path d="M12 7.4v13.1M8.2 11h7.6" strokeWidth="2.4" /><path d="M4.3 13.4c.2 4.1 3.5 7.1 7.7 7.1s7.5-3 7.7-7.1" strokeWidth="2.4" /></>,
+    s: <><path d="M2.6 14.6 4.3 11l2.1 3.4Z" /><path d="M21.4 14.6 19.7 11l-2.1 3.4Z" /></>,
+  },
+  // The way forward: a route that rises to an arrow.
+  route: {
+    s: <><circle cx="4.6" cy="18.6" r="2.4" /><path d="M21.9 2.9l-.7 6.1-5.2-3Z" /></>,
+    b: <path d="M5.2 18.4c3.6-.2 4.6-3.3 6.9-5.3 2.4-2.1 4.8-2.2 6.9-5.6" strokeWidth="2.5" />,
+  },
   home: {
     s: <path d="M3.5 10.3 12 3.4l8.5 6.9V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" />,
     c: <rect x="10" y="14.6" width="4" height="6.6" rx="1" fill="#000" stroke="none" />,

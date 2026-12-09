@@ -5,13 +5,15 @@
 // itself; the majority of the probe points wins.
 import { useEffect, useState, type RefObject } from "react";
 
-const DARK = '[data-theme="night"], [data-surface="dark"]';
+// The nearest marker wins, so a light area inside a dark one (data-surface="light") reads as light.
+const MARK = '[data-theme="night"], [data-surface]';
 export type Surface = "light" | "dark";
 
 function surfaceAt(x: number, y: number, self: Element | null): Surface {
   for (const e of document.elementsFromPoint(x, y)) {
     if (self?.contains(e) || e.closest("dialog")) continue;
-    return e.closest(DARK) ? "dark" : "light";
+    const m = e.closest(MARK);
+    return m && m.getAttribute("data-surface") !== "light" ? "dark" : "light";
   }
   return "light";
 }
@@ -34,12 +36,14 @@ export function useSurfaceUnder(ref: RefObject<HTMLElement | null>, probe: Probe
     const schedule = () => { if (!raf) raf = requestAnimationFrame(check); };
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
+    addEventListener("mm:surface", schedule); // a scene changed colour without the page moving
     // Layout settles after hydration and pinned scenes: check again shortly.
     const t = window.setTimeout(schedule, 800);
     schedule();
     return () => {
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
+      removeEventListener("mm:surface", schedule);
       window.clearTimeout(t);
       if (raf) cancelAnimationFrame(raf);
     };

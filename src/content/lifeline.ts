@@ -14,13 +14,12 @@ export type Station = {
 
 export const lifeline = {
   title: { before: "From first click to", em: "feeling", after: "like yourself." },
-  lead: "Five quiet steps, from a one-time code to a plan that moves with your week. Each one handled privately.",
+  lead: "Four steps, from booking to a plan that grows with you. Each one handled privately.",
   stations: [
-    { id: "otp", short: "Start privately", title: "Start privately", text: "Your mobile number, a one-time code and a few private questions. Only what your doctor needs to know." },
-    { id: "pay", short: "Book for ₹69", title: "Book for ₹69", text: "Talk now or pick a time that suits you. Nothing on your statement says what it's for." },
-    { id: "doctor", short: "Your consultation", title: "30 minutes with a doctor", text: "A plain WhatsApp confirmation, then a registered doctor joins you. Video or audio, your choice." },
-    { id: "plan", short: "Your plan", title: "Your plan", text: "Your doctor, therapist and nutritionist agree one plan, built around you." },
-    { id: "ongoing", short: "Ongoing sessions", title: "Ongoing sessions", text: "Weekly check-ins, and a plan that adjusts as your week does." },
+    { id: "pay", short: "Book for ₹69", title: "Book for ₹69", text: "A few private questions, then talk now or pick a time. Nothing on your statement says what it's for." },
+    { id: "doctor", short: "Consultation call", title: "Consultation call", text: "A plain WhatsApp confirmation, then 30 minutes with a registered doctor. Video or audio, your choice." },
+    { id: "plan", short: "Your plan", title: "A personalised, doctor-recommended plan", text: "Your doctor, therapist and nutritionist agree one plan, built around your life." },
+    { id: "ongoing", short: "Sessions and growth", title: "Sessions and growth", text: "Regular sessions and check-ins, and a plan that adjusts as you progress." },
   ] as readonly Station[],
   scenes: {
     otp: { label: "Enter your code", chip: { title: "Verified", meta: "No password needed" } },

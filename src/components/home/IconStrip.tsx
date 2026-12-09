@@ -2,18 +2,20 @@
 // The method in one sentence, set large on Bone. When the line comes into view, three illustrated
 // glyph tiles (orb of light, frosted plane, hairline drawing) open inside it one after another,
 // pushing the words apart: the method makes room. One-shot.
-// Atmosphere: a Bone light field sits behind the sentence, and dusk falls at the bottom edge into the 2 a.m. scene.
+// Atmosphere: a Bone light field sits behind the sentence; the line holds mid-screen while an arch of
+// night rises over it into the 2 a.m. scene.
 // Under reduced motion (or without JS) the tiles are simply there.
 import { useEffect, useRef, useState } from "react";
 import { strip } from "@/content/site";
 import { Field } from "@/components/atmosphere/Field";
 import { Glyph, type GlyphName, type GlyphTone } from "@/components/atmosphere/Glyph";
 import { ScrollTrigger } from "@/lib/gsap";
+import { Arch } from "@/components/atmosphere/Arch";
 import styles from "./IconStrip.module.css";
 
-// The sentence moves from fog to warmth: finding (clear Lume), the knot (cool mist), the way
-// forward (dawn).
-const TONE: Record<string, GlyphTone> = { find: "lume", knot: "mist", forward: "dawn" };
+// The sentence moves from cool to warm: finding (teal), what holds you back (slate), the way
+// forward (amber). Tiles are deep gradients with a white pictogram (see IconStrip.module.css).
+const TONE: Record<string, GlyphTone> = { search: "lume", anchor: "mist", route: "dawn" };
 
 export function IconStrip() {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -49,18 +51,32 @@ export function IconStrip() {
           data-open={open || undefined}
           data-in={open || undefined}
         >
-          {strip.parts.map((part, i) =>
-            "text" in part ? (
-              <span key={i}>{part.text}</span>
-            ) : (
-              <span key={i} className={styles.slot} style={{ "--n": n++ } as React.CSSProperties} aria-hidden="true">
-                <Glyph name={part.icon as GlyphName} tone={TONE[part.icon] ?? "lume"} size={64} className={styles.tile} />
+          {/* Each icon is glued to the word before it (no line ever starts with an icon). */}
+          {strip.parts.map((part, i) => {
+            if (!("text" in part)) return null;
+            const next = strip.parts[i + 1];
+            if (!next || !("icon" in next)) return <span key={i}>{part.text}</span>;
+            const cut = part.text.lastIndexOf(" ");
+            const head = cut >= 0 ? part.text.slice(0, cut + 1) : "";
+            const tail = cut >= 0 ? part.text.slice(cut + 1) : part.text;
+            const last = i + 1 === strip.parts.length - 2;
+            return (
+              <span key={i}>
+                {head}
+                <span className={styles.glue}>
+                  {tail}
+                  <span className={styles.slot} data-last={last || undefined} style={{ "--n": n++ } as React.CSSProperties} aria-hidden="true">
+                    <Glyph name={next.icon as GlyphName} tone={TONE[next.icon] ?? "lume"} size={64} className={styles.tile} />
+                  </span>
+                </span>
+                {last ? "" : " "}
               </span>
-            ),
-          )}
+            );
+          })}
         </p>
       </div>
-      <span className={styles.dusk} aria-hidden="true" />
+      {/* The line holds while the arch rises over it into the 2 a.m. scene. */}
+      <Arch to="dark" />
     </section>
   );
 }

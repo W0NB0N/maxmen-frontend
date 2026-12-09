@@ -81,7 +81,7 @@
 
 /* 3 · Pay: a card with the price set in the display face */
 .card { left: 13cqw; right: 17cqw; top: 22cqh; gap: 2cqw; }
-.price { font-family: var(--f-display); font-size: 17cqw; line-height: 0.95; letter-spacing: -0.02em; }
+.price { font-family: var(--f-display); font-weight: var(--num-weight); font-size: 17cqw; line-height: 0.95; letter-spacing: -0.02em; }
 .rule { display: block; height: 1px; background: rgba(14, 42, 45, 0.1); margin-block: 1.6cqw; }
 .gPay { position: absolute; z-index: 3; right: 9cqw; top: 9cqh; }
 

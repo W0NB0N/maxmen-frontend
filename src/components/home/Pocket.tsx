@@ -33,17 +33,28 @@ export function Pocket() {
     <section id="pocket" className={styles.section} aria-labelledby="pocket-title">
       <Field tone="bone" className={styles.field} />
       <div className="container">
-        <header className={styles.head}>
-          <h2 id="pocket-title" className={`heading ${styles.title}`} data-reveal>
-            {pocket.title.before} <em>{pocket.title.em}</em>
-          </h2>
-          <p className={`lead ${styles.intro}`} data-reveal style={{ "--i": 1 } as React.CSSProperties}>{pocket.intro}</p>
-        </header>
+        {/* One panel: the words on the left, the phone cropped by the panel's edge on the right. */}
+        <div ref={ref} className={styles.panel} data-seen={seen || undefined} data-in={seen || undefined} data-pointer>
+          <span className={`${styles.orb} ${styles.orbA}`} aria-hidden="true" />
+          <span className={`${styles.orb} ${styles.orbB}`} aria-hidden="true" />
+          <span className={styles.panelGrain} aria-hidden="true" />
 
-        <div ref={ref} className={styles.panel} data-seen={seen || undefined} data-in={seen || undefined} aria-hidden="true" data-pointer>
-          <span className={`${styles.orb} ${styles.orbA}`} />
-          <span className={`${styles.orb} ${styles.orbB}`} />
-          <span className={styles.panelGrain} />
+          <div className={styles.copy}>
+            <h2 id="pocket-title" className={`heading ${styles.title}`} data-reveal>
+              {pocket.title.before} <em>{pocket.title.em}</em>
+            </h2>
+            <p className={styles.intro} data-reveal style={{ "--i": 1 } as React.CSSProperties}>{pocket.intro}</p>
+            <ul className={styles.points} role="list">
+              {pocket.points.map((p, i) => (
+                <li key={p.title} data-reveal data-glyph-host style={{ "--i": i + 2 } as React.CSSProperties}>
+                  <Glyph name={POINT_GLYPH[p.icon] ?? "check"} tone={i === 1 ? "mist" : i === 2 ? "dawn" : "lume"} size={40} />
+                  <span><b>{p.title}</b><span>{p.text}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={styles.stage} aria-hidden="true">
 
           <div className={styles.device}>
             <span className={`${styles.btn} ${styles.action}`} />
@@ -110,17 +121,9 @@ export function Pocket() {
             </span>
             <span className={styles.fText}>{noteB.text}</span>
           </div>
+          </div>
         </div>
 
-        <ul className={styles.points} role="list">
-          {pocket.points.map((p, i) => (
-            <li key={p.title} data-reveal data-glyph-host style={{ "--i": i } as React.CSSProperties}>
-              <Glyph name={POINT_GLYPH[p.icon] ?? "check"} tone={i === 1 ? "mist" : i === 2 ? "dawn" : "lume"} size={60} />
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

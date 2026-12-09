@@ -84,46 +84,61 @@
 }
 .answerLine em { color: var(--lume); }
 
-/* The cited figure: a small frosted card, the number in Instrument Serif. */
+/* The figure: the share, large, beside 100 dots (one per 100 men). Mint = the previous survey,
+   amber = the rise since. Static: all dots lit. */
 .figure {
-  max-width: 460px; display: grid; gap: 14px; justify-items: center;
-  padding: 22px 28px 20px; border-radius: var(--r-card);
+  margin: 0; width: min(820px, 100%);
+  display: grid; align-items: center; justify-content: center; gap: clamp(28px, 6vw, 96px);
+  text-align: left;
 }
-.figureLine {
-  font-size: 17px;
-  line-height: 26px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: rgba(245, 247, 245, 0.92);
-}
+@media (min-width: 768px) { .figure { grid-template-columns: auto auto; } }
+.stat { display: grid; gap: 14px; justify-items: start; }
 .value {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--f-display);
-  font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--lume);
-  font-variant-numeric: lining-nums;
+  display: flex; align-items: baseline;
+  font-family: var(--f-display); font-weight: var(--display-weight, 300);
+  font-size: clamp(4.5rem, 3rem + 6vw, 9rem);
+  line-height: 0.9; letter-spacing: var(--display-tracking, -0.05em);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--bone);
 }
+.pct { font-size: 0.5em; margin-left: 0.06em; color: var(--lume); }
+.statLead { max-width: 26ch; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.4; letter-spacing: -0.015em; color: rgba(245, 247, 245, 0.9); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: rgba(245, 247, 245, 0.7); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 10px rgba(142, 230, 207, 0.6); }
+.legend li[data-k="now"] i { background: #F2B27A; box-shadow: 0 0 10px rgba(242, 178, 122, 0.7); }
+
+.dots {
+  --d: clamp(11px, 1.15vw, 15px);
+  display: grid; grid-template-columns: repeat(10, var(--d)); gap: calc(var(--d) * 0.62);
+  justify-content: center; position: relative; padding-bottom: 28px;
+}
+.dots span {
+  width: var(--d); height: var(--d); border-radius: 50%;
+  background: rgba(245, 247, 245, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(245, 247, 245, 0.08);
+  transition: background-color 360ms var(--ease), box-shadow 360ms var(--ease), scale 500ms var(--ease-clear);
+}
+.dots span[data-on][data-k="before"] { background: var(--lume); box-shadow: 0 0 12px rgba(142, 230, 207, 0.55); }
+.dots span[data-on][data-k="now"] { background: #F2B27A; box-shadow: 0 0 14px rgba(242, 178, 122, 0.75); scale: 1.08; }
+.dotsCaption { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 12px; color: rgba(245, 247, 245, 0.55); }
+
 .ref, .source sup { font-size: 0.62em; vertical-align: super; line-height: 0; color: var(--ink-muted); margin-left: 2px; }
+/* Source: small, bottom right of the scene. */
 .source {
-  padding-top: 12px;
-  border-top: 1px solid rgba(245, 247, 245, 0.1);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--ink-muted);
-  max-width: 52ch;
-  margin-inline: auto;
+  justify-self: end;
+  max-width: 46ch;
+  font-size: 11.5px; line-height: 1.5; text-align: right;
+  color: rgba(245, 247, 245, 0.5);
 }
 
 /* ----------------------------------------------------------------------- live scroll scene */
 .section[data-live] {
   padding: 0;
-  height: 340svh;
+  height: 400svh;
 }
 @media (max-width: 767px) {
-  .section[data-live] { height: 300svh; }
+  .section[data-live] { height: 340svh; }
 }
 .section[data-live] .stage {
   position: sticky;
@@ -262,11 +277,18 @@
   gap: clamp(24px, 5vh, 48px);
   pointer-events: none;
 }
-.section[data-live] .answer { opacity: 0; will-change: opacity, transform, filter; }
-.section[data-live] .answer .answerLine { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6rem); }
-.section[data-live] .figure { opacity: 0; will-change: opacity, transform; }
+.section[data-live] .answer { opacity: 0; will-change: opacity, transform, filter; transform-origin: 50% 50%; }
+.section[data-live] .answer .answerLine { font-size: clamp(3.5rem, 1.6rem + 7.5vw, 9.5rem); max-width: none; white-space: nowrap; }
+/* The figure sits under the centre; the answer rises above it. */
+.section[data-live] .figure { position: absolute; left: 50%; top: 100%; translate: -50% 0; opacity: 0; will-change: opacity, transform, filter; }
+.section[data-live] .source {
+  position: absolute; z-index: 2; right: var(--gutter); bottom: calc(84px + env(safe-area-inset-bottom));
+  opacity: 0;
+}
+@media (min-width: 900px) { .section[data-live] .source { bottom: 28px; } }
 
 @media (max-width: 767px) {
-  .figure { padding: 18px 20px 16px; }
-  .figureLine { font-size: 16px; line-height: 24px; }
+  .figure { gap: 22px; justify-items: center; }
+  .stat { justify-items: center; text-align: center; }
+  .legend { justify-content: center; }
 }

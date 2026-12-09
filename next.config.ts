@@ -17,6 +17,8 @@ const config: NextConfig = {
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   ...(preview ? { output: "export" as const, trailingSlash: true } : {}),
   reactStrictMode: true,
+  // No floating dev badge over the page (it reads as a stray dot in the design).
+  devIndicators: false,
   poweredByHeader: false,
   images: {
     unoptimized: preview,

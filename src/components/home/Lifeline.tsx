@@ -243,7 +243,7 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
     const eo = tip >= geo.endX - geo.lead * 1.4;
     if (eo !== endOn) { endOn = eo; end.toggleAttribute("data-on", eo); el.toggleAttribute("data-arrived", eo); }
 
-    const reached = stations.filter((_, i) => tip >= geo.nodeX[i]).length - 1;
+    const reached = stations.filter((_, i) => tip >= geo.nodeX[i] - 1).length - 1;
     if (reached !== active) {
       active = reached;
       stations.forEach((s, i) => s.toggleAttribute("data-active", i === reached));
@@ -267,50 +267,72 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
     scrollTrigger: { trigger: el, start: "top 70%", end: "top top", scrub: 0.8, invalidateOnRefresh: true },
   });
 
-  // Snap points (pin progress) where the tip has just reached each station, plus the pin's ends.
+  // Snap points (pin progress) where the line's head sits exactly on each station, plus the ends.
   const snapPoints = () => {
-    const pts = [0, ...geo.nodeX.map((x) => (x + 28 - geo.anchor) / (geo.dist || 1)), 1]
-      .map((p) => gsap.utils.clamp(0, 1, p));
+    const pts = [0, ...geo.nodeX.map((x) => (x - geo.anchor) / (geo.dist || 1)), 1].map((p) => gsap.utils.clamp(0, 1, p));
     return pts.filter((p, i) => i === 0 || p - pts[i - 1] > 0.005);
   };
-  // The direction comes from the reader's own scrolling (not the snap's), and a snap in flight keeps
-  // its target: the scroll settling back a pixel must not send it to the previous station.
-  let intent = 1;
-  let target: number | null = null;
-  const snapTo = (value: number) => {
-    if (value <= 0 || value >= 1) return value; // outside the pin: leave the page alone
-    if (target !== null) return target;
-    const pts = snapPoints();
-    const eps = 6 / (geo.dist || 1); // within 6 px of a station: stay there
-    let to = pts.find((p) => Math.abs(p - value) <= eps);
-    if (to === undefined) {
-      if (intent > 0) to = pts.find((p) => p > value) ?? value;
-      else to = [...pts].reverse().find((p) => p < value) ?? value;
-    }
-    if (Math.abs(to - value) > eps) {
-      target = to;
-      window.clearTimeout(lockTimer);
-      lockTimer = window.setTimeout(release, 1400); // never stay locked if the snap is skipped
-    }
-    return to;
-  };
-  let lockTimer = 0;
-  const release = () => { target = null; window.clearTimeout(lockTimer); };
 
   move = gsap.to(track, {
     x: () => -geo.dist, ease: "none",
     onUpdate: render,
     scrollTrigger: {
       trigger: el, start: "top top", end: () => `+=${geo.dist}`,
-      pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
+      // No scrub lag: the track is tied to the scroll (Lenis already smooths it on desktop), so a
+      // snap that ends on a station ends there on screen too.
+      pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
       onRefresh: render,
-      onUpdate: (self) => { if (target === null && self.direction) intent = self.direction; },
-      snap: {
-        snapTo, duration: { min: 0.35, max: 0.9 }, delay: 0.08, ease: "power2.inOut", inertia: false,
-        onComplete: release, onInterrupt: release,
-      },
     },
   });
+
+  // Snapping. It starts as soon as the reader's own input stops (90 ms after the last wheel or
+  // touch), not when the smoothed scroll has finished drifting, and glides on to the next station
+  // in the direction they were going: any nudge moves one full step, never half way.
+  const st = move.scrollTrigger!;
+  let dir = 1, idle = 0, snapping = false, touching = false;
+  let tw: gsap.core.Tween | null = null;
+  const yAt = (p: number) => st.start + p * (st.end - st.start);
+  const snap = () => {
+    if (touching) return;
+    const y = window.scrollY;
+    if (y <= st.start + 1 || y >= st.end - 1) return; // outside the pin: leave the page alone
+    const value = (y - st.start) / (st.end - st.start || 1);
+    const pts = snapPoints();
+    const eps = 4 / (geo.dist || 1);
+    let to = pts.find((p) => Math.abs(p - value) <= eps);
+    if (to === undefined) to = dir > 0 ? pts.find((p) => p > value) ?? 1 : [...pts].reverse().find((p) => p < value) ?? 0;
+    const ty = yAt(to);
+    if (Math.abs(ty - y) < 1) return;
+    const lenis = getLenis();
+    const dist = Math.abs(ty - y);
+    const duration = gsap.utils.clamp(0.45, 0.8, 0.35 + dist / 2400);
+    snapping = true;
+    if (lenis) {
+      lenis.scrollTo(ty, { duration, easing: (t) => 1 - Math.pow(1 - t, 4), onComplete: () => { snapping = false; } });
+    } else {
+      const o = { y };
+      tw?.kill();
+      tw = gsap.to(o, { y: ty, duration, ease: "power3.out", onUpdate: () => window.scrollTo(0, o.y), onComplete: () => { snapping = false; } });
+    }
+  };
+  const later = () => { window.clearTimeout(idle); idle = window.setTimeout(snap, 90); };
+  const onWheel = (e: WheelEvent) => {
+    if (Math.abs(e.deltaY) < 1 && Math.abs(e.deltaX) < 1) return;
+    snapping = false;
+    dir = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) > 0 ? 1 : -1;
+    later();
+  };
+  let ty0 = 0;
+  const onTouchStart = (e: TouchEvent) => { touching = true; snapping = false; ty0 = e.touches[0].clientY; window.clearTimeout(idle); tw?.kill(); };
+  const onTouchMove = (e: TouchEvent) => { const d = ty0 - e.touches[0].clientY; if (Math.abs(d) > 2) dir = d > 0 ? 1 : -1; };
+  const onTouchEnd = () => { touching = false; };
+  // Touch: native momentum carries on after the finger lifts; snap when the scroll has settled.
+  const onScrollEnd = () => { if (!getLenis() && !snapping) snap(); };
+  window.addEventListener("wheel", onWheel, { passive: true });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  ScrollTrigger.addEventListener("scrollEnd", onScrollEnd);
 
   // Depth: orbs drift slower than the track, chips a little faster.
   el.querySelectorAll<HTMLElement>("[data-station] [data-depth]").forEach((d) => {
@@ -324,11 +346,9 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
   // Keyboard: focusing a station (or the CTA) scrolls the page to where the line has just reached it.
   const onFocus = (e: FocusEvent) => {
     const t = e.target as HTMLElement;
-    const st = move.scrollTrigger;
-    if (!st) return;
     const li = t.closest<HTMLElement>("[data-station]");
     let x: number;
-    if (li) x = geo.nodeX[Number(li.dataset.station)] + 2;
+    if (li) x = geo.nodeX[Number(li.dataset.station)];
     else if (end.contains(t)) x = geo.endX;
     else return;
     const p = gsap.utils.clamp(0, 1, (x - geo.anchor) / (geo.dist || 1));
@@ -344,6 +364,13 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
   render();
 
   return () => {
+    window.clearTimeout(idle);
+    tw?.kill();
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("touchstart", onTouchStart);
+    window.removeEventListener("touchmove", onTouchMove);
+    window.removeEventListener("touchend", onTouchEnd);
+    ScrollTrigger.removeEventListener("scrollEnd", onScrollEnd);
     ScrollTrigger.removeEventListener("refreshInit", measure);
     ScrollTrigger.removeEventListener("refresh", render);
     el.removeEventListener("focusin", onFocus);

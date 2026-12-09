@@ -12,6 +12,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { Btn, BtnInner, btnClass } from "@/components/ui/Btn";
 import { Field } from "@/components/atmosphere/Field";
+import { Arch } from "@/components/atmosphere/Arch";
 import glyph from "@/components/atmosphere/Glyph.module.css";
 import { SolidIcon, type Parts } from "@/components/atmosphere/Glyph";
 import { site } from "@/content/site";
@@ -165,7 +166,7 @@ export function ConnectedCare() {
       regions.forEach((r, j) => r.classList.toggle("on", j === active));
       links.forEach((l, j) => l.g.classList.toggle("on", j === active));
       $("panel").classList.toggle("has", on); stage.classList.toggle("sel", on);
-      $("hint").hidden = on; $("detail").hidden = !on;
+      $("detail").hidden = !on;
       if (on) {
         const f = F[active!], sv = SV[f.sv], l = linked(active!);
         $("dTitle").textContent = f.k; $("dFac").textContent = f.f; $("dBody").textContent = f.body;
@@ -289,8 +290,8 @@ export function ConnectedCare() {
 
   return (
     <section className="cc-wrap" id="connected" data-surface="dark" aria-labelledby="cc-title">
-      {/* Mist band: the Bone page thickens into night before the stage pins. */}
-      <span className="cc-seam" data-edge="top" aria-hidden="true" />
+      {/* The arch: a night dome rises out of the Bone page before the stage pins. */}
+      <Arch to="dark" dark="#0A2428" />
       <div ref={root} className="cc-scrolly">
         <div className="cc-stage" id="cc-stage" data-pointer>
           <Field tone="night" className="cc-field" />
@@ -326,11 +327,6 @@ export function ConnectedCare() {
           </div>
 
           <div className="cc-panel cc-glass" id="cc-panel" aria-live="polite">
-            <p className="hint cc-hint" id="cc-hint">
-              <span className="cc-hint-dot" aria-hidden="true" />
-              <span className="long">Scroll to see six areas of health light up, or select one to learn more.</span>
-              <span className="short">Tap an area to learn more, or keep scrolling.</span>
-            </p>
             <button className="close" id="cc-close" aria-label="Clear selection" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7l10 10" /></svg>
             </button>
@@ -370,8 +366,8 @@ export function ConnectedCare() {
           </div>
         </div>
       </div>
-      {/* And back out: night thins into the Bone of the next section. */}
-      <span className="cc-seam" data-edge="bottom" aria-hidden="true" />
+      {/* And back out: a Bone dome opens out of the night into the next section. */}
+      <Arch to="light" dark="#0A2428" />
     </section>
   );
 }

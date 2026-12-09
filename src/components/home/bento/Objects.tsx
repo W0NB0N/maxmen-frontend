@@ -220,15 +220,39 @@ export function CallMode() {
   const [mode, setMode] = useState<"Video" | "Audio">("Video");
   return (
     <div className={s.mode}>
+      {/* A small call window. Video: your doctor on screen with your own view in the corner.
+          Audio: a voice, rings of sound and a waveform, camera off. Same controls underneath. */}
       <span className={s.modeArt} aria-hidden="true" data-mode={mode}>
-        <span className={s.modeOrb} />
-        <span className={s.modePlane} />
-        <svg viewBox="0 0 24 24" className={`${s.modeLine} ${s.modeVideo}`}>
-          <rect x="3" y="6.5" width="12.5" height="11" rx="3" /><path d="m15.5 10.5 5.5-3v9l-5.5-3" />
-        </svg>
-        <svg viewBox="0 0 24 24" className={`${s.modeLine} ${s.modeAudio}`}>
-          <path d="M4 10.5v3" /><path d="M8 7.5v9" /><path d="M12 4.5v15" /><path d="M16 8v8" /><path d="M20 10.5v3" />
-        </svg>
+        <span className={s.win}>
+          <span className={s.scene} data-k="video">
+            <svg viewBox="0 0 160 104" className={s.person}>
+              <defs>
+                <linearGradient id="fl-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F2C9A0" /><stop offset="1" stopColor="#D9A274" /></linearGradient>
+                <linearGradient id="fl-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F5F7F5" /><stop offset="1" stopColor="#DCE6E4" /></linearGradient>
+              </defs>
+              <circle cx="80" cy="44" r="17" fill="url(#fl-skin)" />
+              <path d="M66 40c1-11 9-17 16-16 8 1 14 7 13 16-3-5-8-8-15-8-6 0-11 3-14 8Z" fill="#1F2B2C" />
+              <path d="M44 104c2-22 17-34 36-34s34 12 36 34Z" fill="url(#fl-coat)" />
+              <path d="M73 71l7 13 7-13" fill="none" stroke="#0B6E68" strokeWidth="3" strokeLinejoin="round" />
+              <path d="M60 80c2 8 6 12 10 14" fill="none" stroke="#0B6E68" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="71" cy="96" r="3.2" fill="#0B6E68" />
+            </svg>
+            <span className={s.self}><i /></span>
+            <span className={s.live}><i />Live</span>
+          </span>
+          <span className={s.scene} data-k="audio">
+            <span className={s.rings}><i /><i /><i /></span>
+            <span className={s.avatar}>
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" /><path d="M7 36c1-8 6.5-12.5 13-12.5S32 28 33 36Z" /></svg>
+            </span>
+            <span className={s.wave}>{[5, 9, 14, 8, 12, 6, 10, 4].map((h, i) => <i key={i} style={{ "--h": h, "--k": i } as React.CSSProperties} />)}</span>
+          </span>
+          <span className={s.ctrls}>
+            <i data-k="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" /></svg></i>
+            <i data-k="cam"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2.5" /><path d="m15 11 5.5-3v8L15 13" /><path className={s.slash} d="M3.5 4.5 20 20" /></svg></i>
+            <i data-k="end"><svg viewBox="0 0 24 24"><path d="M3.5 13.5c4.7-4 12.3-4 17 0l-1.8 2.6-3.6-1.2v-2.4a12 12 0 0 0-6.2 0v2.4l-3.6 1.2Z" /></svg></i>
+          </span>
+        </span>
       </span>
       <div className={s.seg} role="group" aria-label="Preview a call type" data-mode={mode}>
         <span className={s.segThumb} aria-hidden="true" />

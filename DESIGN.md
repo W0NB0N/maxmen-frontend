@@ -197,3 +197,37 @@ content visible.
   pin, any scroll snaps to the next station in the direction of travel (target locked until done).
 - **Statement steps:** wide glass cards, "01/02/03" in Lume, each a little wider than the last.
 - **Footer:** compact spacing, fits one desktop screen.
+
+## 10 Dec 2026 · Type, centred hero, arches, stat reveal
+- **Type, no decorative serif.** Instrument Serif is retired. Three sans systems live behind
+  `html[data-font]` (vars `--f-display/-sans/-accent`, `--display-*`, `--accent-*`), self-hosted with
+  `next/font/google`: **Swiss** (default; Geist throughout, the accent word steps up to 500 in
+  teal), **Expanded** (Archivo at 116% width for headlines, its true italic as accent, Host Grotesk
+  body) and **Humanist** (Hanken Grotesk, its italic as accent). Review any page with
+  `?font=swiss|expanded|humanist`: the choice sticks and a small switcher appears; "Done" resets.
+  Remove `components/dev/FontSwitch` and the unused families once one is chosen.
+- **Hero:** one centred line on the photo, a small brand line bottom left, nothing else; fits the
+  first screen. Booking is the glass bar, which now rises shortly after load (no hero button).
+- **Arches** (`atmosphere/Arch`): every Bone/night hand-over (strip → 2 a.m., 2 a.m. → programs,
+  bento → connected care, connected care → how it works). A dome (night heart, teal, peach ring,
+  cream) rises from the foot of a sticky stage and fills it; the band is 1.7 screens so the dome
+  never meets a stage edge. `to="light"` mirrors it. The strip's line holds sticky while the arch
+  passes over it. The dome's heart carries `data-surface`, so nav and bar switch tone with it
+  (`surface.ts`: the nearest marker wins; `data-surface="light"` is now honoured).
+- **2 a.m. answer:** "It's not just you." settles large and centred, then rises and shrinks while
+  the figure clears in under it: 27.3% counting with 100 dots (mint: 22.9% in 2019-21, amber: the rise
+  to 27.3% in 2023-24). Source small, bottom right.
+- **How it works:** four steps (book, consultation call, doctor-recommended plan, sessions and
+  growth). No scrub lag; snapping starts 90 ms after the wheel or touch stops (not when Lenis
+  finishes drifting) and glides 0.45–0.8 s so the line's head lands exactly on the station.
+- **Bento:** rows ~20% shorter; three grounds only (petrol, sand, sage mist); the call-mode tile is
+  a small call window that switches between a video call and an audio call.
+- **Pocket:** heading and the three promises sit inside the panel beside a cropped phone; the
+  section fits one desktop screen.
+- **Experts:** the rail pads (and fades) its clipped edges so card shadows never cut off; copy
+  rewritten around registration and senior review; a fourth card shows the therapists and
+  nutritionists as a team (no invented person).
+- **FAQ:** slate and sand light; the booking card is deep petrol glass, "Get your questions answered
+  by an expert."
+- **Removed:** ConnectedCare's standing hint (the panel appears only with a selection) and the
+  Next.js dev badge (`devIndicators: false`).

@@ -13,7 +13,7 @@
   .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-9); align-items: start; }
   .side { position: sticky; top: calc(var(--nav-h) + 32px); }
 }
-.title { font-size: var(--t-heading); max-width: 10ch; }
+.title { font-size: var(--t-heading); max-width: 12ch; }
 
 /* ---- Booking card: frosted glass over two orbs of its own light. Hidden on phones and tablets,
    where the sticky booking bar does this job. ------------------------------------------------ */
@@ -21,30 +21,35 @@
 @media (max-width: 1023px) { .cardWrap { display: none; } }
 .light { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .lightA {
-  width: 78%; aspect-ratio: 1; right: -16%; top: -18%;
-  background: radial-gradient(closest-side, rgba(142, 230, 207, 0.85), rgba(142, 230, 207, 0.35) 50%, transparent);
+  width: 70%; aspect-ratio: 1; right: -14%; top: -16%;
+  background: radial-gradient(closest-side, rgba(58, 170, 160, 0.9), rgba(42, 143, 134, 0.35) 55%, transparent);
 }
 .lightB {
-  width: 62%; aspect-ratio: 1; left: -14%; bottom: -16%;
-  background: radial-gradient(closest-side, rgba(242, 201, 160, 0.8), rgba(246, 229, 209, 0.3) 55%, transparent);
+  width: 58%; aspect-ratio: 1; left: -12%; bottom: -14%;
+  background: radial-gradient(closest-side, rgba(242, 178, 122, 0.85), rgba(224, 138, 69, 0.3) 55%, transparent);
 }
+/* A deep petrol glass card over its two lights: the one dark object in a light section. */
 .card {
   padding: 28px;
   border-radius: var(--r-card);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow);
-  --grain-o: 0.14;
+  color: var(--bone);
+  background: linear-gradient(160deg, rgba(20, 62, 66, 0.82), rgba(10, 31, 34, 0.9));
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 4px rgba(14, 42, 45, 0.12), 0 30px 60px -28px rgba(14, 42, 45, 0.55);
+  --grain-o: 0.12;
 }
-.cardHead { display: flex; align-items: center; gap: 12px; margin: -4px 0 18px -4px; }
-.detail { font-size: 17px; font-weight: 560; letter-spacing: -0.02em; }
-.priceTag b { font-size: 44px; font-weight: 400; letter-spacing: -0.03em; }
-.priceTag s { font-size: 18px; }
-.points { margin: var(--space-5) 0 var(--space-6); padding-top: var(--space-5); border-top: 1px solid rgba(14, 42, 45, 0.08); display: grid; gap: 10px; }
-.points li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-muted); }
-.points svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cardHead { display: flex; align-items: center; gap: 12px; margin: -4px 0 16px -4px; }
+.kicker { font-size: 14px; font-weight: 560; letter-spacing: -0.01em; color: var(--lume); }
+.cardTitle { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.035em; color: var(--bone); text-wrap: balance; }
+.priceRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: var(--space-5); }
+.detail { font-size: 14px; color: rgba(245, 247, 245, 0.7); padding-bottom: 6px; text-align: right; }
+.priceTag b { font-size: 36px; font-weight: 400; letter-spacing: -0.03em; color: var(--bone); }
+.priceTag s { font-size: 16px; color: rgba(245, 247, 245, 0.5); }
+.points { margin: var(--space-5) 0 var(--space-6); padding-top: var(--space-5); border-top: 1px solid rgba(245, 247, 245, 0.12); display: grid; gap: 10px; }
+.points li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: rgba(245, 247, 245, 0.8); }
+.points svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--lume); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---- Accordion ------------------------------------------------------------------------- */
 .list { border-top: 1px solid var(--line); }
@@ -68,7 +73,7 @@
 /* Row hover: a soft wash of light clears in behind the question, and the question eases right. */
 .item summary::before {
   content: ""; position: absolute; z-index: -1; inset: 6px -18px; border-radius: 20px; pointer-events: none;
-  background: linear-gradient(90deg, rgba(221, 245, 236, 0.9), rgba(221, 245, 236, 0.35) 70%, rgba(221, 245, 236, 0));
+  background: linear-gradient(90deg, rgba(214, 228, 236, 0.9), rgba(214, 228, 236, 0.35) 70%, rgba(214, 228, 236, 0));
   opacity: 0; scale: 0.985 1;
   transition: opacity 500ms var(--ease-clear), scale 600ms var(--ease-clear);
 }

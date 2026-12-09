@@ -10,6 +10,12 @@ const TONES: Record<string, Light[]> = {
     { x: "88%", y: "62%", w: "54vmax", c: "rgba(238, 148, 67, 0.13)", d: 6 },
     { x: "55%", y: "110%", w: "70vmax", c: "rgba(207, 224, 228, 0.55)", d: 3 },
   ],
+  // Slate: cool blue-grey light with a little sand (the FAQ). Calmer than the mint and peach.
+  slate: [
+    { x: "10%", y: "20%", w: "60vmax", c: "rgba(168, 196, 214, 0.42)", d: -5 },
+    { x: "90%", y: "70%", w: "52vmax", c: "rgba(216, 202, 178, 0.38)", d: 6 },
+    { x: "50%", y: "112%", w: "70vmax", c: "rgba(196, 212, 214, 0.5)", d: 3 },
+  ],
   // Mist band: cooler, quieter.
   mist: [
     { x: "20%", y: "30%", w: "58vmax", c: "rgba(142, 230, 207, 0.26)", d: -4 },

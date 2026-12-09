@@ -48,14 +48,14 @@
       "chat chat chat chat chat chat";
   }
   .aCall { min-height: 0; }
-  .aBox, .aCal, .aNote, .aMode { min-height: 310px; }
-  .aChat { min-height: 360px; }
+  .aBox, .aCal, .aNote, .aMode { min-height: 270px; }
+  .aChat { min-height: 320px; }
 }
 @media (min-width: 1024px) {
   .grid {
     gap: 16px;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(3, clamp(300px, 24vw, 340px));
+    grid-template-rows: repeat(3, clamp(236px, 18.5vw, 272px));
     grid-template-areas:
       "call call call call call box box box box box box box"
       "call call call call call cal cal cal cal note note note"
@@ -123,40 +123,27 @@
 }
 
 /* ---- Tones (text AA on every ground) ---------------------------------------------------- */
-.tCall {
+/* Three grounds only: Petrol (call, calendar under its photo, notifications), Sand (box, call
+   mode) and Sage mist (chat). Each keeps its own orb so tiles of one ground still differ in light. */
+.tCall, .tNote, .tCal {
   --title: var(--bone); --muted: rgba(245, 247, 245, 0.78);
-  --sheen: rgba(190, 245, 228, 0.22); --sheen-blend: screen; --edge-c: rgba(142, 230, 207, 0.85);
-  --bg: radial-gradient(90% 60% at 0% 0%, #22605F 0%, transparent 60%), linear-gradient(168deg, #184A4E 0%, var(--petrol) 42%, var(--deep-teal) 100%);
-  --orb-c: rgba(142, 230, 207, 0.5); --orb-w: 110%; --orb-x: 34%; --orb-y: 58%;
-  --orb2-c: rgba(201, 138, 75, 0.28); --orb2-w: 80%; --orb2-x: 100%; --orb2-y: 100%;
+  --sheen: rgba(190, 245, 228, 0.2); --sheen-blend: screen; --edge-c: rgba(142, 230, 207, 0.8);
+  --bg: linear-gradient(168deg, #184A4E 0%, var(--petrol) 45%, #0E2F32 100%);
+  --orb-c: rgba(142, 230, 207, 0.42); --orb-w: 110%; --orb-x: 34%; --orb-y: 58%;
+  --orb2-c: rgba(201, 138, 75, 0.22); --orb2-w: 80%; --orb2-x: 100%; --orb2-y: 100%;
 }
-.tBox {
-  --bg: radial-gradient(70% 90% at 0% 0%, #FFF8EF 0%, transparent 60%), linear-gradient(135deg, #FBEFE1 0%, var(--sun-haze) 38%, #F4D5B3 72%, var(--dawn) 100%);
-  --orb-c: rgba(255, 255, 255, 0.95); --orb-w: 70%; --orb-x: 70%; --orb-y: 46%;
-  --orb2-c: rgba(238, 148, 67, 0.32); --orb2-w: 60%; --orb2-x: 98%; --orb2-y: 105%;
+.tNote { --orb-x: 70%; --orb-y: 110%; --orb2-x: 0%; --orb2-y: 0%; }
+.tCal { --bg: var(--petrol); --orb-c: rgba(242, 201, 160, 0.3); --orb-w: 70%; --orb-x: 88%; --orb-y: 30%; --sheen: rgba(255, 236, 214, 0.24); --edge-c: rgba(255, 240, 220, 0.9); }
+.tBox, .tMode {
+  --bg: linear-gradient(150deg, #FBF3EA 0%, #F5E6D5 55%, #EFD9C1 100%);
+  --orb-c: rgba(255, 255, 255, 0.9); --orb-w: 70%; --orb-x: 70%; --orb-y: 46%;
+  --orb2-c: rgba(238, 148, 67, 0.22); --orb2-w: 60%; --orb2-x: 98%; --orb2-y: 105%;
   --muted: #4D4136;
 }
-.tCal {
-  --title: var(--bone); --muted: rgba(245, 247, 245, 0.8);
-  --sheen: rgba(255, 236, 214, 0.26); --sheen-blend: screen; --edge-c: rgba(255, 240, 220, 0.9);
-  --bg: var(--petrol);
-  --orb-c: rgba(242, 201, 160, 0.35); --orb-w: 70%; --orb-x: 88%; --orb-y: 30%;
-}
-.tNote {
-  --title: var(--bone); --muted: rgba(245, 247, 245, 0.74);
-  --sheen: rgba(142, 230, 207, 0.16); --sheen-blend: screen; --edge-c: rgba(142, 230, 207, 0.75);
-  --bg: linear-gradient(172deg, #123A3E 0%, var(--ink) 48%, var(--night) 100%);
-  --orb-c: rgba(24, 120, 112, 0.75); --orb-w: 130%; --orb-x: 70%; --orb-y: 110%;
-  --orb2-c: rgba(142, 230, 207, 0.14); --orb2-w: 70%; --orb2-x: 0%; --orb2-y: 0%;
-}
-.tMode {
-  --bg: radial-gradient(90% 80% at 100% 100%, rgba(242, 201, 160, 0.85) 0%, rgba(246, 229, 209, 0.4) 40%, transparent 70%), linear-gradient(160deg, #E6EFF1 0%, var(--sky) 50%, #B9D1D6 100%);
-  --orb-c: rgba(255, 255, 255, 0.85); --orb-w: 64%; --orb-x: 76%; --orb-y: 64%;
-  --muted: #3C4A4A;
-}
+.tMode { --orb-x: 20%; --orb-y: 90%; --orb2-x: 100%; --orb2-y: 0%; }
 .tChat {
-  --bg: radial-gradient(70% 80% at 0% 100%, rgba(246, 229, 209, 0.9) 0%, transparent 60%), linear-gradient(150deg, var(--lume-mist) 0%, #D3EFE3 45%, var(--sage) 100%);
-  --orb-c: rgba(142, 230, 207, 0.7); --orb-w: 70%; --orb-x: 80%; --orb-y: 8%;
+  --bg: linear-gradient(150deg, #EEF6F2 0%, #DCEDE5 50%, #CFE3DA 100%);
+  --orb-c: rgba(142, 230, 207, 0.55); --orb-w: 70%; --orb-x: 80%; --orb-y: 8%;
   --orb2-c: rgba(255, 255, 255, 0.8); --orb2-w: 50%; --orb2-x: 50%; --orb2-y: 100%;
   --muted: #3A4A46;
 }
@@ -374,36 +361,56 @@
 /* ---- 6 · Video or audio ---------------------------------------------------------------- */
 .mode { position: absolute; z-index: 2; left: 24px; right: 20px; bottom: 22px; display: flex; flex-direction: row-reverse; align-items: flex-end; justify-content: space-between; gap: 12px; }
 @media (min-width: 1024px) { .mode { left: 30px; right: 26px; bottom: 26px; } }
-.modeArt { --s: clamp(120px, 11vw, 150px); position: relative; flex: none; width: var(--s); height: var(--s); display: grid; place-items: center; isolation: isolate; }
-.modeOrb {
-  position: absolute; width: 76%; height: 76%; left: 2%; top: 0; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #d4f7ea 0%, #8EE6CF 46%, rgba(11, 110, 104, 0.45) 100%);
-  translate: calc(var(--on) * -6%) calc(var(--on) * -4%); scale: calc(1 + var(--on) * 0.08);
-  transition: translate 800ms var(--ease-clear), scale 800ms var(--ease-clear), background 600ms var(--ease);
+/* The call window: a rounded screen with a control bar. Video and audio scenes crossfade. */
+.modeArt { --w: clamp(150px, 13vw, 184px); position: relative; flex: none; width: var(--w); aspect-ratio: 1.18; isolation: isolate; }
+.win {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 22px;
+  background: linear-gradient(160deg, #1C4F52 0%, #143E42 55%, #0E2A2D 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(14, 42, 45, 0.2), 0 22px 40px -18px rgba(14, 42, 45, 0.55);
+  translate: 0 calc(var(--on) * -4px); rotate: calc(var(--on) * -1.5deg);
+  transition: translate 800ms var(--ease-clear), rotate 800ms var(--ease-clear);
 }
-.modeArt[data-mode="Audio"] .modeOrb { background: radial-gradient(circle at 34% 30%, #fde8d4 0%, #F2C9A0 42%, rgba(238, 148, 67, 0.6) 100%); }
-.modePlane {
-  position: absolute; inset: 16% 2% 2% 16%; border-radius: 30%;
-  background: rgba(255, 255, 255, 0.46);
-  -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.55), 0 16px 30px -16px rgba(14, 42, 45, 0.4);
-  translate: calc(var(--on) * 3%) calc(var(--on) * 3%);
-  transition: translate 800ms var(--ease-clear);
+.scene { position: absolute; inset: 0 0 30% 0; transition: opacity 500ms var(--ease), scale 700ms var(--spring), filter 500ms var(--ease); }
+.modeArt[data-mode="Video"] .scene[data-k="audio"], .modeArt[data-mode="Audio"] .scene[data-k="video"] { opacity: 0; scale: 0.92; filter: blur(6px); }
+.scene[data-k="video"] { background: radial-gradient(70% 90% at 50% 100%, rgba(142, 230, 207, 0.45), transparent 70%), linear-gradient(180deg, #2A6B6A, #1C4F52); }
+.person { position: absolute; left: 50%; bottom: 0; width: 92%; translate: -50% 0; }
+.self {
+  position: absolute; right: 8px; top: 8px; width: 26%; aspect-ratio: 0.8; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(170deg, #E9DCCB, #C9A887); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6), 0 6px 12px -6px rgba(0, 0, 0, 0.5);
 }
-.modePlane::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: var(--grain); background-size: 120px; opacity: 0.22; mix-blend-mode: overlay; }
-.modeLine {
-  position: absolute; z-index: 1; width: 40%; height: 40%; left: 39%; top: 39%; translate: -30% -30%;
-  fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible;
-  transition: opacity 400ms var(--ease), scale 600ms var(--spring);
+.self i { position: absolute; left: 50%; bottom: -18%; width: 70%; aspect-ratio: 1; translate: -50% 0; border-radius: 50% 50% 0 0; background: #6B4A33; }
+.self::before { content: ""; position: absolute; left: 50%; top: 22%; width: 34%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: #6B4A33; }
+.live {
+  position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 7px 3px 5px; border-radius: 99px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--bone);
+  background: rgba(10, 31, 34, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.modeAudio path { transform-origin: 50% 50%; transform-box: fill-box; transition: scale 600ms var(--spring); }
-.modeArt[data-mode="Video"] .modeAudio { opacity: 0; scale: 0.7; }
-.modeArt[data-mode="Video"] .modeAudio path { scale: 1 0.3; }
-.modeArt[data-mode="Audio"] .modeVideo { opacity: 0; scale: 0.7; }
-.modeAudio path:nth-child(2) { transition-delay: 60ms; }
-.modeAudio path:nth-child(3) { transition-delay: 120ms; }
-.modeAudio path:nth-child(4) { transition-delay: 180ms; }
-.modeAudio path:nth-child(5) { transition-delay: 240ms; }
+.live i { width: 5px; height: 5px; border-radius: 50%; background: #8EE6CF; box-shadow: 0 0 6px #8EE6CF; }
+
+.scene[data-k="audio"] { display: grid; place-items: center; background: radial-gradient(60% 80% at 50% 45%, rgba(242, 178, 122, 0.4), transparent 70%), linear-gradient(180deg, #24575A, #163F43); }
+.avatar {
+  position: relative; z-index: 1; width: 34%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; translate: 0 -8%;
+  background: linear-gradient(160deg, #F8D6B4, #E9A66B); box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.avatar svg { width: 64%; fill: #7A4A26; }
+.rings { position: absolute; left: 50%; top: 46%; width: 34%; aspect-ratio: 1; translate: -50% -50%; }
+.rings i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(242, 201, 160, 0.7); animation: callRing 2.4s var(--ease) infinite; animation-delay: calc(var(--n, 0) * 0.8s); }
+.rings i:nth-child(2) { --n: 1; } .rings i:nth-child(3) { --n: 2; }
+@keyframes callRing { from { scale: 1; opacity: 0.9; } to { scale: 2.3; opacity: 0; } }
+.wave { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; display: flex; align-items: center; gap: 3px; height: 16px; }
+.wave i { width: 3px; height: calc(var(--h) * 1px); border-radius: 2px; background: rgba(245, 247, 245, 0.85); animation: callWave 1.1s var(--ease) infinite alternate; animation-delay: calc(var(--k) * -0.14s); }
+@keyframes callWave { from { scale: 1 0.45; } to { scale: 1 1; } }
+.modeArt[data-mode="Video"] .rings i, .modeArt[data-mode="Video"] .wave i { animation-play-state: paused; }
+
+.ctrls { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; display: flex; align-items: center; justify-content: center; gap: 9%; background: rgba(10, 31, 34, 0.55); }
+.ctrls i { width: 19%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgba(245, 247, 245, 0.14); transition: background-color 400ms var(--ease); }
+.ctrls svg { width: 58%; fill: none; stroke: var(--bone); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ctrls i[data-k="end"] { background: #E0694A; }
+.ctrls i[data-k="end"] svg { fill: var(--bone); stroke: none; }
+.slash { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 500ms var(--ease-clear); }
+.modeArt[data-mode="Audio"] .slash { stroke-dashoffset: 0; }
+.modeArt[data-mode="Audio"] .ctrls i[data-k="cam"] { background: rgba(245, 247, 245, 0.06); }
+@media (prefers-reduced-motion: reduce) { .rings i, .wave i { animation: none; } }
 
 .seg {
   position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 99px;
@@ -431,6 +438,6 @@
   .aBox .cardNote, .aMode .cardNote { display: none; }
   .copy { padding: 20px 18px 0; }
   .mode { left: 14px; right: 14px; bottom: 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .modeArt { --s: 92px; align-self: flex-end; }
+  .modeArt { --w: 120px; align-self: flex-end; }
   .segBtn { min-width: 0; padding: 8px 13px; font-size: 13.5px; }
 }

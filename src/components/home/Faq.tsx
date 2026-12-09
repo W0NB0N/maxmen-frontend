@@ -13,7 +13,7 @@ export function Faq() {
   const { card } = faq;
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-title">
-      <Field tone="bone" className={styles.field} />
+      <Field tone="slate" className={styles.field} />
       <div className={`container ${styles.grid}`}>
         <div className={styles.side}>
           <h2 id="faq-title" className={`heading ${styles.title}`} data-reveal>
@@ -22,12 +22,16 @@ export function Faq() {
           <div className={styles.cardWrap} data-reveal style={{ "--i": 1 } as React.CSSProperties}>
             <span className={`${styles.light} ${styles.lightA}`} aria-hidden="true" />
             <span className={`${styles.light} ${styles.lightB}`} aria-hidden="true" />
-            <aside className={`grain ${styles.card}`} aria-label="Book your call">
+            <aside className={`grain ${styles.card}`} aria-labelledby="faq-card-title" data-surface="dark">
               <div className={styles.cardHead}>
-                <Glyph name="video" tone="lume" size={48} />
+                <Glyph name="chat" tone="night" size={44} />
+                <p className={styles.kicker}>{card.kicker}</p>
+              </div>
+              <h3 id="faq-card-title" className={styles.cardTitle}>{card.title}</h3>
+              <div className={styles.priceRow}>
+                <PriceTag tone="light" className={styles.priceTag} />
                 <p className={styles.detail}>{card.detail}</p>
               </div>
-              <PriceTag className={styles.priceTag} />
               <ul className={styles.points} role="list">
                 {card.points.map((p) => (
                   <li key={p}>

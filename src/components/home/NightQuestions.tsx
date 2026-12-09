@@ -2,7 +2,9 @@
 // Section 2 · The questions you ask at 2 a.m.
 // A private search field types his questions; each one submits and rises into a history that
 // recedes in depth, while the clock moves later into the night. Scrolling is time passing.
-// Then the history dissolves and the answer settles: "You're not the only one asking."
+// Then the history dissolves and the answer settles, large: "It's not just you." It rises to the
+// top while the figure clears in under it: the share counts up beside 100 dots (one per 100 men)
+// that light in turn, mint for the previous survey and amber for the rise since. Source bottom right.
 //
 // Static first: the server HTML is the complete, readable version (all questions + the answer).
 // After hydration, if motion is allowed, the section switches to a sticky scroll scene (data-live).
@@ -20,6 +22,10 @@ const N = night.queries.length;
 const TYPE_END = 0.7; // share of the scroll spent on questions
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3); // decelerate, like the brand curve
+const STAT_VALUE = parseFloat(night.figure.value); // 27.3
+const STAT_NOW = nightCopy.statNow.share; // dots lit now (of 100)
+const STAT_BEFORE = nightCopy.statBefore.share; // dots lit in the previous survey
+const STAT_PREV = parseFloat(nightCopy.statBefore.label); // 22.9
 
 function ClockIcon() {
   return (
@@ -53,6 +59,10 @@ export function NightQuestions() {
     const veil = q<HTMLSpanElement>("[data-veil]");
     const glow = q<HTMLSpanElement>("[data-glow]");
     const items = Array.from(el.querySelectorAll<HTMLLIElement>("[data-item]"));
+    const dots = Array.from(el.querySelectorAll<HTMLSpanElement>("[data-dot]"));
+    const num = q<HTMLSpanElement>("[data-num]");
+    const source = q<HTMLParagraphElement>("[data-source]");
+    let lastOn = -1;
     const ROW = () => (window.innerWidth < 768 ? 46 : 56);
 
     let last = -1;
@@ -94,24 +104,41 @@ export function NightQuestions() {
         li.style.filter = d > 0.05 ? `blur(${(d * 0.7).toFixed(2)}px)` : "none";
       });
 
-      // Resolution: the night dissolves, the answer settles, then the figure.
-      const r = ease(clamp((p - 0.74) / 0.12));
+      // Resolution: the night dissolves and the answer settles, centred and large; then it rises
+      // and shrinks to the top while the figure clears in under it.
+      const r = ease(clamp((p - 0.62) / 0.1));
       scene.style.opacity = String(1 - r);
       scene.style.transform = `translate3d(0, ${-28 * r}px, 0)`;
       scene.style.filter = r > 0.01 ? `blur(${(r * 8).toFixed(2)}px)` : "none";
       title.style.opacity = String(1 - r);
-      // Mist passes through: it thickens as the night dissolves and thins as the answer clears.
-      const v = clamp((p - 0.72) / 0.2);
+      const v = clamp((p - 0.6) / 0.18);
       veil.style.opacity = String(Math.sin(Math.PI * v) * 0.9);
       veil.style.transform = `translate3d(0, ${(1 - v) * 18}%, 0)`;
-      const a = ease(clamp((p - 0.8) / 0.1));
+      const a = ease(clamp((p - 0.67) / 0.08));
+      const m = ease(clamp((p - 0.78) / 0.09));
+      const lift = scene.parentElement!.clientHeight * (innerWidth < 768 ? 0.24 : 0.25); // the sticky stage
       answer.style.opacity = String(a);
-      answer.style.transform = `translate3d(0, ${16 * (1 - a)}px, 0)`;
+      answer.style.transform = `translate3d(0, ${16 * (1 - a) - lift * m}px, 0) scale(${1 - 0.42 * m})`;
       answer.style.filter = a < 0.995 ? `blur(${((1 - a) * 12).toFixed(2)}px)` : "none";
       glow.style.opacity = String(a);
-      const f = ease(clamp((p - 0.87) / 0.09));
+      const f = ease(clamp((p - 0.82) / 0.08));
       figure.style.opacity = String(f);
-      figure.style.transform = `translate3d(0, ${12 * (1 - f)}px, 0)`;
+      // The figure starts just under the centred answer and rises with it into the space it leaves.
+      figure.style.transform = `translate3d(0, ${24 * (1 - f) - lift * m * 0.85}px, 0)`;
+      figure.style.filter = f < 0.995 ? `blur(${((1 - f) * 10).toFixed(2)}px)` : "none";
+      source.style.opacity = String(f);
+      // Dots light in reading order; the number counts with them.
+      const lit = clamp((p - 0.84) / 0.1);
+      const on = Math.round(lit * STAT_NOW);
+      if (on !== lastOn) {
+        lastOn = on;
+        dots.forEach((d, k) => d.toggleAttribute("data-on", k < on));
+      }
+      // The number follows the dots: up to the previous survey's 22.9 with the mint ones, then the
+      // rise to 27.3 with the amber ones.
+      const dl = lit * STAT_NOW;
+      const shown = dl <= STAT_BEFORE ? (dl / STAT_BEFORE) * STAT_PREV : STAT_PREV + ((dl - STAT_BEFORE) / (STAT_NOW - STAT_BEFORE)) * (STAT_VALUE - STAT_PREV);
+      num.textContent = shown.toFixed(1);
     };
 
     const st = ScrollTrigger.create({
@@ -125,7 +152,7 @@ export function NightQuestions() {
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh, { once: true });
-    return () => { st.kill(); window.removeEventListener("load", refresh); gsap.set([scene, title, answer, figure, veil, glow, ...items], { clearProps: "all" }); };
+    return () => { st.kill(); window.removeEventListener("load", refresh); gsap.set([scene, title, answer, figure, veil, glow, source, ...items], { clearProps: "all" }); dots.forEach((d) => d.setAttribute("data-on", "")); num.textContent = String(STAT_VALUE); };
   }, [live]);
 
   return (
@@ -168,17 +195,26 @@ export function NightQuestions() {
               {night.answer.before} <em>{night.answer.em}</em>
             </p>
           </div>
-          <div className={`glass-dark ${styles.figure}`} data-figure>
-          <p className={styles.figureLine}>
-            <span className={styles.value}>{night.figure.value}</span>{" "}
-            {nightCopy.figureText}
-            <sup className={styles.ref}>1</sup>
-          </p>
-          <p className={styles.source}>
-            <sup>1</sup> {nightCopy.figureSource}
-          </p>
-          </div>
+          <figure className={styles.figure} data-figure>
+            <div className={styles.stat}>
+              <p className={styles.value}><span data-num>{STAT_VALUE}</span><span className={styles.pct}>%</span></p>
+              <p className={styles.statLead}>{nightCopy.statLead}<sup className={styles.ref}>1</sup></p>
+              <ul className={styles.legend} role="list">
+                <li data-k="before"><i aria-hidden="true" />{nightCopy.statBefore.label}</li>
+                <li data-k="now"><i aria-hidden="true" />{nightCopy.statNow.label}</li>
+              </ul>
+            </div>
+            <div className={styles.dots} role="img" aria-label={`${STAT_NOW} in 100 men now, up from ${STAT_BEFORE} in 100.`}>
+              {Array.from({ length: 100 }, (_, k) => (
+                <span key={k} data-dot data-on="" data-k={k < STAT_BEFORE ? "before" : k < STAT_NOW ? "now" : undefined} />
+              ))}
+              <figcaption className={styles.dotsCaption}>{nightCopy.statCaption}</figcaption>
+            </div>
+          </figure>
         </div>
+        <p className={styles.source} data-source>
+          <sup>1</sup> {nightCopy.figureSource}
+        </p>
       </div>
     </section>
   );

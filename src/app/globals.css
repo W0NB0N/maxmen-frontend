@@ -6,8 +6,18 @@
    motion and the atmosphere layer (grain, fog, light fields, glass). See DESIGN.md.
 --------------------------------------------------------------------------- */
 :root {
-  --f-display: var(--font-display), Georgia, serif;
-  --f-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  /* Type system (see app/fonts.ts). Swiss is the default; html[data-font] switches variants. */
+  --f-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --f-display: var(--font-geist), system-ui, sans-serif;
+  --f-accent: var(--f-display);
+  --display-weight: 300;
+  --display-tracking: -0.05em;
+  --display-stretch: 100%;
+  --accent-style: normal;
+  --accent-weight: 500;
+  --accent-tracking: -0.05em;
+  --accent-size: 1em;
+  --num-weight: 300;
 
   /* Fluid type */
   --t-hero: clamp(3.75rem, 1.6rem + 8.4vw, 10rem);         /* 60 → 160 */
@@ -151,28 +161,56 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
   color: var(--teal);
 }
-.display { font-family: var(--f-display); font-weight: 400; color: var(--ink); }
-.display em { font-style: italic; color: var(--teal); }
+.display { font-family: var(--f-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking); color: var(--ink); }
+.display em {
+  font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight);
+  letter-spacing: var(--accent-tracking); font-size: var(--accent-size); color: var(--teal);
+}
 
-/* Section headlines: Host Grotesk light, large and tight. One <em> per headline switches to
-   Instrument Serif italic. */
+/* Section headlines: the display face, light, large and tight. One <em> per headline is the accent
+   (heavier in Swiss, the true italic in Expanded and Humanist), in teal. */
 .heading {
-  font-family: var(--f-sans);
-  font-weight: 300;
-  letter-spacing: -0.045em;
+  font-family: var(--f-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
   line-height: 1.02;
   color: var(--ink);
   text-wrap: balance;
 }
 .heading em {
-  font-family: var(--f-display);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  font-size: 1.1em;
+  font-family: var(--f-accent);
+  font-style: var(--accent-style);
+  font-weight: var(--accent-weight);
+  letter-spacing: var(--accent-tracking);
+  font-size: var(--accent-size);
   color: var(--teal);
-  padding-right: 0.04em;
 }
+/* Accent words in running text (footer tagline, plan card, etc.). */
+.accent { font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight); }
+
+/* ---- Font variants ---------------------------------------------------------------------- */
+html[data-font="expanded"] {
+  --f-sans: var(--font-host), system-ui, -apple-system, sans-serif;
+  --f-display: var(--font-archivo), system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-stretch: 116%;
+  --accent-style: italic;
+  --accent-weight: 400;
+  --accent-tracking: -0.03em;
+  --num-weight: 400;
+}
+html[data-font="humanist"] {
+  --f-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --f-display: var(--font-hanken), system-ui, sans-serif;
+  --display-weight: 300;
+  --display-tracking: -0.045em;
+  --accent-style: italic;
+  --accent-weight: 400;
+  --accent-tracking: -0.035em;
+}
+
 [data-theme="night"] .heading, .on-dark .heading { color: var(--bone); }
 [data-theme="night"] .heading em, .on-dark .heading em { color: var(--lume); }
 

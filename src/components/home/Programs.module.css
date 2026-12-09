@@ -1,33 +1,14 @@
 /* Section 3 · Programs. Bone with a light field; rises out of the night above through a seam. */
 .section {
-  --seam-h: clamp(200px, 30vh, 300px);
   position: relative;
   isolation: isolate;
   background: var(--surface-page);
-  padding-top: calc(var(--seam-h) + clamp(8px, 2vw, 32px));
+  padding-top: 0;
   padding-bottom: clamp(96px, 11vw, 160px);
 }
 
-/* Night lifting into morning: the mirror of IconStrip's dusk band. */
-.seam {
-  position: absolute; left: 0; right: 0; top: 0; height: var(--seam-h); pointer-events: none; z-index: 0;
-  background: linear-gradient(0deg,
-    rgba(14, 40, 43, 0) 0%,
-    rgba(14, 40, 43, 0.05) 14%,
-    rgba(14, 40, 43, 0.17) 28%,
-    rgba(13, 38, 41, 0.38) 42%,
-    rgba(12, 35, 38, 0.62) 56%,
-    rgba(11, 33, 36, 0.8) 68%,
-    rgba(10, 31, 34, 0.91) 80%,
-    rgba(10, 31, 34, 0.97) 90%,
-    var(--night) 100%);
-}
-.seam::after {
-  content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px;
-  opacity: 0.16; mix-blend-mode: overlay;
-  -webkit-mask-image: linear-gradient(0deg, transparent 15%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(0deg, transparent 15%, #000 55%, transparent 100%);
-}
+/* Night lifting into morning: the arch opens a Bone dome out of the 2 a.m. scene. */
+.arch { margin-bottom: clamp(8px, 2vw, 32px); }
 /* The light field settles back to flat Bone, so the next section starts on the same ground. */
 .settle {
   position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 20vh, 220px); pointer-events: none; z-index: 0;
@@ -113,7 +94,7 @@
   line-height: 1; letter-spacing: -0.045em;
 }
 .line {
-  font-family: var(--f-display); font-style: italic;
+  font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight);
   font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em;
   color: var(--accent);
 }
