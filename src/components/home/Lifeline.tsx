@@ -21,6 +21,7 @@ import { BookButton } from "@/components/booking/BookButton";
 import { CtaRow } from "@/components/ui/PriceTag";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { getLenis } from "@/lib/scroll";
+import { ArchEdge } from "@/components/atmosphere/ArchEdge";
 import { Scene } from "./lifeline/Scene";
 import styles from "./Lifeline.module.css";
 
@@ -54,7 +55,8 @@ export function Lifeline() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="how-it-works" className={styles.root} aria-labelledby="lifeline-title">
+    <section ref={root} id="how-it-works" data-curtain className={styles.root} aria-labelledby="lifeline-title">
+      <ArchEdge to="light" />
       <Field tone="bone" />
       <span className={styles.fadeTop} aria-hidden="true" />
       <span className={styles.fadeBottom} aria-hidden="true" />
@@ -305,17 +307,17 @@ function setupTrack(el: HTMLElement, setTabbable: (v: boolean) => void) {
     if (Math.abs(ty - y) < 1) return;
     const lenis = getLenis();
     const dist = Math.abs(ty - y);
-    const duration = gsap.utils.clamp(0.45, 0.8, 0.35 + dist / 2400);
+    const duration = gsap.utils.clamp(0.85, 1.35, 0.7 + dist / 1400); // unhurried glide
     snapping = true;
     if (lenis) {
-      lenis.scrollTo(ty, { duration, easing: (t) => 1 - Math.pow(1 - t, 4), onComplete: () => { snapping = false; } });
+      lenis.scrollTo(ty, { duration, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.35 + (1 - Math.pow(1 - t, 3)) * 0.65, onComplete: () => { snapping = false; } });
     } else {
       const o = { y };
       tw?.kill();
-      tw = gsap.to(o, { y: ty, duration, ease: "power3.out", onUpdate: () => window.scrollTo(0, o.y), onComplete: () => { snapping = false; } });
+      tw = gsap.to(o, { y: ty, duration, ease: "power2.inOut", onUpdate: () => window.scrollTo(0, o.y), onComplete: () => { snapping = false; } });
     }
   };
-  const later = () => { window.clearTimeout(idle); idle = window.setTimeout(snap, 90); };
+  const later = () => { window.clearTimeout(idle); idle = window.setTimeout(snap, 150); };
   const onWheel = (e: WheelEvent) => {
     if (Math.abs(e.deltaY) < 1 && Math.abs(e.deltaX) < 1) return;
     snapping = false;

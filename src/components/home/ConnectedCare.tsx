@@ -12,7 +12,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { Btn, BtnInner, btnClass } from "@/components/ui/Btn";
 import { Field } from "@/components/atmosphere/Field";
-import { Arch } from "@/components/atmosphere/Arch";
+import { ArchEdge } from "@/components/atmosphere/ArchEdge";
 import glyph from "@/components/atmosphere/Glyph.module.css";
 import { SolidIcon, type Parts } from "@/components/atmosphere/Glyph";
 import { site } from "@/content/site";
@@ -122,6 +122,8 @@ export function ConnectedCare() {
       const off = String(1 - p);
       o.glow.style.strokeDasharray = o.core.style.strokeDasharray = "1 1";
       o.glow.style.strokeDashoffset = o.core.style.strokeDashoffset = off;
+      // An undrawn path still paints its round cap as a dot at the far end: hide it until it draws.
+      o.glow.style.visibility = o.core.style.visibility = p < 0.002 ? "hidden" : "";
       o.flow.style.opacity = p > 0.98 && flowOn ? "0.9" : "0";
     }
     function render() {
@@ -289,9 +291,9 @@ export function ConnectedCare() {
   }, []);
 
   return (
-    <section className="cc-wrap" id="connected" data-surface="dark" aria-labelledby="cc-title">
-      {/* The arch: a night dome rises out of the Bone page before the stage pins. */}
-      <Arch to="dark" dark="#0A2428" />
+    <section className="cc-wrap" id="connected" data-curtain data-surface="dark" aria-labelledby="cc-title">
+      {/* It slides up over the bento with an arched, ember-lit edge (motion/Curtains). */}
+      <ArchEdge to="dark" color="#0A2428" />
       <div ref={root} className="cc-scrolly">
         <div className="cc-stage" id="cc-stage" data-pointer>
           <Field tone="night" className="cc-field" />
@@ -366,8 +368,6 @@ export function ConnectedCare() {
           </div>
         </div>
       </div>
-      {/* And back out: a Bone dome opens out of the night into the next section. */}
-      <Arch to="light" dark="#0A2428" />
     </section>
   );
 }

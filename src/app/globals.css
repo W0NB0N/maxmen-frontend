@@ -101,6 +101,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html {
+  /* The same quiet scrollbar as the drawer: thin, translucent Ink thumb, no track. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 42, 45, 0.24) transparent;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
   background: var(--surface-page);
@@ -321,3 +324,9 @@ html.motion [data-lines]:not([data-in]) [data-line] { opacity: 0; translate: 0 0
 
 /* Parallax targets are moved by the motion controller with transforms only. */
 [data-parallax] { will-change: transform; }
+
+/* Curtains (motion/Curtains): an incoming section paints over the held one before it. In CSS, not
+   inline, so a ScrollTrigger pin that rewrites the section's styles keeps it. */
+[data-curtain] { position: relative; z-index: 2; }
+/* Light fields in incoming Bone sections start flat, so the arch's Bone dome meets them without a line. */
+[data-curtain] > .field { -webkit-mask-image: linear-gradient(transparent 0, #000 40%); mask-image: linear-gradient(transparent 0, #000 40%); }

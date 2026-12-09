@@ -2,19 +2,16 @@
 // Navigation: one slim bar of clear glass. Lockup on the left; on the right two text links
 // (desktop), a small booking pill and the menu trigger, set as plain text ("What we treat").
 // Its colours follow what is under it (lib/surface): Ink on light grounds, Bone over photos and
-// dark sections. It steps away while you scroll down and comes back when you scroll up. The menu
-// opens a drawer from the right.
-import { useEffect, useRef, useState } from "react";
+// dark sections. It always stays in view. The menu opens a drawer from the right.
+import { useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { BookButton } from "@/components/booking/BookButton";
-import { ScrollTrigger } from "@/lib/gsap";
 import { useSurfaceUnder } from "@/lib/surface";
 import { Drawer } from "./Drawer";
 import styles from "./NavBar.module.css";
 
 export function NavBar() {
   const nav = useRef<HTMLElement>(null);
-  const [away, setAway] = useState(false);
   const [open, setOpen] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
   // Sample just under the bar's vertical middle at three points across it.
@@ -24,22 +21,8 @@ export function NavBar() {
   });
   const dark = surface === "dark";
 
-  useEffect(() => {
-    let last = window.scrollY;
-    const dir = ScrollTrigger.create({
-      start: 0, end: "max",
-      onUpdate: (s) => {
-        const y = s.scroll();
-        if (Math.abs(y - last) < 6) return;
-        setAway(y > last && y > 520);
-        last = y;
-      },
-    });
-    return () => { dir.kill(); };
-  }, []);
-
   return (
-    <header ref={nav} className={styles.nav} data-dark={dark || undefined} data-away={(away && !open) || undefined}>
+    <header ref={nav} className={styles.nav} data-dark={dark || undefined}>
       <div className={`container ${styles.bar}`}>
         <a href="#top" className={styles.logo} aria-label="maxmen, back to top">
           <Logo tone="bone" className={`${styles.lockup} ${styles.onPhoto}`} />

@@ -1,3 +1,4 @@
+import { Curtains } from "@/components/motion/Curtains";
 import { FitsLife } from "@/components/home/FitsLife";
 import { Faq } from "@/components/home/Faq";
 import { Closing } from "@/components/home/Closing";
@@ -27,6 +28,7 @@ export default function Home() {
       <Experts />
       <Faq />
       <Closing />
+      <Curtains />
     </>
   );
 }

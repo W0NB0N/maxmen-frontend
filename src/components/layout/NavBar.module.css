@@ -20,8 +20,6 @@
   .nav { background-color: rgba(245, 247, 245, 0.94); }
   .nav[data-dark] { background-color: rgba(10, 31, 34, 0.9); }
 }
-.nav[data-away] { translate: 0 -110%; }
-.nav:focus-within { translate: none; }
 
 .bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { position: relative; display: grid; border-radius: 8px; }

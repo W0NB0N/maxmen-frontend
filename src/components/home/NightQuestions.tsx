@@ -15,6 +15,7 @@ import { night } from "@/content/site";
 import { nightCopy } from "@/content/sections-a";
 import { Field } from "@/components/atmosphere/Field";
 import { Glyph } from "@/components/atmosphere/Glyph";
+import { ArchEdge } from "@/components/atmosphere/ArchEdge";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import styles from "./NightQuestions.module.css";
 
@@ -26,6 +27,7 @@ const STAT_VALUE = parseFloat(night.figure.value); // 27.3
 const STAT_NOW = nightCopy.statNow.share; // dots lit now (of 100)
 const STAT_BEFORE = nightCopy.statBefore.share; // dots lit in the previous survey
 const STAT_PREV = parseFloat(nightCopy.statBefore.label); // 22.9
+const SEX = nightCopy.sexual;
 
 function ClockIcon() {
   return (
@@ -61,7 +63,12 @@ export function NightQuestions() {
     const items = Array.from(el.querySelectorAll<HTMLLIElement>("[data-item]"));
     const dots = Array.from(el.querySelectorAll<HTMLSpanElement>("[data-dot]"));
     const num = q<HTMLSpanElement>("[data-num]");
-    const source = q<HTMLParagraphElement>("[data-source]");
+    const source = q<HTMLDivElement>("[data-source]");
+    const panelA = q<HTMLDivElement>('[data-panel="a"]');
+    const panelB = q<HTMLDivElement>('[data-panel="b"]');
+    const num2 = q<HTMLSpanElement>("[data-num2]");
+    const bars = Array.from(el.querySelectorAll<HTMLElement>("[data-bar]"));
+    const ageNums = Array.from(el.querySelectorAll<HTMLElement>("[data-age]"));
     let lastOn = -1;
     const ROW = () => (window.innerWidth < 768 ? 46 : 56);
 
@@ -139,6 +146,20 @@ export function NightQuestions() {
       const dl = lit * STAT_NOW;
       const shown = dl <= STAT_BEFORE ? (dl / STAT_BEFORE) * STAT_PREV : STAT_PREV + ((dl - STAT_BEFORE) / (STAT_NOW - STAT_BEFORE)) * (STAT_VALUE - STAT_PREV);
       num.textContent = shown.toFixed(1);
+
+      // Second figure. Wide screens: it clears in beside the first, a beat later. Phones: the first
+      // gives way to it. Bars grow and the numbers count with them.
+      const narrow = innerWidth < 900;
+      const sw = narrow ? ease(clamp((p - 0.9) / 0.04)) : 1;
+      const b2 = narrow ? sw : ease(clamp((p - 0.85) / 0.06));
+      panelA.style.opacity = String(1 - sw * (narrow ? 1 : 0));
+      panelB.style.opacity = String(b2);
+      panelB.style.transform = `translate3d(0, ${18 * (1 - b2)}px, 0)`;
+      const g = ease(clamp(narrow ? (p - 0.92) / 0.06 : (p - 0.87) / 0.09));
+      bars.forEach((bar) => { bar.style.scale = `${g.toFixed(4)} 1`; });
+      ageNums.forEach((n) => { n.textContent = (parseFloat(n.dataset.age!) * g).toFixed(1); });
+      num2.textContent = (SEX.value * g).toFixed(1);
+      el.toggleAttribute("data-people", g > 0.15);
     };
 
     const st = ScrollTrigger.create({
@@ -152,11 +173,13 @@ export function NightQuestions() {
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh, { once: true });
-    return () => { st.kill(); window.removeEventListener("load", refresh); gsap.set([scene, title, answer, figure, veil, glow, source, ...items], { clearProps: "all" }); dots.forEach((d) => d.setAttribute("data-on", "")); num.textContent = String(STAT_VALUE); };
+    return () => { st.kill(); window.removeEventListener("load", refresh); gsap.set([scene, title, answer, figure, veil, glow, source, ...items], { clearProps: "all" }); dots.forEach((d) => d.setAttribute("data-on", "")); num.textContent = String(STAT_VALUE);
+      gsap.set([panelA, panelB, ...bars], { clearProps: "all" }); num2.textContent = String(SEX.value); ageNums.forEach((n) => { n.textContent = n.dataset.age!; }); el.removeAttribute("data-people"); };
   }, [live]);
 
   return (
-    <section ref={root} className={styles.section} data-theme="night" data-live={live || undefined} aria-labelledby="night-title">
+    <section ref={root} className={styles.section} data-theme="night" data-live={live || undefined} data-curtain aria-labelledby="night-title">
+      <ArchEdge to="dark" />
       <div className={styles.stage}>
         <Field tone="night" />
         <span className={styles.glow} data-glow aria-hidden="true" />
@@ -196,25 +219,51 @@ export function NightQuestions() {
             </p>
           </div>
           <figure className={styles.figure} data-figure>
-            <div className={styles.stat}>
-              <p className={styles.value}><span data-num>{STAT_VALUE}</span><span className={styles.pct}>%</span></p>
-              <p className={styles.statLead}>{nightCopy.statLead}<sup className={styles.ref}>1</sup></p>
-              <ul className={styles.legend} role="list">
-                <li data-k="before"><i aria-hidden="true" />{nightCopy.statBefore.label}</li>
-                <li data-k="now"><i aria-hidden="true" />{nightCopy.statNow.label}</li>
-              </ul>
+            {/* Two figures: weight (national survey) and sexual wellness (community study). Side by
+                side on wide screens; on phones the second replaces the first as you scroll. */}
+            <div className={styles.panel} data-panel="a">
+              <div className={styles.stat}>
+                <p className={styles.value}><span data-num>{STAT_VALUE}</span><span className={styles.pct}>%</span></p>
+                <p className={styles.statLead}>{nightCopy.statLead}<sup className={styles.ref}>1</sup></p>
+                <ul className={styles.legend} role="list">
+                  <li data-k="before"><i aria-hidden="true" />{nightCopy.statBefore.label}</li>
+                  <li data-k="now"><i aria-hidden="true" />{nightCopy.statNow.label}</li>
+                </ul>
+              </div>
+              <div className={styles.dots} role="img" aria-label={`${STAT_NOW} in 100 men now, up from ${STAT_BEFORE} in 100.`}>
+                {Array.from({ length: 100 }, (_, k) => (
+                  <span key={k} data-dot data-on="" data-k={k < STAT_BEFORE ? "before" : k < STAT_NOW ? "now" : undefined} />
+                ))}
+                <figcaption className={styles.dotsCaption}>{nightCopy.statCaption}</figcaption>
+              </div>
             </div>
-            <div className={styles.dots} role="img" aria-label={`${STAT_NOW} in 100 men now, up from ${STAT_BEFORE} in 100.`}>
-              {Array.from({ length: 100 }, (_, k) => (
-                <span key={k} data-dot data-on="" data-k={k < STAT_BEFORE ? "before" : k < STAT_NOW ? "now" : undefined} />
-              ))}
-              <figcaption className={styles.dotsCaption}>{nightCopy.statCaption}</figcaption>
+            <div className={styles.panel} data-panel="b">
+              <div className={styles.stat}>
+                <p className={styles.value}><span data-num2>{SEX.value}</span><span className={styles.pct}>%</span></p>
+                <p className={styles.statLead}>{SEX.lead}<sup className={styles.ref}>2</sup></p>
+              </div>
+              <div className={styles.ageChart} role="img" aria-label={SEX.ages.map((g) => `${g.label}: ${g.value}%`).join(", ")}>
+                <span className={styles.people} aria-hidden="true">
+                  {Array.from({ length: 6 }, (_, k) => (
+                    <svg key={k} viewBox="0 0 24 24" data-lit={k === 0 || undefined}><circle cx="12" cy="7.5" r="4" /><path d="M4 22c.6-5.4 3.8-8.5 8-8.5s7.4 3.1 8 8.5Z" /></svg>
+                  ))}
+                </span>
+                {SEX.ages.map((g, i) => (
+                  <span key={g.label} className={styles.ageRow} data-k={i}>
+                    <span className={styles.ageLabel}>{g.label}</span>
+                    <span className={styles.ageTrack}><i data-bar style={{ "--w": g.value / 30 } as React.CSSProperties} /></span>
+                    <b className={styles.ageValue}><span data-age={g.value}>{g.value}</span>%</b>
+                  </span>
+                ))}
+                <span className={styles.dotsCaption}>{SEX.caption}</span>
+              </div>
             </div>
           </figure>
         </div>
-        <p className={styles.source} data-source>
-          <sup>1</sup> {nightCopy.figureSource}
-        </p>
+        <div className={styles.source} data-source>
+          <p><sup>1</sup> {nightCopy.figureSource}</p>
+          <p><sup>2</sup> {SEX.source}</p>
+        </div>
       </div>
     </section>
   );

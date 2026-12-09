@@ -5,7 +5,7 @@ import { Glyph } from "@/components/atmosphere/Glyph";
 import { BookButton } from "@/components/booking/BookButton";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { ProgramCard } from "./ProgramCard";
-import { Arch } from "@/components/atmosphere/Arch";
+import { ArchEdge } from "@/components/atmosphere/ArchEdge";
 import styles from "./Programs.module.css";
 
 // Section 3 · Where would you like to start? Conversion point 1.
@@ -15,9 +15,9 @@ import styles from "./Programs.module.css";
 // above through a soft seam.
 export function Programs() {
   return (
-    <section id="programs" className={styles.section} aria-labelledby="programs-title">
+    <section id="programs" data-curtain className={styles.section} aria-labelledby="programs-title">
       <Field tone="bone" />
-      <Arch to="light" className={styles.arch} />
+      <ArchEdge to="light" />
       <span className={styles.settle} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <div className={styles.head}>

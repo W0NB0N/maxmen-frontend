@@ -10,12 +10,11 @@ import { strip } from "@/content/site";
 import { Field } from "@/components/atmosphere/Field";
 import { Glyph, type GlyphName, type GlyphTone } from "@/components/atmosphere/Glyph";
 import { ScrollTrigger } from "@/lib/gsap";
-import { Arch } from "@/components/atmosphere/Arch";
 import styles from "./IconStrip.module.css";
 
 // The sentence moves from cool to warm: finding (teal), what holds you back (slate), the way
 // forward (amber). Tiles are deep gradients with a white pictogram (see IconStrip.module.css).
-const TONE: Record<string, GlyphTone> = { search: "lume", anchor: "mist", route: "dawn" };
+const TONE: Record<string, GlyphTone> = { search: "lume", link: "mist", growth: "dawn" };
 
 export function IconStrip() {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -75,8 +74,6 @@ export function IconStrip() {
           })}
         </p>
       </div>
-      {/* The line holds while the arch rises over it into the 2 a.m. scene. */}
-      <Arch to="dark" />
     </section>
   );
 }

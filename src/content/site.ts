@@ -44,8 +44,8 @@ export type Program = "sexual-health" | "weight-loss" | "unsure";
 export const strip = {
   parts: [
     { text: "We find" }, { icon: "search" },
-    { text: "what's really holding men back" }, { icon: "anchor" },
-    { text: "and build them a way forward" }, { icon: "route" },
+    { text: "what's really holding men back" }, { icon: "link" },
+    { text: "and build them a way forward" }, { icon: "growth" },
     { text: "." },
   ],
 } as const;

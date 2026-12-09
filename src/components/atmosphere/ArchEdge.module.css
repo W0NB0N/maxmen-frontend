@@ -1,0 +1,25 @@
+/* A wide ellipse centred on the section's top edge: the core is the section's colour (so the dome
+   continues the section without a seam at the sides), then a crisp ember rim and a soft glow that
+   fades to nothing over the section beneath. */
+.edge {
+  --c: var(--night);
+  --h: clamp(200px, 34vh, 380px);
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 100%;
+  height: var(--h); pointer-events: none;
+  background-repeat: no-repeat;
+}
+.edge[data-to="dark"] {
+  background: radial-gradient(ellipse 150% 100% at 50% 100% in oklab,
+    var(--c) 0%, var(--c) 54%,
+    #5A3A26 55.6%, #D9773A 57.2%, #EE9443 58.6%,
+    rgba(242, 178, 122, 0.78) 62%, rgba(246, 214, 186, 0.42) 69%,
+    rgba(248, 236, 224, 0.14) 78%, rgba(245, 247, 245, 0) 88%);
+}
+.edge[data-to="light"] {
+  --c: var(--surface-page);
+  background: radial-gradient(ellipse 150% 100% at 50% 100% in oklab,
+    var(--c) 0%, var(--c) 53%,
+    #FBE6D2 55%, #F2B27A 57%, #EE9443 58.8%,
+    rgba(214, 112, 52, 0.7) 62%, rgba(150, 70, 32, 0.38) 69%,
+    rgba(70, 40, 24, 0.14) 78%, rgba(10, 31, 34, 0) 88%);
+}

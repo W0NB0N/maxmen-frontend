@@ -4,13 +4,14 @@
   z-index: 1;
   isolation: isolate;
   background: var(--surface-page);
-  padding-top: clamp(96px, 13vw, 176px);
+  /* One screen, the line centred in it: it holds there while the 2 a.m. scene rises over it. */
+  min-height: 100svh;
+  display: grid; align-items: center;
+  padding-block: calc(var(--nav-h) + 24px) 24px;
 }
 
 
-/* The line sticks mid-screen while the arch below rises over it. */
-.inner { position: sticky; z-index: 1; top: max(calc(var(--nav-h) + 24px), calc(50svh - 0.9em)); font-size: clamp(2.25rem, 0.9rem + 5.2vw, 6rem); padding-bottom: clamp(64px, 12vh, 140px); }
-.inner .line { font-size: 1em; }
+.inner { position: relative; z-index: 1; width: 100%; }
 
 .line {
   max-width: 19.5ch;

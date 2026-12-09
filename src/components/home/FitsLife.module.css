@@ -229,9 +229,10 @@
 }
 
 /* ---- 2 · Plain box --------------------------------------------------------------------- */
-.boxStage { position: absolute; z-index: 1; pointer-events: none; right: -6%; bottom: -12%; width: 70%; }
-@media (min-width: 1024px) { .boxStage { right: 1%; bottom: -15%; width: 56%; max-width: 470px; } }
-@media (max-width: 639px) { .boxStage { right: -30%; bottom: -16%; width: 130%; } }
+/* Large, and cropped by the tile's bottom-right corner: it reads as a real box set on the table. */
+.boxStage { position: absolute; z-index: 1; pointer-events: none; right: -22%; bottom: -34%; width: 92%; }
+@media (min-width: 1024px) { .boxStage { right: -9%; bottom: -46%; width: 74%; max-width: 640px; } }
+@media (max-width: 639px) { .boxStage { right: -48%; bottom: -36%; width: 150%; } }
 .boxSvg { width: 100%; height: auto; overflow: visible; translate: 0 calc(var(--on) * -4px); transition: translate 1000ms var(--spring), opacity 700ms var(--ease); }
 .lid { translate: 0 calc(var(--on) * -30px); rotate: calc(var(--on) * -1.5deg); transform-origin: 30px 120px; transform-box: view-box; transition: translate 850ms var(--spring), rotate 850ms var(--spring); }
 .boxLight { opacity: calc(var(--on) * 1); transition: opacity 700ms var(--ease-clear) 80ms; }

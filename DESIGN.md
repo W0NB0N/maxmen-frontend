@@ -208,12 +208,7 @@ content visible.
   Remove `components/dev/FontSwitch` and the unused families once one is chosen.
 - **Hero:** one centred line on the photo, a small brand line bottom left, nothing else; fits the
   first screen. Booking is the glass bar, which now rises shortly after load (no hero button).
-- **Arches** (`atmosphere/Arch`): every Bone/night hand-over (strip → 2 a.m., 2 a.m. → programs,
-  bento → connected care, connected care → how it works). A dome (night heart, teal, peach ring,
-  cream) rises from the foot of a sticky stage and fills it; the band is 1.7 screens so the dome
-  never meets a stage edge. `to="light"` mirrors it. The strip's line holds sticky while the arch
-  passes over it. The dome's heart carries `data-surface`, so nav and bar switch tone with it
-  (`surface.ts`: the nearest marker wins; `data-surface="light"` is now honoured).
+- **Arches** (superseded on 10 Dec, see below).
 - **2 a.m. answer:** "It's not just you." settles large and centred, then rises and shrinks while
   the figure clears in under it: 27.3% counting with 100 dots (mint: 22.9% in 2019-21, amber: the rise
   to 27.3% in 2023-24). Source small, bottom right.
@@ -231,3 +226,29 @@ content visible.
   by an expert."
 - **Removed:** ConnectedCare's standing hint (the panel appears only with a selection) and the
   Next.js dev badge (`devIndicators: false`).
+
+## 10 Dec 2026 · Curtain arches, second figure, fixed nav
+- **Curtain transitions** (`motion/Curtains` + `atmosphere/ArchEdge`): at each Bone/night hand-over
+  (strip → 2 a.m., 2 a.m. → programs, bento → connected care, connected care → how it works) the
+  incoming section, marked `data-curtain`, slides up over the one before it. The outgoing section
+  holds still (translated down by exactly the distance scrolled, for one screen), so the page gets no
+  longer. The incoming section carries an `ArchEdge` above its top: a wide, shallow dome of its own
+  colour ringed by an ember band that fades out. Curtain sections sit at `z-index: 2` in CSS (a GSAP
+  pin rewrites inline styles); a pinned section is resolved through its pin-spacer; at rest the held
+  section has no transform at all (it would capture fixed or pinned children). Off under reduced
+  motion: the sections follow one another and the arch just overlaps the bottom of the one before.
+- **Icon strip:** one screen tall, the line centred in it. Icons: search, a chain link ("what's
+  really holding men back") and rising bars with a trend arrow ("a way forward").
+- **2 a.m. figures:** two side by side from 900 px; on phones the second replaces the first as you
+  scroll. (1) 27.3% of men 15 to 49 overweight or obese, NFHS-6, with 100 dots. (2) 15.8% of men in a
+  South Indian community study had erectile dysfunction (about 1 in 6): six figures with one lit,
+  and bars for the two age groups the paper reports (8.6% at 26 to 30, 27.6% at 51 to 60). Source:
+  Rao, Darshan & Tandon, Indian J Psychiatry 2015;57(2):150-7. It is one community study, and the
+  copy says so; don't present it as a national figure.
+- **Plain box tile:** the box is larger and cropped by the tile's bottom-right corner.
+- **Lifeline snap:** gentler: 0.85 to 1.35 s, eased in and out, after 150 ms of stillness.
+- **Nav:** always in view (no hide on scroll down).
+- **Scrollbar:** the page uses the drawer's thin scrollbar (ink at 24%, no track).
+- **Connected care:** an undrawn connector hid its round cap only once it started drawing, which
+  left a stray dot by the plan card; undrawn paths are now hidden.
+

@@ -3,12 +3,10 @@
   position: relative;
   isolation: isolate;
   background: var(--surface-page);
-  padding-top: 0;
+  padding-top: clamp(72px, 9vw, 128px);
   padding-bottom: clamp(96px, 11vw, 160px);
 }
 
-/* Night lifting into morning: the arch opens a Bone dome out of the 2 a.m. scene. */
-.arch { margin-bottom: clamp(8px, 2vw, 32px); }
 /* The light field settles back to flat Bone, so the next section starts on the same ground. */
 .settle {
   position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 20vh, 220px); pointer-events: none; z-index: 0;
