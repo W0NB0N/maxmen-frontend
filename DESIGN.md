@@ -309,3 +309,15 @@ content visible.
   the warm photographs; the accent line is Peach (sexual health) or Lume (weight loss). What each
   program helps with is shown as glass pills (`concerns` in `programs.cards`); the body keeps one
   sentence. The arrow chip is Bone, turning Lume on hover.
+
+## 11 Dec 2026 · Bar as the only CTA at the end, glass program panels, docked bar
+- **How it works and the closing panel carry no button now:** the booking bar stays up through
+  both (it shows whenever no other booking button is on screen) and sits just under the lifeline's
+  last step. The closing panel keeps the line, the sub and the reassurance ticks.
+- **Program panels** use the booking bar's clear glass as it sits over photos (blur 26px,
+  saturate 1.8, a faint Night tint, hairline light edge), Bone type with a soft shadow, glass pills.
+- **Docked bar:** the footer's disclaimer is the anchor (`[data-bar-dock]`). When it comes up to the
+  bar, the bar stops 22px above its rule, in the free space under the Care and Help columns, and
+  scrolls up with the footer (`--dock`, a transform, so it never fights the show / hide
+  translate). The footer's own size and layout are unchanged. From 900 px only: on phones
+  the columns fill the width, and the bar's own place below "Back to top" is already clear.

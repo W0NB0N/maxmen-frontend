@@ -60,6 +60,32 @@ export function MobileBookBar() {
     window.addEventListener("scroll", schedule, { passive: true });
     return () => { io.disconnect(); window.clearTimeout(t); window.removeEventListener("scroll", schedule); cancelAnimationFrame(raf); };
   }, []);
+  // Dock: once the footer's disclaimer comes up to the bar, the bar stops a little above it, in the
+  // free space under the link columns, and scrolls up with the footer, so it never covers the legal
+  // text. The footer's own layout is untouched.
+  useEffect(() => {
+    let raf = 0;
+    const place = () => {
+      raf = 0;
+      const el = bar.current;
+      const dock = document.querySelector<HTMLElement>("[data-bar-dock]");
+      if (!el) return;
+      let y = 0;
+      // Only in the wide footer (from 900 px), where the space under the link columns is free; on
+      // phones the columns fill the width, and the bar's own place below "Back to top" is clear.
+      if (dock && window.innerWidth >= 900) {
+        const top = dock.getBoundingClientRect().top - 22; // the bar's bottom, just above the rule
+        const natural = window.innerHeight - parseFloat(getComputedStyle(el).bottom || "12");
+        y = Math.min(0, top - natural);
+      }
+      el.style.setProperty("--dock", `${Math.round(y)}px`);
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(place); };
+    place();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); cancelAnimationFrame(raf); };
+  }, []);
   const visible = shown && !isOpen && !atEnd;
   return (
     <div ref={bar} className={styles.bar} data-dark={dark || undefined} data-visible={visible || undefined} aria-hidden={!visible} inert={!visible ? true : undefined}>

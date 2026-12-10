@@ -1,13 +1,11 @@
 "use client";
 // Closing · golden hour. A large rounded panel on the dawn light field: Lume, peach and sage drifting
 // toward the pointer, a low sun that rises behind the line as the panel scrolls into view, a band of
-// morning mist across the horizon, and grain. The line clears in, then the one booking button with its
-// price and the reassurance list. Reduced motion: the sun is already up, nothing moves.
+// morning mist across the horizon, and grain. The line clears in, then the reassurance list; the booking
+// bar at the foot of the screen is the button here. Reduced motion: the sun is already up, nothing moves.
 import { useEffect, useRef } from "react";
 import { closing, site } from "@/content/site";
 import { Field } from "@/components/atmosphere/Field";
-import { BookButton } from "@/components/booking/BookButton";
-import { PriceTag } from "@/components/ui/PriceTag";
 import { gsap } from "@/lib/gsap";
 import styles from "./Closing.module.css";
 
@@ -45,10 +43,6 @@ export function Closing() {
             <span data-line style={{ "--l": 1 } as React.CSSProperties}>{words.slice(cut).join(" ")} <em>{closing.title.em}</em></span>
           </h2>
           <p className={styles.sub} data-reveal style={{ "--i": 2 } as React.CSSProperties}>{closing.sub}</p>
-          <div className={styles.cta} data-reveal style={{ "--i": 3 } as React.CSSProperties}>
-            <BookButton size="lg">{site.cta.label}</BookButton>
-            <PriceTag />
-          </div>
           <ul className={styles.reassure} role="list" data-reveal="soft" style={{ "--i": 4 } as React.CSSProperties}>
             {site.cta.reassurance.map((r) => <li key={r}><Tick />{r}</li>)}
           </ul>

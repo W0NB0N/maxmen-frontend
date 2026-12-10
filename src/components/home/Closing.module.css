@@ -42,9 +42,8 @@
 }
 .title em { color: var(--teal); }
 .sub { max-width: 40ch; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-muted); }
-.cta { margin-top: var(--space-3); display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; }
 .reassure {
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
   display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
   font-size: 14px; color: var(--ink-muted);
 }

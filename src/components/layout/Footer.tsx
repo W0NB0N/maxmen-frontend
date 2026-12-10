@@ -85,7 +85,9 @@ export function Footer() {
           </div>
         </nav>
 
-        <p className={styles.disclaimer}>{footer.disclaimer}</p>
+        {/* The booking bar docks in the free space just above the disclaimer as the footer
+            scrolls up (MobileBookBar); the footer keeps its own layout. */}
+        <p className={styles.disclaimer} data-bar-dock>{footer.disclaimer}</p>
 
         <div className={styles.bottom}>
           <Link href="/" className={styles.home} aria-label={fx.home}>

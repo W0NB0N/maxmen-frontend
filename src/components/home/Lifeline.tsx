@@ -15,10 +15,7 @@
 // One clock: ScrollTrigger + GSAP ticker only. Hidden states are gated on html.motion in CSS.
 import { useRef, useState } from "react";
 import { lifeline } from "@/content/lifeline";
-import { site } from "@/content/site";
 import { Field } from "@/components/atmosphere/Field";
-import { BookButton } from "@/components/booking/BookButton";
-import { CtaRow } from "@/components/ui/PriceTag";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { getLenis } from "@/lib/scroll";
 import { ArchEdge } from "@/components/atmosphere/ArchEdge";
@@ -120,7 +117,6 @@ export function Lifeline() {
             <div className={styles.endCopy}>
               <h3 className={styles.endTitle}>{lifeline.end.title}</h3>
               <p className={styles.endText}>{lifeline.end.text}</p>
-              <CtaRow className={styles.cta}><BookButton magnetic>{site.cta.label}</BookButton></CtaRow>
             </div>
           </div>
         </div>

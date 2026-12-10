@@ -21,6 +21,9 @@
   padding: var(--pad);
   isolation: isolate;
   translate: -50% 0;
+  /* Docking above the footer's disclaimer (set from MobileBookBar): a transform, so it never
+     fights the translate used by the show / hide choreography. */
+  transform: translateY(var(--dock, 0px));
   /* No opacity on the bar itself: it would cut the glass off from the page it blurs. Children fade. */
   visibility: hidden;
   pointer-events: none;
