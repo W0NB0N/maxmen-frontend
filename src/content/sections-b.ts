@@ -15,9 +15,3 @@ export const pocketScreen = {
     { glyph: "leaf", title: "Bigger meal at lunch", badge: "Updated", text: "Your nutritionist moved it for your late-meeting weeks." },
   ],
 } as const;
-
-export const bookingChoices = {
-  "sexual-health": "doctor",
-  "weight-loss": "leaf",
-  unsure: "chat",
-} as const;

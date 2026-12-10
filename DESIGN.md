@@ -321,3 +321,23 @@ content visible.
   scrolls up with the footer (`--dock`, a transform, so it never fights the show / hide
   translate). The footer's own size and layout are unchanged. From 900 px only: on phones
   the columns fill the width, and the bar's own place below "Back to top" is already clear.
+
+## 11 Dec 2026 (later) · Onboarding as a conversation
+- **The booking overlay is now the full onboarding flow**, wired to the real API
+  (`backend/FRONTEND_API.md`): mobile → WhatsApp code → concern category → name (fat loss only,
+  optional, with Skip) → the three consents (labels verbatim from `/intake/config`, never pre-ticked)
+  → ₹69 consultation (Razorpay Checkout; price from the API) → call now / pick a time → phone /
+  video → booked. A returning visitor resumes where `/me`'s `next_action` says.
+- **It reads like a chat.** A greeting in warm brown, a short note, the question in the display face,
+  then the control. Each answer stays as a dawn-tinted bubble on the right (with "Change" where the
+  answer can still be changed), and the next question clears in underneath while the transcript
+  scrolls up. Answered questions fade under the header.
+- **Materials are the site's:** the Bone panel with the Lume and dawn orbs and grain, soft white
+  panes for fields, pills, consents and chips, Ember only for the one forward action, teal for focus.
+  The category cards are the drawer's photo cards (label bottom left, glass arrow chip); their labels
+  come from the API.
+- **Details:** the code is one real input (`one-time-code`, paste works) under six cells and submits
+  itself at six digits; resend and expiry count down. Times are grouped Morning / Afternoon /
+  Evening / Night in IST. While Razorpay's window is open the dialog steps out of modal mode (a
+  modal dialog would sit above it and make it inert), then returns. After paying, the flow polls
+  `/me` if the verify call can't confirm yet.
