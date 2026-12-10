@@ -29,8 +29,9 @@
 
 /* ------------------------------------------------------------------- card */
 .card {
-  --panel: linear-gradient(155deg, color-mix(in oklab, #F6E5D1 34%, transparent), color-mix(in oklab, #F6E5D1 14%, transparent));
-  --accent: var(--sun-deep, #9A5F27);
+  /* Deep frosted Petrol, so light type reads over any part of the warm photographs. */
+  --panel: linear-gradient(155deg, rgba(16, 44, 46, 0.66), rgba(8, 28, 31, 0.8));
+  --accent: #F6B486;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -44,8 +45,7 @@
   transition: box-shadow 900ms var(--ease-clear);
 }
 .card[data-tint="cool"] {
-  --panel: linear-gradient(155deg, color-mix(in oklab, #DDF5EC 34%, transparent), color-mix(in oklab, #DDF5EC 14%, transparent));
-  --accent: var(--teal);
+  --accent: var(--lume);
 }
 @media (min-width: 1200px) { .card { aspect-ratio: 4 / 4.7; padding: 16px; } }
 @media (max-width: 767px) { .card { aspect-ratio: 4 / 5.6; padding: 10px; } }
@@ -71,13 +71,13 @@
   gap: 6px;
   padding: 24px 24px 18px;
   border-radius: 20px;
-  color: var(--ink);
+  color: var(--bone);
   background: var(--panel);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 1px 0 0 rgba(255, 255, 255, 0.2),
-    0 2px 6px rgba(10, 31, 34, 0.1), 0 24px 50px -22px rgba(10, 31, 34, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid rgba(245, 247, 245, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px rgba(10, 31, 34, 0.14), 0 24px 50px -22px rgba(10, 31, 34, 0.6);
   transition: translate 900ms var(--ease-clear), background-color 900ms var(--ease-clear), box-shadow 900ms var(--ease-clear);
 }
 .panel::after {
@@ -96,18 +96,26 @@
   font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em;
   color: var(--accent);
 }
-.text { max-width: 44ch; margin-top: 4px; font-size: 15.5px; line-height: 1.5; color: #33484A; }
+.text { max-width: 44ch; margin-top: 2px; font-size: 15.5px; line-height: 1.5; color: rgba(245, 247, 245, 0.78); }
+
+/* What the program helps with: quiet glass pills. */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pills li {
+  padding: 7px 13px; border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; color: var(--bone);
+  background: rgba(245, 247, 245, 0.1); box-shadow: inset 0 0 0 1px rgba(245, 247, 245, 0.2);
+}
 
 .foot {
   margin-top: 12px; padding-top: 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  border-top: 1px solid rgba(14, 42, 45, 0.12);
+  border-top: 1px solid rgba(245, 247, 245, 0.14);
 }
 .cta { font-size: 15px; font-weight: 560; letter-spacing: -0.01em; transition: translate 500ms var(--ease-clear); }
 .chip {
   position: relative; flex: none; display: grid; place-items: center; overflow: hidden;
   width: 44px; height: 44px; border-radius: 50%;
-  background: var(--ink); color: var(--bone);
+  background: var(--bone); color: var(--ink);
   transition: background-color 420ms var(--ease-clear), color 420ms var(--ease-clear), scale 520ms var(--ease-clear);
 }
 .chip svg {
@@ -127,18 +135,18 @@
    rises and clears a little, the chip shifts colour and its arrow turns up and right. */
 @media (hover: hover) {
   .card:hover { box-shadow: var(--shadow-lift); }
-  .card:hover .panel { translate: 0 -6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 34px 60px -28px rgba(10, 31, 34, 0.6); }
+  .card:hover .panel { translate: 0 -6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 34px 60px -28px rgba(10, 31, 34, 0.65); }
   .card:hover .cta { translate: 2px 0; }
-  .card:hover .chip { background: color-mix(in oklab, var(--ink) 80%, var(--teal)); }
+  .card:hover .chip { background: var(--lume); }
   .card:hover .chip svg { rotate: -45deg; }
 }
 .card:has(.hit:focus-visible) { --fog-o: 0.25; }
 .card:has(.hit:focus-visible) .panel { translate: 0 -6px; }
-.card:has(.hit:focus-visible) .chip { background: color-mix(in oklab, var(--ink) 80%, var(--teal)); }
+.card:has(.hit:focus-visible) .chip { background: var(--lume); }
 .card:has(.hit:focus-visible) .chip svg { rotate: -45deg; }
 .card:has(.hit:active) .panel { scale: 0.99; }
 @media (hover: none) {
-  .card:has(.hit:active) .chip { background: color-mix(in oklab, var(--ink) 80%, var(--teal)); }
+  .card:has(.hit:active) .chip { background: var(--lume); }
   .card:has(.hit:active) .chip svg { rotate: -45deg; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -149,6 +157,7 @@
 @media (max-width: 767px) {
   .panel { padding: 20px 20px 14px; border-radius: 18px; }
   .text { font-size: 15px; }
+  .pills li { font-size: 13px; padding: 6px 11px; }
 }
 
 /* ------------------------------------------------------------------- not sure? */

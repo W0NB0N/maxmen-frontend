@@ -11,7 +11,8 @@ const Arrow = () => (
 );
 
 /**
- * A program card: a photograph in mist with a frosted panel. The card holds exactly one <button>,
+ * A program card: a photograph in mist with a deep frosted panel (light type, the concerns it
+ * helps with as pills). The card holds exactly one <button>,
  * laid over the whole card and named by the program heading, so the entire card opens the booking
  * flow with the program chosen while the markup stays valid (no block content inside a button).
  */
@@ -43,6 +44,9 @@ export function ProgramCard({ card, index, tint }: { card: Card; index: number; 
       <div className={styles.panel}>
         <h3 id={`${id}-name`} className={styles.name}>{card.name}</h3>
         <p id={`${id}-line`} className={styles.line}>{card.line}</p>
+        <ul id={`${id}-for`} className={styles.pills} role="list" aria-label="Helps with">
+          {card.concerns.map((c) => <li key={c}>{c}</li>)}
+        </ul>
         <p id={`${id}-body`} className={styles.text}>{card.body}</p>
         <span className={styles.foot} aria-hidden="true">
           <span className={styles.cta}>{card.cta}</span>
@@ -57,7 +61,7 @@ export function ProgramCard({ card, index, tint }: { card: Card; index: number; 
         onClick={() => openBooking(card.program)}
         aria-haspopup="dialog"
         aria-labelledby={`${id}-name`}
-        aria-describedby={`${id}-line ${id}-body`}
+        aria-describedby={`${id}-line ${id}-for ${id}-body`}
       />
     </article>
   );

@@ -300,3 +300,12 @@ content visible.
 - **CTA hover, everywhere:** a subtle shift of the button's own colour, and the chip's arrow turns
   to point up and right (−45°). Same on program cards and the booking sheet's choices. Replaces the
   flood and the travelling twin arrow.
+
+## 10 Dec 2026 (night) · Seamless arch end, readable program cards
+- **Arch seam:** the grain on `ArchEdge` is masked to the colour bands (over the clear centre it
+  lightened the section beneath and left a line where the overlay ends), and the ellipse is 88%
+  wide so no band ever meets the overlay's bottom edge.
+- **Program cards:** the panel is deep frosted Petrol with Bone type, so it reads over any part of
+  the warm photographs; the accent line is Peach (sexual health) or Lume (weight loss). What each
+  program helps with is shown as glass pills (`concerns` in `programs.cards`); the body keeps one
+  sentence. The arrow chip is Bone, turning Lume on hover.

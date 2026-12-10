@@ -2,6 +2,9 @@
    80% wide and one screen tall sitting on the overlay's floor; inside it (0 to 57%) is clear, then
    the bands step out to the previous ground (97%). The lead-in fades in through a mask so there
    is no seam. Curtains scales it from 1 to 0 about the section's top as the section rises. */
+/* The ellipse is 88% wide so that, on the overlay's bottom edge, even the far corners (50% / 88%
+   = 57% of the radius) are inside the clear centre: no band ever meets that edge, so it leaves
+   no seam as the dome rises. */
 .edge {
   /* Fixed colours: a night section redefines the surface tokens, so Bone is named outright. */
   --c: var(--night);
@@ -15,15 +18,18 @@
   mask-image: linear-gradient(180deg, transparent 0, #000 var(--arch-h));
 }
 :global(html.curtains) .edge { display: block; }
-.edge::after { /* fine grain over the bands */
+.edge::after { /* fine grain over the bands only: over the clear centre it would lighten the
+                  section beneath and leave a seam where the overlay ends */
   content: ""; position: absolute; inset: 0; opacity: 0.08; mix-blend-mode: overlay;
+  -webkit-mask-image: radial-gradient(88% 100svh at 50% 100%, transparent 58%, #000 64%);
+  mask-image: radial-gradient(88% 100svh at 50% 100%, transparent 58%, #000 64%);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Bone → night (dusk): the night shows through the dome; outward it warms to ember and peach and
    settles into Bone. */
 .edge[data-to="dark"] {
-  background: radial-gradient(80% 100svh at 50% 100%,
+  background: radial-gradient(88% 100svh at 50% 100%,
     rgb(10 36 40 / 0) 0%, rgb(10 36 40 / 0) 57%, var(--c) 62%, #1C2A27 66%, #46271A 70%, #8A3B1D 74%,
     #CB5A2A 78%, #EE8547 82%, #F6B486 86%, #FAD8C0 89.5%, #FBEEE4 93%, var(--from) 97%);
 }
@@ -32,7 +38,7 @@
 .edge[data-to="light"] {
   --c: var(--bone);
   --from: var(--night);
-  background: radial-gradient(80% 100svh at 50% 100%,
+  background: radial-gradient(88% 100svh at 50% 100%,
     rgb(245 247 245 / 0) 0%, rgb(245 247 245 / 0) 57%, var(--c) 62%, #FBEEE4 66%, #F8CFAE 70%, #F29A5E 74%,
     #D86330 78%, #9A3F1E 82%, #4E2618 86%, #1E2524 89.5%, #0F2528 93%, var(--from) 97%);
 }
