@@ -16,11 +16,13 @@ Node 20+. TypeScript is pinned to 5.x (TypeScript 7 does not yet expose the API 
 
 ### Backend API
 
-The booking flow talks to the MaxMen API (`backend/FRONTEND_API.md`). Copy `.env.example` to
-`.env.local` and set `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`). The API only answers
-origins in its `CORS_ORIGINS`: in dev that is `http://localhost:3000`, so run the site on port 3000
-or ask for your port to be added. WhatsApp codes reach only numbers on Meta's test list until go-live;
-payments are Razorpay test mode.
+The booking flow talks to the MaxMen API (`backend/FRONTEND_API.md`), by default the live one at
+`https://api.maxmen.in` (set `NEXT_PUBLIC_API_URL` in `.env.local` for another, e.g. a local
+backend on `http://localhost:8000`). The API's CORS list has only `maxmen.in` and `www.maxmen.in`,
+so `npm run dev` proxies the calls through the dev server (`/mm-api`, in `next.config.ts`); the
+production build calls the API directly. A preview deploy on another domain needs its origin added
+to the API's `CORS_ORIGINS`. Until go-live, WhatsApp codes reach only numbers on Meta's test list
+and payments are Razorpay test mode.
 
 ## Deploy
 

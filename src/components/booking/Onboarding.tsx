@@ -7,7 +7,7 @@
 // (`next_action`), so nothing about the customer's state is tracked here beyond this session.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
-  api, ApiError, clearTokens, getTokens, istDay, istTime, prettyPhone, rupees, setTokens,
+  api, ApiError, asksName, clearTokens, getTokens, istDay, istTime, prettyPhone, rupees, setTokens,
   type CheckoutOrder, type Consultation, type ConsultOptions, type IntakeConfig, type Me, type Option,
 } from "@/lib/api";
 import { loadRazorpay, type RazorpayResponse } from "@/lib/razorpay";
@@ -80,7 +80,7 @@ export function Onboarding({ open, onClose, setModal, onProgress }: {
   const started = useRef(false);
 
   /* ---- Moving through the conversation ---------------------------------------------------- */
-  const askName = !!category && !!config?.ask_name_for_categories.includes(category.key);
+  const askName = !!category && asksName(config, category.key);
 
   /** Record the current question with its answer, then ask the next one. */
   const answer = useCallback((a: string, next: Step, nextNote: { eyebrow?: string; note?: string } = {}) => {
@@ -198,7 +198,7 @@ export function Onboarding({ open, onClose, setModal, onProgress }: {
 
   const pickCategory = (o: Option) => {
     setCategory(o);
-    const nameFirst = !!config?.ask_name_for_categories.includes(o.key);
+    const nameFirst = asksName(config, o.key);
     answer(o.label, nameFirst ? "name" : "consents", {
       note: nameFirst ? "Good choice. A plan that fits your routine starts with a short call." : "Thank you. Everything you share stays private.",
     });
@@ -217,9 +217,8 @@ export function Onboarding({ open, onClose, setModal, onProgress }: {
       const m = await api<Me>("POST", "/intake", {
         concern_category: category.key,
         ...(askName && name ? { name } : {}),
-        consent_health_data: true,
-        consent_whatsapp: true,
-        consent_adult: true,
+        // Every consent the form showed (and the visitor ticked), keyed as the config names them.
+        ...Object.fromEntries(config.consents.map((c) => [c.key, true])),
         policy_version: config.consent_policy_version,
       });
       setMe(m);

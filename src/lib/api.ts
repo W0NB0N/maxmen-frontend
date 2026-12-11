@@ -3,7 +3,10 @@
 // one shared refresh on `token_expired`, and every error as an ApiError carrying the API's
 // stable `code`, a message that is safe to show, and the `field` at fault.
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://api.maxmen.in").replace(/\/$/, "");
+// The API only answers browsers on its CORS list (maxmen.in, www.maxmen.in). In development the
+// site runs on localhost, so calls go through the dev server's same-origin proxy (next.config.ts).
+export const API_BASE = process.env.NODE_ENV === "development" ? "/mm-api" : API_URL;
 const KEY = "mm.auth";
 
 type Tokens = { access_token: string; refresh_token: string };
@@ -133,8 +136,14 @@ export type IntakeConfig = {
   consents: (Option & { required: boolean })[];
   consent_policy_version: string;
   name_max_chars: number;
-  ask_name_for_categories: string[];
+  /** Short-intake backends only (FRONTEND_API.md, 11 Dec 2026); older ones leave it out. */
+  ask_name_for_categories?: string[];
 };
+
+/** Categories that get the optional name question. Older backends don't send the list: the
+ *  documented rule then applies (fat loss only). */
+export const asksName = (config: IntakeConfig | null, category: string) =>
+  (config?.ask_name_for_categories ?? ["fat_loss"]).includes(category);
 
 export type ConsultOptions = {
   instant_available: boolean;
