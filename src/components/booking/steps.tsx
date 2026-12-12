@@ -51,13 +51,15 @@ export function PhoneField({ initial, busy, error, wait, onSubmit }: {
 }) {
   const [v, setV] = useState(initial);
   const [touched, setTouched] = useState(false);
+  // Terms: ticked once already if they come back to change the number.
+  const [terms, setTerms] = useState(!!initial);
   const errId = useId();
   const valid = isMobile(v);
   const shownError = error ?? (touched && v && !valid ? "Enter a 10-digit Indian mobile number." : undefined);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (valid && !wait) onSubmit(v);
+    if (valid && terms && !wait) onSubmit(v);
   };
   return (
     <form className={s.answer} onSubmit={submit} noValidate>
@@ -78,10 +80,16 @@ export function PhoneField({ initial, busy, error, wait, onSubmit }: {
           onChange={(e) => setV(e.target.value)}
           onBlur={() => setTouched(true)}
         />
-        <Send busy={busy} disabled={!valid || wait > 0} label="Send code" />
+        <Send busy={busy} disabled={!valid || !terms || wait > 0} label="Send code" />
       </div>
       {shownError && <FieldError id={errId}>{shownError}</FieldError>}
       {wait > 0 && !shownError && <p className={s.meta}>You can request a code in {wait}s.</p>}
+      <label className={s.terms} data-on={terms ? "" : undefined}>
+        <input type="checkbox" className={s.box} checked={terms} onChange={(e) => setTerms(e.target.checked)} />
+        <span className={s.termsTick} aria-hidden="true"><Icon name="check" /></span>
+        {/* The terms page is added later; it opens in a new tab so the flow isn't lost. */}
+        <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+      </label>
     </form>
   );
 }

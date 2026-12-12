@@ -40,9 +40,10 @@ export const GLYPHS = {
     s: <path d="M20.5 11.5c0 4.4-3.8 8-8.5 8-1.2 0-2.4-.2-3.4-.6L3.5 20l1.4-4A7.6 7.6 0 0 1 3.5 11.5C3.5 7.1 7.3 3.5 12 3.5s8.5 3.6 8.5 8Z" />,
     c: <path d="m8.6 11.6 2.3 2.3 4.4-4.4" strokeWidth="1.9" />,
   },
+  // A doctor: white-coat lapels and a stethoscope cut out of the shoulders.
   doctor: {
-    s: <><circle cx="12" cy="7" r="4.2" /><path d="M4 21.2c.6-4.5 3.7-7.1 8-7.1s7.4 2.6 8 7.1Z" /></>,
-    c: <path d="M9.4 14.6v2.6a2.6 2.6 0 0 0 5.2 0v-2.6" />,
+    s: <><circle cx="12" cy="6.6" r="4" /><path d="M3.8 21.4c.6-4.7 3.8-7.5 8.2-7.5s7.6 2.8 8.2 7.5Z" /></>,
+    c: <><path d="M10 14.2 12 17l2-2.8" /><path d="M8.3 14.9v2.6a1.8 1.8 0 0 0 3.6 0" /><path d="M15.6 18.3h.01" strokeWidth="2.6" /></>,
   },
   video: {
     s: <><rect x="2.5" y="6" width="13.5" height="12" rx="3" /><path d="M17.2 10.1 21.5 7.6v8.8l-4.3-2.5Z" /></>,

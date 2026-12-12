@@ -76,7 +76,6 @@ export const programs = {
       // What it helps with, shown as pills.
       concerns: ["Erectile dysfunction", "Early ejaculation", "Low desire", "Performance anxiety"],
       body: "A doctor and a therapist work on it together, in private.",
-      cta: "Start here",
       image: { src: "/photos/programs/hand-rings.webp", width: 1122, height: 1402, position: "50% 42%", alt: "A woman's hand, wearing two gold rings, resting on a man's shoulder in warm light." },
     },
     {
@@ -85,8 +84,8 @@ export const programs = {
       line: "Built for the life you already have.",
       concerns: ["Belly fat", "Stubborn weight", "Low energy"],
       body: "Planned around Indian food, your work hours and the way you actually live.",
-      cta: "Start here",
-      image: { src: "/photos/programs/man-joy.webp", width: 1536, height: 1024, position: "42% 30%", alt: "A man laughing with his head tilted back, fist to his chest." },
+      // zoom < 1 pulls the photo back inside the card; the plain studio wall (bg) fills around it.
+      image: { src: "/photos/programs/man-joy.webp", width: 1536, height: 1024, position: "42% 30%", alt: "A man laughing with his head tilted back, fist to his chest.", zoom: 0.8, bg: "linear-gradient(90deg, #8E5129 0%, #9B5A2E 50%, #A5612F 100%)" },
     },
   ],
   unsure: "Not sure which one fits? That's normal. Book a private consultation and your doctor will point you the right way.",

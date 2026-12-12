@@ -359,11 +359,11 @@ export function ConnectedCare() {
             <p className="cc-note" id="cc-note" aria-live="polite" hidden />
             <p className="cc-fine">These links show what can happen, not what will. Everyone is different, and a highlighted area is not a diagnosis.</p>
             <div className="cc-book">
-              <Btn variant="primary" block aria-haspopup="dialog"
+              <Btn variant="primary" block aria-haspopup="dialog" priced short={site.cta.short}
                 onClick={() => openBooking(svRef.current ? SV[svRef.current].program : undefined)}>
                 {site.cta.label}
               </Btn>
-              <PriceTag tone="light" className="cc-price" />
+              <PriceTag tone="light" className="cc-price" desktopOnly />
             </div>
           </div>
         </div>

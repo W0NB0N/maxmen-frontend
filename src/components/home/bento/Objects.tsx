@@ -216,28 +216,51 @@ export function Chat() {
 }
 
 /* ---- 6 · Video or audio: a real two-way switch (the one interactive control here) ---------- */
+/** A placeholder person: frosted glass disc with a soft silhouette (no real face). */
+function GlassUser({ className }: { className?: string }) {
+  return (
+    <span className={`${s.gUser} ${className ?? ""}`}>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="9.2" r="4" /><path d="M4.6 21.4c.8-4.2 3.8-6.6 7.4-6.6s6.6 2.4 7.4 6.6Z" /></svg>
+    </span>
+  );
+}
+
+const MicIcon = () => <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" /><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0M12 18v3" /></svg>;
+const CamIcon = () => <svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="3" /><path d="m15.5 10.5 5-3v9l-5-3" /></svg>;
+const SpeakerIcon = () => <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>;
+const EndIcon = () => <svg viewBox="0 0 24 24"><path d="M3.5 13.5c4.7-4.2 12.3-4.2 17 0l-1.8 2.3a1 1 0 0 1-1.3.2l-2.2-1.4a1 1 0 0 1-.4-1v-1.5a11 11 0 0 0-5.6 0v1.5a1 1 0 0 1-.4 1L6.6 16a1 1 0 0 1-1.3-.2z" /></svg>;
+
 export function CallMode() {
   const [mode, setMode] = useState<"Video" | "Audio">("Video");
   return (
     <div className={s.mode}>
-      {/* A small call window, tilted on a frosted plane like the phone tile. Video: your doctor on
-          screen. Audio: the picture blurs away to a small portrait with rings of sound and a
-          waveform, and the camera button is struck through. */}
+      {/* Video: a call on a laptop. Audio: a call on a phone, rings of sound and a waveform. The
+          people are frosted glass placeholders, never a real face. The switch swaps the devices. */}
       <span className={s.modeArt} aria-hidden="true" data-mode={mode}>
         <span className={s.modePlane} />
-        <span className={s.win}>
-          <Image src="/photos/portrait-45.jpg" alt="" width={1024} height={1536} sizes="200px" className={s.winFeed} />
-          <span className={s.winShade} />
-          <span className={s.winTag}><i />{mode === "Video" ? "Video" : "Voice"}</span>
-          <span className={s.voice}>
-            <span className={s.rings}><i /><i /></span>
-            <Image src="/photos/portrait-45.jpg" alt="" width={1024} height={1536} sizes="64px" className={s.voiceFace} />
+        <span className={s.laptop}>
+          <span className={s.lapLid}>
+            <span className={s.lapScreen}>
+              <span className={s.screenGlow} />
+              <span className={s.winTag}><i />Video</span>
+              <GlassUser className={s.lapUser} />
+              <span className={s.selfView}><GlassUser className={s.selfUser} /></span>
+              <span className={s.winBar}><i><MicIcon /></i><i><CamIcon /></i><i className={s.winEnd}><EndIcon /></i></span>
+            </span>
           </span>
-          <span className={s.wave}>{[4, 8, 13, 7, 11, 5, 9].map((h, i) => <i key={i} style={{ "--h": h, "--k": i } as React.CSSProperties} />)}</span>
-          <span className={s.winBar}>
-            <i><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" /><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0M12 18v3" /></svg></i>
-            <i><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="3" /><path d="m15.5 10.5 5-3v9l-5-3" /><path className={s.slash} d="M3.5 4 20.5 21" /></svg></i>
-            <i className={s.winEnd}><svg viewBox="0 0 24 24"><path d="M3.5 13.5c4.7-4.2 12.3-4.2 17 0l-1.8 2.3a1 1 0 0 1-1.3.2l-2.2-1.4a1 1 0 0 1-.4-1v-1.5a11 11 0 0 0-5.6 0v1.5a1 1 0 0 1-.4 1L6.6 16a1 1 0 0 1-1.3-.2z" /></svg></i>
+          <span className={s.lapBase} />
+        </span>
+        <span className={s.handset}>
+          <span className={s.hsScreen}>
+            <span className={s.screenGlow} />
+            <span className={s.hsIsland} />
+            <span className={s.winTag}><i />Audio</span>
+            <span className={s.voice}>
+              <span className={s.rings}><i /><i /></span>
+              <GlassUser className={s.voiceUser} />
+            </span>
+            <span className={s.wave}>{[4, 8, 13, 7, 11, 5, 9].map((h, i) => <i key={i} style={{ "--h": h, "--k": i } as React.CSSProperties} />)}</span>
+            <span className={s.winBar}><i><MicIcon /></i><i><SpeakerIcon /></i><i className={s.winEnd}><EndIcon /></i></span>
           </span>
         </span>
       </span>

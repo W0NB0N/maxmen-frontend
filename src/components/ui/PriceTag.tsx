@@ -2,10 +2,10 @@ import { site } from "@/content/site";
 import styles from "./PriceTag.module.css";
 
 /** The introductory price, shown beside booking buttons: struck regular price, offer price, note. */
-export function PriceTag({ tone = "ink", className }: { tone?: "ink" | "light"; className?: string }) {
+export function PriceTag({ tone = "ink", className, desktopOnly }: { tone?: "ink" | "light"; className?: string; desktopOnly?: boolean }) {
   const { was, now, note } = site.offer;
   return (
-    <span className={[styles.tag, tone === "light" && styles.light, className].filter(Boolean).join(" ")}>
+    <span className={[styles.tag, tone === "light" && styles.light, desktopOnly && styles.desktopOnly, className].filter(Boolean).join(" ")}>
       <span className={styles.nums}>
         <s aria-label={`Regular price ${was}`}>{was}</s>
         <b aria-label={`now ${now}`}>{now}</b>

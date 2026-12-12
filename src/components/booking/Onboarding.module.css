@@ -246,6 +246,23 @@
 .tick svg { width: 15px; height: 15px; stroke-width: 2.4; opacity: 0; scale: 0.6; transition: opacity 250ms var(--ease), scale 400ms var(--ease-clear); }
 .consent[data-on] .tick { background: var(--teal); border-color: var(--teal); }
 .consent[data-on] .tick svg { opacity: 1; scale: 1; }
+/* Terms under the phone field: one small tick and a line of small print. */
+.terms {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 12px; cursor: pointer;
+  font-size: 12.5px; line-height: 18px; color: var(--ink-muted);
+}
+.terms a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .terms a:hover { color: var(--teal); } }
+.termsTick {
+  flex: none; display: grid; place-items: center; width: 17px; height: 17px;
+  border-radius: 5px; border: 1.5px solid color-mix(in oklab, var(--ink-muted) 70%, transparent);
+  background: rgba(255, 255, 255, 0.8); color: #fff;
+  transition: background-color 300ms var(--ease), border-color 300ms var(--ease);
+}
+.termsTick svg { width: 11px; height: 11px; stroke-width: 2.6; opacity: 0; scale: 0.6; transition: opacity 250ms var(--ease), scale 400ms var(--ease-clear); }
+.terms[data-on] .termsTick { background: var(--teal); border-color: var(--teal); }
+.terms[data-on] .termsTick svg { opacity: 1; scale: 1; }
+.terms:has(.box:focus-visible) .termsTick { outline: 2px solid var(--focus); outline-offset: 2px; }
 .consentText { font-size: 15px; line-height: 22px; color: var(--ink); }
 
 /* ---- Payment -------------------------------------------------------------------------------- */

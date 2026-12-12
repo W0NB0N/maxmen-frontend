@@ -375,57 +375,97 @@
 /* ---- 6 · Video or audio ---------------------------------------------------------------- */
 .mode { position: absolute; z-index: 2; left: 24px; right: 20px; bottom: 22px; display: flex; flex-direction: row-reverse; align-items: flex-end; justify-content: space-between; gap: 12px; }
 @media (min-width: 1024px) { .mode { left: 30px; right: 26px; bottom: 26px; } }
-/* The call window: dark glass with the doctor's photo, tilted on a frosted plane (as the phone). */
-.modeArt { --w: clamp(132px, 11.5vw, 168px); position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.22); isolation: isolate; margin-bottom: -2px; }
+/* The call art: a laptop (video) or a phone (audio) on a frosted plane; the switch swaps them. */
+.modeArt { --w: clamp(132px, 11.5vw, 168px); position: relative; flex: none; width: calc(var(--w) * 1.2); height: calc(var(--w) * 1.05); isolation: isolate; margin-bottom: -2px; }
 .modePlane {
-  position: absolute; inset: 6% -10% -6% 12%; border-radius: 26px; rotate: 6deg;
+  position: absolute; inset: 10% -6% -4% 10%; border-radius: 26px; rotate: 6deg;
   background: rgba(255, 255, 255, 0.42);
   -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.55), 0 16px 30px -16px rgba(14, 42, 45, 0.4);
   translate: calc(var(--on) * 4px) calc(var(--on) * 4px);
   transition: translate 800ms var(--ease-clear);
 }
-.win {
-  position: absolute; inset: 0; overflow: hidden; border-radius: 22px; rotate: -4deg;
-  background: #0E2A2D;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 0 rgba(255, 255, 255, 0.4), 0 22px 40px -18px rgba(14, 42, 45, 0.7);
-  translate: 0 calc(var(--on) * -4px); rotate: calc(-4deg + var(--on) * 1.5deg);
-  transition: translate 900ms var(--spring), rotate 900ms var(--spring);
+/* Shared screen: night glass lit by two soft lights, so the glass people have colour to frost. */
+.lapScreen, .hsScreen {
+  position: absolute; overflow: hidden; background: #0E2A2D;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
-.winFeed {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
-  transition: filter 700ms var(--ease), scale 900ms var(--ease-clear), opacity 700ms var(--ease);
+.screenGlow {
+  position: absolute; inset: -20%;
+  background: radial-gradient(45% 40% at 30% 35%, rgba(142, 230, 207, 0.55), transparent 70%),
+    radial-gradient(50% 45% at 75% 70%, rgba(246, 180, 134, 0.5), transparent 70%);
 }
-.winShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 31, 34, 0.35) 0%, transparent 30%, transparent 55%, rgba(10, 31, 34, 0.75) 100%); }
+/* Laptop */
+.laptop {
+  position: absolute; left: 0; right: 0; bottom: 4%; height: 74%;
+  transition: opacity 500ms var(--ease), scale 700ms var(--spring), translate 900ms var(--spring);
+  translate: 0 calc(var(--on) * -4px); transform-origin: 50% 100%;
+}
+.lapLid {
+  position: absolute; left: 8%; right: 8%; top: 0; bottom: 9%; border-radius: 10px 10px 4px 4px; padding: 5px;
+  background: linear-gradient(180deg, #2A3A3C, #182628);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 18px 30px -16px rgba(14, 42, 45, 0.7);
+}
+.lapScreen { inset: 5px; border-radius: 6px; }
+.lapBase {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 10%; border-radius: 3px 3px 12px 12px;
+  background: linear-gradient(180deg, #D9E0DD, #A9B4B1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 16px -8px rgba(14, 42, 45, 0.45);
+}
+.lapBase::before { content: ""; position: absolute; left: 50%; top: 0; width: 18%; height: 40%; translate: -50% 0; border-radius: 0 0 6px 6px; background: rgba(14, 42, 45, 0.18); }
+.lapUser { position: absolute; left: 50%; top: 44%; width: 34%; translate: -50% -50%; }
+.selfView {
+  position: absolute; right: 6px; top: 6px; width: 24%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.selfUser { position: absolute; left: 50%; top: 58%; width: 62%; translate: -50% -50%; }
+/* Phone */
+.handset {
+  position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 0.52; translate: -50% calc(var(--on) * -4px); rotate: -4deg;
+  padding: 4px; border-radius: 20px; background: linear-gradient(180deg, #2A3A3C, #142224);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 22px 40px -18px rgba(14, 42, 45, 0.7);
+  transition: opacity 500ms var(--ease), scale 700ms var(--spring), translate 900ms var(--spring);
+  transform-origin: 50% 100%;
+}
+.hsScreen { inset: 4px; border-radius: 16px; }
+.hsIsland { position: absolute; left: 50%; top: 6px; width: 30%; height: 7px; translate: -50% 0; border-radius: 99px; background: #050F10; z-index: 1; }
+/* The glass person */
+.gUser {
+  position: relative; display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: blur(8px) saturate(1.5); backdrop-filter: blur(8px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+}
+.gUser svg { position: absolute; inset: 14% 14% 0; width: 72%; height: 86%; fill: rgba(245, 247, 245, 0.78); }
 .winTag {
-  position: absolute; left: 9px; top: 9px; display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 8px 4px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 600; color: var(--bone);
+  position: absolute; left: 6px; top: 6px; z-index: 1; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 7px 3px 6px; border-radius: 99px; font-size: 9.5px; font-weight: 600; color: var(--bone);
   background: rgba(10, 31, 34, 0.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
 }
-.winTag i { width: 6px; height: 6px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 0 3px rgba(142, 230, 207, 0.2); }
-.winBar { position: absolute; left: 0; right: 0; bottom: 9px; display: flex; justify-content: center; gap: 6px; }
+.hsScreen .winTag { top: 18px; left: 50%; translate: -50% 0; }
+.winTag i { width: 5px; height: 5px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 0 2.5px rgba(142, 230, 207, 0.2); }
+.winBar { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 5px; }
+.hsScreen .winBar { bottom: 10px; }
 .winBar i {
-  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
   background: rgba(255, 255, 255, 0.16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
 }
-.winBar svg { width: 13px; height: 13px; fill: none; stroke: var(--bone); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hsScreen .winBar i { width: 20px; height: 20px; }
+.winBar svg { width: 10px; height: 10px; fill: none; stroke: var(--bone); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .winBar .winEnd { background: #E0564A; box-shadow: none; }
 .winBar .winEnd svg { fill: var(--bone); stroke: none; }
-.slash { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 500ms var(--ease-clear); }
-
-/* Audio: the picture blurs out; a small portrait with rings of sound and a live waveform. */
-.voice { position: absolute; left: 50%; top: 40%; width: 46%; aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; opacity: 0; scale: 0.8; transition: opacity 500ms var(--ease), scale 700ms var(--spring); }
-.voiceFace { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; border-radius: 50%; box-shadow: 0 0 0 2px rgba(245, 247, 245, 0.85), 0 8px 18px -6px rgba(0, 0, 0, 0.5); }
+.voice { position: absolute; left: 50%; top: 44%; width: 52%; aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; }
+.voiceUser { position: absolute; inset: 0; width: 100%; }
 .rings { position: absolute; inset: 0; }
 .rings i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(142, 230, 207, 0.7); }
-.wave { position: absolute; left: 0; right: 0; bottom: 42px; height: 18px; display: flex; align-items: center; justify-content: center; gap: 3px; opacity: 0; transition: opacity 500ms var(--ease); }
-.wave i { width: 3px; height: calc(var(--h) * 1px); border-radius: 2px; background: var(--lume); }
-.modeArt[data-mode="Audio"] .winFeed { filter: blur(10px) saturate(0.8) brightness(0.55); scale: 1.2; }
-.modeArt[data-mode="Audio"] .voice { opacity: 1; scale: 1; }
-.modeArt[data-mode="Audio"] .wave { opacity: 1; }
-.modeArt[data-mode="Audio"] .slash { stroke-dashoffset: 0; }
+.wave { position: absolute; left: 0; right: 0; bottom: 38px; height: 16px; display: flex; align-items: center; justify-content: center; gap: 3px; }
+.wave i { width: 2.5px; height: calc(var(--h) * 0.9px); border-radius: 2px; background: var(--lume); }
+/* The swap */
+.modeArt[data-mode="Video"] .handset { opacity: 0; scale: 0.86; }
+.modeArt[data-mode="Audio"] .laptop { opacity: 0; scale: 0.86; }
 @media (prefers-reduced-motion: no-preference) {
   .modeArt[data-mode="Audio"] .rings i { animation: ring 2.4s var(--ease) infinite; }
   .modeArt[data-mode="Audio"] .rings i:nth-child(2) { animation-delay: 1.2s; }
@@ -460,6 +500,8 @@
   .aBox .cardNote, .aMode .cardNote { display: none; }
   .copy { padding: 20px 18px 0; }
   .mode { left: 14px; right: 14px; bottom: 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .modeArt { --w: 104px; align-self: flex-end; }
+  .modeArt { --w: 112px; align-self: flex-end; }
+  .lapScreen .winTag { display: none; } /* the switch below already says Video */
+  .lapUser { width: 30%; }
   .segBtn { min-width: 0; padding: 8px 13px; font-size: 13.5px; }
 }

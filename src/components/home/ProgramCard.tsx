@@ -6,8 +6,15 @@ import styles from "./Programs.module.css";
 
 type Card = (typeof programs.cards)[number];
 
-const Arrow = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+// A doctor: head, white-coat shoulders with lapels, a stethoscope round the neck.
+const Doctor = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="7" r="3.6" />
+    <path d="M4.8 20.5c.5-3.9 3.3-6.3 7.2-6.3s6.7 2.4 7.2 6.3" />
+    <path d="M9.6 14.5 12 17.4l2.4-2.9" />
+    <path d="M8.6 15v2.3a1.6 1.6 0 0 0 3.2 0" />
+    <circle cx="15.4" cy="17.8" r="1.1" />
+  </svg>
 );
 
 /**
@@ -19,14 +26,16 @@ const Arrow = () => (
 export function ProgramCard({ card, index, tint }: { card: Card; index: number; tint: "warm" | "cool" }) {
   const { openBooking } = useBooking();
   const id = `program-${card.program}`;
+  const zoom = "zoom" in card.image ? card.image : null;
   return (
     <article
       className={styles.card}
       data-tint={tint}
+      data-zoom={zoom ? "" : undefined}
+      style={{ "--i": index, ...(zoom ? { "--zoom": zoom.zoom, "--photo-bg": zoom.bg } : {}) } as React.CSSProperties}
       data-surface="dark"
       data-fog-host
       data-reveal="soft"
-      style={{ "--i": index } as React.CSSProperties}
     >
       <FogImage
         src={card.image.src}
@@ -49,8 +58,7 @@ export function ProgramCard({ card, index, tint }: { card: Card; index: number; 
         </ul>
         <p id={`${id}-body`} className={styles.text}>{card.body}</p>
         <span className={styles.foot} aria-hidden="true">
-          <span className={styles.cta}>{card.cta}</span>
-          <span className={styles.chip}><Arrow /><Arrow /></span>
+          <span className={styles.chip}><Doctor /></span>
         </span>
       </div>
 

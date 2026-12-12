@@ -59,8 +59,8 @@ export function Statement() {
             ))}
           </ol>
           <div className={styles.cta} data-reveal="soft" style={{ "--i": 7 } as React.CSSProperties}>
-            <BookButton size="lg">{site.cta.label}</BookButton>
-            <PriceTag tone="light" />
+            <BookButton size="lg" priced>{site.cta.label}</BookButton>
+            <PriceTag tone="light" desktopOnly />
           </div>
         </div>
       </div>

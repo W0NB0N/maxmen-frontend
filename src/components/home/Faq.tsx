@@ -29,7 +29,7 @@ export function Faq() {
               </div>
               <h3 id="faq-card-title" className={styles.cardTitle}>{card.title}</h3>
               <div className={styles.priceRow}>
-                <PriceTag tone="light" className={styles.priceTag} />
+                <PriceTag tone="light" className={styles.priceTag} desktopOnly />
                 <p className={styles.detail}>{card.detail}</p>
               </div>
               <ul className={styles.points} role="list">
@@ -40,7 +40,7 @@ export function Faq() {
                   </li>
                 ))}
               </ul>
-              <BookButton block size="lg">{site.cta.label}</BookButton>
+              <BookButton block size="lg" priced>{site.cta.label}</BookButton>
             </aside>
           </div>
         </div>

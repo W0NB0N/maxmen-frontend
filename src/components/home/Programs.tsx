@@ -37,8 +37,8 @@ export function Programs() {
           <Glyph name="doctor" tone="lume" size={56} className={styles.unsureGlyph} />
           <p>{programs.unsure}</p>
           <div className={styles.unsureCta}>
-            <BookButton>{site.cta.label}</BookButton>
-            <PriceTag />
+            <BookButton priced>{site.cta.label}</BookButton>
+            <PriceTag desktopOnly />
           </div>
         </div>
       </div>

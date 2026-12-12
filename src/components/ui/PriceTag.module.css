@@ -7,3 +7,5 @@
 .light { color: #F5F7F5; }
 .light .nums s { color: rgba(245, 247, 245, 0.7); }
 .light small { color: var(--lume); }
+/* Beside a priced CTA: the button carries the price on phones. */
+@media (max-width: 767px) { .desktopOnly { display: none !important; } }

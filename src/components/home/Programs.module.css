@@ -32,7 +32,7 @@
   /* The booking bar's clear glass, as it sits over photos: a strong blur of the photo behind, a
      faint Night tint, a hairline light edge. Bone type. */
   --panel: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)), rgba(10, 31, 34, 0.3);
-  --accent: #F6B486;
+  --accent: #FFC79C;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -46,7 +46,7 @@
   transition: box-shadow 900ms var(--ease-clear);
 }
 .card[data-tint="cool"] {
-  --accent: var(--lume);
+  --accent: #A6F3DD;
 }
 @media (min-width: 1200px) { .card { aspect-ratio: 4 / 4.7; padding: 16px; } }
 @media (max-width: 767px) { .card { aspect-ratio: 4 / 5.6; padding: 10px; } }
@@ -56,6 +56,16 @@
   position: absolute !important; inset: 0; z-index: -2; border-radius: inherit;
   --mask: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.75) 26%, rgba(0, 0, 0, 0.25) 46%, transparent 62%),
           radial-gradient(90% 70% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+/* Zoomed-out photo (data-zoom): the picture shrinks toward the bottom of the card and its edges
+   fade into a wall of the same colour, so the subject sits further back. */
+.card[data-zoom] .photo { background: var(--photo-bg); }
+.card[data-zoom] .photo > div:first-child {
+  scale: var(--zoom); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%);
+  mask-composite: intersect;
 }
 .shade {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -97,6 +107,8 @@
   font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight);
   font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em;
   color: var(--accent);
+  /* A close dark halo keeps the tint readable over warm photos behind the glass. */
+  text-shadow: 0 1px 2px rgba(10, 31, 34, 0.55), 0 0 14px rgba(10, 31, 34, 0.45);
 }
 .text { max-width: 44ch; margin-top: 2px; font-size: 15.5px; line-height: 1.5; color: rgba(245, 247, 245, 0.86); }
 
@@ -114,7 +126,6 @@
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
-.cta { font-size: 15px; font-weight: 560; letter-spacing: -0.01em; transition: translate 500ms var(--ease-clear); }
 .chip {
   position: relative; flex: none; display: grid; place-items: center; overflow: hidden;
   width: 44px; height: 44px; border-radius: 50%;
@@ -122,10 +133,10 @@
   transition: background-color 420ms var(--ease-clear), color 420ms var(--ease-clear), scale 520ms var(--ease-clear);
 }
 .chip svg {
-  grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
-  stroke-linecap: round; stroke-linejoin: round; transition: rotate 520ms var(--ease-clear);
+  width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; transition: scale 520ms var(--ease-clear);
 }
-.chip svg + svg { display: none; }
+.foot { justify-content: flex-end; }
 
 /* The card's one button, laid over everything. */
 .hit {
@@ -139,27 +150,26 @@
 @media (hover: hover) {
   .card:hover { box-shadow: var(--shadow-lift); }
   .card:hover .panel { translate: 0 -6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 34px 60px -28px rgba(0, 0, 0, 0.55); }
-  .card:hover .cta { translate: 2px 0; }
   .card:hover .chip { background: var(--lume); }
-  .card:hover .chip svg { rotate: -45deg; }
+  .card:hover .chip svg { scale: 1.08; }
 }
 .card:has(.hit:focus-visible) { --fog-o: 0.25; }
 .card:has(.hit:focus-visible) .panel { translate: 0 -6px; }
 .card:has(.hit:focus-visible) .chip { background: var(--lume); }
-.card:has(.hit:focus-visible) .chip svg { rotate: -45deg; }
+.card:has(.hit:focus-visible) .chip svg { scale: 1.08; }
 .card:has(.hit:active) .panel { scale: 0.99; }
 @media (hover: none) {
   .card:has(.hit:active) .chip { background: var(--lume); }
-  .card:has(.hit:active) .chip svg { rotate: -45deg; }
+  .card:has(.hit:active) .chip svg { scale: 1.08; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .panel, .cta, .chip svg { translate: none !important; }
-  .chip svg + svg { visibility: hidden; }
+  .panel { translate: none !important; }
+  .chip svg { scale: none !important; }
 }
 
 @media (max-width: 767px) {
   .panel { padding: 20px 20px 14px; border-radius: 18px; }
-  .text { font-size: 15px; }
+  .text { display: none; } /* phones: the pills say enough */
   .pills li { font-size: 13px; padding: 6px 11px; }
 }
 
