@@ -152,10 +152,34 @@
 
 /* 8 · Sessions and growth: progress drawn as a gentle climb, check-in days under it */
 .progress { left: 10cqw; right: 14cqw; top: 16cqh; gap: 3cqw; }
-.spark { width: 100%; height: 26cqh; overflow: visible; }
-.sparkLine { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-:global(html.motion) .spark { clip-path: inset(-10% 100% -10% 0); transition: clip-path 1400ms var(--ease-clear) 250ms; }
-:global(html.motion) :global([data-on]) .spark { clip-path: inset(-10% 0 -10% 0); }
+.path { position: relative; display: block; height: 30cqh; margin: 4cqh 1cqw 6cqh; }
+.pathLine { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pathGhost, .pathDone { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pathGhost { stroke: rgba(14, 42, 45, 0.22); stroke-width: 1.5; stroke-dasharray: 2 6; }
+.pathDone { stroke: var(--teal); stroke-width: 2.4; clip-path: inset(-20% 26% -20% -5%); }
+.step {
+  position: absolute; z-index: 1; width: 7.6cqw; min-width: 22px; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%); display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 0 1.5px rgba(14, 42, 45, 0.2);
+}
+.step[data-state="done"] { background: var(--teal); box-shadow: 0 4px 10px -4px rgba(11, 95, 90, 0.6); color: #fff; }
+.step[data-state="done"] .ico { width: 56%; height: 56%; }
+.step[data-state="now"] { width: 9.4cqw; background: #fff; box-shadow: inset 0 0 0 2.5px var(--teal), 0 0 0 2.4cqw rgba(142, 230, 207, 0.32), 0 0 22px rgba(142, 230, 207, 0.7); }
+.step[data-state="now"]::after { content: ""; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--teal); }
+.tag {
+  position: absolute; z-index: 2; transform: translate(-58%, calc(-100% - 6.4cqw)); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 1.4cqw; padding: 1.2cqw 2.6cqw 1.2cqw 1.8cqw; border-radius: 99px;
+  font-size: 0.8em; font-weight: 600; color: var(--bone); background: var(--ink);
+  box-shadow: 0 8px 18px -10px rgba(14, 42, 45, 0.7);
+}
+:global(html.motion) .pathDone { transition: clip-path 1400ms var(--ease-clear) 250ms; }
+:global(html.motion) :global([data-station]:not([data-on])) .pathDone { clip-path: inset(-20% 100% -20% -5%); }
+:global(html.motion) .step, :global(html.motion) .tag { transition: opacity 700ms var(--ease-clear) calc(300ms + var(--k, 4) * 180ms), scale 800ms var(--ease-clear) calc(300ms + var(--k, 4) * 180ms); }
+:global(html.motion) :global([data-station]:not([data-on])) :is(.step, .tag) { opacity: 0; scale: 0.6; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.motion) :global([data-on]) .step[data-state="now"] { animation: llNow 2.4s ease-in-out infinite; }
+}
+@keyframes llNow { 50% { box-shadow: inset 0 0 0 2.5px var(--teal), 0 0 0 3.4cqw rgba(142, 230, 207, 0.18), 0 0 28px rgba(142, 230, 207, 0.85); } }
 .gOngoing { position: absolute; z-index: 3; right: 6cqw; top: 6cqh; }
 .planHead { display: flex; align-items: center; gap: 2.6cqw; }
 .planHead strong { display: block; font-weight: 600; letter-spacing: -0.01em; }
@@ -195,10 +219,6 @@
 }
 .pills span[data-on] { background: var(--ink); color: var(--bone); box-shadow: none; }
 .live { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(11, 110, 104, 0.18); }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.78em; font-weight: 500; color: var(--ink-muted); }
-.week span { position: relative; padding-bottom: 2.4cqw; }
-.week span[data-on] { color: var(--ink); }
-.week span[data-on]::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--teal); }
 
 .controls { position: absolute; z-index: 4; left: 0; right: 0; bottom: 6cqw; display: flex; justify-content: center; gap: 3cqw; }
 .controls i {

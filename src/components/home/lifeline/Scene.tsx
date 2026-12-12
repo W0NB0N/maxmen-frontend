@@ -175,28 +175,41 @@ function Plan() {
   );
 }
 
+// Session points along the climb (x 0..100, y 0..40, lower y is higher).
+const STEPS: [number, number][] = [[5, 34], [27, 29], [49, 22], [71, 15], [90, 7]];
+const PATH = STEPS.reduce((d, [x, y], i) => {
+  if (i === 0) return `M${x},${y}`;
+  const [px, py] = STEPS[i - 1], mx = (px + x) / 2;
+  return `${d} C${mx},${py} ${mx},${y} ${x},${y}`;
+}, "");
+
 function Ongoing() {
   const o = S.ongoing;
   return (
     <>
       <Orb tone="sun" className={styles.oBR} />
-      {/* Progress drawn, not photographed: a line that climbs gently over the weeks, the check-in
-          days marked under it. No numbers: nothing here is a promise. */}
+      {/* Sessions as a path that climbs: the ones done are ticked, the current one glows, and the
+          plan adjusts there. No numbers or outcomes: nothing here is a promise. */}
       <div className={`${styles.plane} ${styles.progress}`}>
         <span className={styles.label}>{o.label}</span>
-        <svg className={styles.spark} viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="ll-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8EE6CF" stopOpacity=".55" /><stop offset="1" stopColor="#8EE6CF" stopOpacity="0" /></linearGradient>
-          </defs>
-          <path d="M0 64 C 26 62, 34 54, 58 52 S 96 46, 116 36 S 160 26, 200 12 V 80 H 0 Z" fill="url(#ll-spark)" />
-          <path pathLength={1} className={styles.sparkLine} d="M0 64 C 26 62, 34 54, 58 52 S 96 46, 116 36 S 160 26, 200 12" />
-        </svg>
-        <span className={styles.week}>
-          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} data-on={i === 1 || i === 4 || undefined}>{d}</span>)}
+        <span className={styles.path}>
+          <svg className={styles.pathLine} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+            <path className={styles.pathGhost} d={PATH} />
+            <path className={styles.pathDone} d={PATH} />
+          </svg>
+          {STEPS.map(([x, y], i) => (
+            <span key={i} className={styles.step} style={{ left: `${x}%`, top: `${(y / 40) * 100}%`, "--k": i } as React.CSSProperties}
+              data-state={i < 3 ? "done" : i === 3 ? "now" : undefined}>
+              {i < 3 && <Ico name="check" />}
+            </span>
+          ))}
+          <span className={styles.tag} style={{ left: `${STEPS[3][0]}%`, top: `${(STEPS[3][1] / 40) * 100}%` }}>
+            {o.tag}
+          </span>
         </span>
       </div>
       <span className={styles.gOngoing} data-depth="-0.6"><Glyph name="growth" tone="dawn" size={50} /></span>
-      <Chip icon="check" title={o.chip.title} meta={o.chip.meta} className={styles.cBL} />
+      <Chip icon="calendar" title={o.chip.title} meta={o.chip.meta} className={styles.cBL} />
     </>
   );
 }

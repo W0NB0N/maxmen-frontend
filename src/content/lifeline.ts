@@ -33,7 +33,7 @@ export const lifeline = {
     whatsapp: { from: "maxmen", message: "Your maxmen consultation is confirmed for Tue, 7:30 pm.", time: "7:02 pm" },
     doctor: { chip: { title: "Call with Dr [Name]", meta: "Live · 12:04" } },
     plan: { chip: { title: "Your plan is ready", meta: "3 experts · 1 plan" }, pills: ["Doctor", "Therapist", "Nutritionist"] },
-    ongoing: { label: "Your plan, week by week", chip: { title: "Weekly check-in", meta: "Plan updated today" } },
+    ongoing: { label: "Your sessions", tag: "Plan adjusted", chip: { title: "Next session", meta: "Thu · 7:30 pm" } },
   },
   end: { title: "Your first step takes about two minutes.", text: "One unhurried, 30-minute conversation with a registered doctor." },
 } as const;

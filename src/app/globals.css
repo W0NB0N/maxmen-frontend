@@ -6,16 +6,16 @@
    motion and the atmosphere layer (grain, fog, light fields, glass). See DESIGN.md.
 --------------------------------------------------------------------------- */
 :root {
-  /* Type system (see app/fonts.ts). Swiss is the default; html[data-font] switches variants. */
+  /* Type system (see app/fonts.ts): Geist, with Funnel Display for the accent word. */
   --f-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
   --f-display: var(--font-geist), system-ui, sans-serif;
-  --f-accent: var(--f-display);
+  --f-accent: var(--font-funnel), system-ui, sans-serif;
   --display-weight: 300;
   --display-tracking: -0.05em;
   --display-stretch: 100%;
   --accent-style: normal;
-  --accent-weight: 500;
-  --accent-tracking: -0.05em;
+  --accent-weight: 600;
+  --accent-tracking: -0.04em;
   --accent-size: 1em;
   --num-weight: 300;
 
@@ -171,7 +171,7 @@ p { text-wrap: pretty; }
 }
 
 /* Section headlines: the display face, light, large and tight. One <em> per headline is the accent
-   (heavier in Swiss, the true italic in Expanded and Humanist), in teal. */
+   (Funnel Display), in teal. */
 .heading {
   font-family: var(--f-display);
   font-weight: var(--display-weight);
@@ -191,28 +191,6 @@ p { text-wrap: pretty; }
 }
 /* Accent words in running text (footer tagline, plan card, etc.). */
 .accent { font-family: var(--f-accent); font-style: var(--accent-style); font-weight: var(--accent-weight); }
-
-/* ---- Font variants ---------------------------------------------------------------------- */
-html[data-font="expanded"] {
-  --f-sans: var(--font-host), system-ui, -apple-system, sans-serif;
-  --f-display: var(--font-archivo), system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-stretch: 116%;
-  --accent-style: italic;
-  --accent-weight: 400;
-  --accent-tracking: -0.03em;
-  --num-weight: 400;
-}
-html[data-font="humanist"] {
-  --f-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
-  --f-display: var(--font-hanken), system-ui, sans-serif;
-  --display-weight: 300;
-  --display-tracking: -0.045em;
-  --accent-style: italic;
-  --accent-weight: 400;
-  --accent-tracking: -0.035em;
-}
 
 [data-theme="night"] .heading, .on-dark .heading { color: var(--bone); }
 [data-theme="night"] .heading em, .on-dark .heading em { color: var(--lume); }
@@ -332,18 +310,3 @@ html.motion [data-lines]:not([data-in]) [data-line] { opacity: 0; translate: 0 0
 /* Light fields in incoming Bone sections start flat, so the arch's Bone dome meets them without a line. */
 [data-curtain] > .field { -webkit-mask-image: linear-gradient(transparent 0, #000 40%); mask-image: linear-gradient(transparent 0, #000 40%); }
 
-/* ---- Accent (secondary) face, for review (components/dev/AccentSwitch) -------------------- */
-/* After the font variants, so the chosen accent wins over a variant's own. */
-/* Characterful serifs */
-html[data-accent="fraunces"] { --f-accent: var(--font-fraunces), Georgia, serif; --accent-style: italic; --accent-weight: 500; --accent-tracking: -0.025em; --accent-size: 1em; }
-html[data-accent="fraunces"] .heading em, html[data-accent="fraunces"] .display em, html[data-accent="fraunces"] .accent { font-variation-settings: "SOFT" 100, "WONK" 1; }
-html[data-accent="young"] { --f-accent: var(--font-young), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.035em; --accent-size: 0.96em; }
-html[data-accent="gloock"] { --f-accent: var(--font-gloock), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.02em; --accent-size: 1em; }
-html[data-accent="caprasimo"] { --f-accent: var(--font-caprasimo), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.025em; --accent-size: 0.94em; }
-html[data-accent="calistoga"] { --f-accent: var(--font-calistoga), Georgia, serif; --accent-style: normal; --accent-weight: 400; --accent-tracking: -0.03em; --accent-size: 0.94em; }
-/* Bold display sans */
-html[data-accent="bricolage"] { --f-accent: var(--font-bricolage), system-ui, sans-serif; --accent-style: normal; --accent-weight: 600; --accent-tracking: -0.045em; --accent-size: 1em; }
-html[data-accent="syne"] { --f-accent: var(--font-syne), system-ui, sans-serif; --accent-style: normal; --accent-weight: 700; --accent-tracking: -0.04em; --accent-size: 0.96em; }
-html[data-accent="unbounded"] { --f-accent: var(--font-unbounded), system-ui, sans-serif; --accent-style: normal; --accent-weight: 500; --accent-tracking: -0.05em; --accent-size: 0.86em; }
-html[data-accent="gabarito"] { --f-accent: var(--font-gabarito), system-ui, sans-serif; --accent-style: normal; --accent-weight: 700; --accent-tracking: -0.04em; --accent-size: 1em; }
-html[data-accent="funnel"] { --f-accent: var(--font-funnel), system-ui, sans-serif; --accent-style: normal; --accent-weight: 600; --accent-tracking: -0.04em; --accent-size: 1em; }

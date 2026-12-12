@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { fontClasses } from "./fonts";
-import { FontSwitch, fontScript } from "@/components/dev/FontSwitch";
-import { AccentSwitch, accentScript } from "@/components/dev/AccentSwitch";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Intro, introScript } from "@/components/intro/Intro";
@@ -43,11 +41,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={fontClasses} data-font="swiss" suppressHydrationWarning>
+    <html lang="en-IN" className={fontClasses} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
-        <script dangerouslySetInnerHTML={{ __html: fontScript }} />
-        <script dangerouslySetInnerHTML={{ __html: accentScript }} />
       </head>
       <body>
         <Intro />
@@ -59,8 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileBookBar />
         </BookingProvider>
         <MotionRoot />
-        <FontSwitch />
-        <AccentSwitch />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

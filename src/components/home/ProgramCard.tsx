@@ -6,15 +6,8 @@ import styles from "./Programs.module.css";
 
 type Card = (typeof programs.cards)[number];
 
-// A doctor: head, white-coat shoulders with lapels, a stethoscope round the neck.
-const Doctor = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="7" r="3.6" />
-    <path d="M4.8 20.5c.5-3.9 3.3-6.3 7.2-6.3s6.7 2.4 7.2 6.3" />
-    <path d="M9.6 14.5 12 17.4l2.4-2.9" />
-    <path d="M8.6 15v2.3a1.6 1.6 0 0 0 3.2 0" />
-    <circle cx="15.4" cy="17.8" r="1.1" />
-  </svg>
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
 /**
@@ -52,14 +45,13 @@ export function ProgramCard({ card, index, tint }: { card: Card; index: number; 
 
       <div className={styles.panel}>
         <h3 id={`${id}-name`} className={styles.name}>{card.name}</h3>
+        <span className={styles.chip} aria-hidden="true"><Arrow /><Arrow /></span>
         <p id={`${id}-line`} className={styles.line}>{card.line}</p>
         <ul id={`${id}-for`} className={styles.pills} role="list" aria-label="Helps with">
           {card.concerns.map((c) => <li key={c}>{c}</li>)}
         </ul>
         <p id={`${id}-body`} className={styles.text}>{card.body}</p>
-        <span className={styles.foot} aria-hidden="true">
-          <span className={styles.chip}><Doctor /></span>
-        </span>
+
       </div>
 
       {/* The card's one button, laid over the whole card and named by the heading. */}

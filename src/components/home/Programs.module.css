@@ -80,7 +80,7 @@
   width: 100%;
   display: grid;
   gap: 6px;
-  padding: 24px 24px 18px;
+  padding: 24px;
   border-radius: 20px;
   color: var(--bone);
   background: var(--panel);
@@ -96,7 +96,7 @@
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background-image: var(--grain); background-size: 160px; opacity: 0.16; mix-blend-mode: overlay;
 }
-@media (min-width: 1024px) { .panel { padding: 28px 28px 20px; } }
+@media (min-width: 1024px) { .panel { padding: 28px; } .chip { top: 24px; right: 24px; } }
 
 .name {
   font-family: var(--f-sans); font-weight: 300;
@@ -121,22 +121,19 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.foot {
-  margin-top: 12px; padding-top: 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
+/* The arrow chip sits in the panel's top-right corner, level with the name. */
 .chip {
-  position: relative; flex: none; display: grid; place-items: center; overflow: hidden;
+  position: absolute; top: 20px; right: 20px; display: grid; place-items: center; overflow: hidden;
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--bone); color: var(--ink);
   transition: background-color 420ms var(--ease-clear), color 420ms var(--ease-clear), scale 520ms var(--ease-clear);
 }
 .chip svg {
-  width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7;
-  stroke-linecap: round; stroke-linejoin: round; transition: scale 520ms var(--ease-clear);
+  grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; transition: rotate 520ms var(--ease-clear);
 }
-.foot { justify-content: flex-end; }
+.chip svg + svg { display: none; }
+.name { padding-right: 56px; }
 
 /* The card's one button, laid over everything. */
 .hit {
@@ -151,24 +148,25 @@
   .card:hover { box-shadow: var(--shadow-lift); }
   .card:hover .panel { translate: 0 -6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 34px 60px -28px rgba(0, 0, 0, 0.55); }
   .card:hover .chip { background: var(--lume); }
-  .card:hover .chip svg { scale: 1.08; }
+  .card:hover .chip svg { rotate: -45deg; }
 }
 .card:has(.hit:focus-visible) { --fog-o: 0.25; }
 .card:has(.hit:focus-visible) .panel { translate: 0 -6px; }
 .card:has(.hit:focus-visible) .chip { background: var(--lume); }
-.card:has(.hit:focus-visible) .chip svg { scale: 1.08; }
+.card:has(.hit:focus-visible) .chip svg { rotate: -45deg; }
 .card:has(.hit:active) .panel { scale: 0.99; }
 @media (hover: none) {
   .card:has(.hit:active) .chip { background: var(--lume); }
-  .card:has(.hit:active) .chip svg { scale: 1.08; }
+  .card:has(.hit:active) .chip svg { rotate: -45deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .panel { translate: none !important; }
-  .chip svg { scale: none !important; }
+  .chip svg { rotate: none !important; }
 }
 
 @media (max-width: 767px) {
-  .panel { padding: 20px 20px 14px; border-radius: 18px; }
+  .panel { padding: 20px; border-radius: 18px; }
+  .chip { top: 16px; right: 16px; width: 40px; height: 40px; }
   .text { display: none; } /* phones: the pills say enough */
   .pills li { font-size: 13px; padding: 6px 11px; }
 }

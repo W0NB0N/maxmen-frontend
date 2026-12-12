@@ -341,3 +341,23 @@ content visible.
   Evening / Night in IST. While Razorpay's window is open the dialog steps out of modal mode (a
   modal dialog would sit above it and make it inert), then returns. After paying, the flow polls
   `/me` if the verify call can't confirm yet.
+
+## 13 Dec 2026 · Type settled, program cards, call art, priced CTAs
+- **Type is final:** Geist throughout, **Funnel Display** (600) for the accent word and accent lines.
+  The font and accent pickers (`components/dev`), the `data-font` / `data-accent` variants and the
+  unused families are gone.
+- **Program cards:** the arrow chip sits top right of the frosted panel, level with the name; no
+  footer row, so the panel is compact. Three concern pills each. The weight-loss photo is pulled back
+  (`image.zoom`, edges fading into a wall of the same colour, `image.bg`). The accent lines are
+  lighter with a close dark halo for contrast. Phones drop the body line under the pills.
+- **"Not sure" box:** the doctor glyph now reads as a doctor (coat lapels, stethoscope).
+- **Video or audio tile:** video is a call on a laptop, audio a call on a phone; the people are
+  frosted glass placeholders, never a photo.
+- **Priced CTAs (`priced` on Btn/BookButton):** on phones the in-section booking pills show the short
+  label with the price inside ("Book consultation ~~₹499~~ ₹69"), and the PriceTag beside them hides.
+- **Onboarding:** a small "I agree to the Terms and Conditions" tick under the phone field; the code
+  can't be sent until it's ticked. `/terms` is still to be built.
+- **How it works, step 04:** the growth chart became a climbing path of sessions (done ones ticked,
+  the current one glowing with a "Plan adjusted" tag, the next one hollow) and a "Next session" chip.
+  The other three scenes are unchanged.
+- **Program cards:** the sexual health body runs to two lines, like weight loss, so both panels match.

@@ -74,8 +74,8 @@ export const programs = {
       name: "Sexual health",
       line: "Closer, calmer, confident.",
       // What it helps with, shown as pills.
-      concerns: ["Erectile dysfunction", "Early ejaculation", "Low desire", "Performance anxiety"],
-      body: "A doctor and a therapist work on it together, in private.",
+      concerns: ["Erectile dysfunction", "Early ejaculation", "Low desire"],
+      body: "A doctor and a therapist work on it together, privately and at a pace that suits you.",
       image: { src: "/photos/programs/hand-rings.webp", width: 1122, height: 1402, position: "50% 42%", alt: "A woman's hand, wearing two gold rings, resting on a man's shoulder in warm light." },
     },
     {
