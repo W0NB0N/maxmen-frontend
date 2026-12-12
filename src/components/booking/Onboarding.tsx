@@ -15,6 +15,7 @@ import {
   CategoryCards, CodeField, Consents, Icon, KindChoice, ModeChoice, NameField, PayCard, PhoneField,
   Spinner, TimePicker, phoneDigits,
 } from "./steps";
+import { useBooking } from "./BookingProvider";
 import s from "./Onboarding.module.css";
 
 type Step =
@@ -203,6 +204,17 @@ export function Onboarding({ open, onClose, setModal, onProgress }: {
       note: nameFirst ? "Good choice. A plan that fits your routine starts with a short call." : "Thank you. Everything you share stays private.",
     });
   };
+
+  // Opened from a program page (or a program's button): that program is already chosen, so the
+  // category question answers itself the first time it comes up. "Change" still lets him pick.
+  const { program } = useBooking();
+  const preset = program === "sexual-health" ? "sexual_health" : program === "weight-loss" ? "fat_loss" : null;
+  useEffect(() => {
+    if (step !== "category" || !config || category || !preset) return;
+    const o = config.concern_categories.find((c) => c.key === preset);
+    if (o) pickCategory(o);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, config, preset]);
 
   const giveName = (n: string | null) => {
     setName(n);

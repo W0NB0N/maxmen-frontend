@@ -5,12 +5,20 @@
 // scrolling away, the photo sinks slower than the page and darkens.
 import { useEffect, useRef } from "react";
 import { getImageProps } from "next/image";
-import { hero } from "@/content/site";
+import { hero as homeHero } from "@/content/site";
 import { fogSrc } from "@/components/atmosphere/FogImage";
 import { gsap } from "@/lib/gsap";
 import styles from "./Hero.module.css";
 
-export function Hero() {
+type Img = { src: string; width: number; height: number; position?: string };
+export type HeroData = { title: { before: string; em: string; after: string }; brand: string; desktop: Img; phone: Img };
+const HOME: HeroData = {
+  title: homeHero.title, brand: homeHero.brand, desktop: { ...homeHero.image.desktop, position: "55% 45%" },
+  phone: { src: "/photos/hero-sunlight.jpg", width: 1024, height: 1536, position: "50% 30%" },
+};
+
+export function Hero({ data = HOME }: { data?: HeroData }) {
+  const hero = data;
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -34,10 +42,10 @@ export function Hero() {
     };
   }, []);
 
-  const { image } = hero;
   // Art direction: the couple on wide screens; on phones a portrait of one man in golden light.
   // The photo is mood, not information (the headline carries the message), so its alt is empty.
-  const phone = { src: "/photos/hero-sunlight.jpg", width: 1024, height: 1536, position: "50% 30%" };
+  const { phone } = hero;
+  const image = { desktop: hero.desktop };
   const { props: desk } = getImageProps({ src: image.desktop.src, width: image.desktop.width, height: image.desktop.height, alt: "", sizes: "100vw", quality: 80, priority: true });
   const { props: mob } = getImageProps({ src: phone.src, width: phone.width, height: phone.height, alt: "", sizes: "100vw", quality: 78 });
   return (
@@ -45,7 +53,7 @@ export function Hero() {
       <div className={styles.frame} data-surface="dark">
       <div className={styles.media}>
         <div className={styles.photo}>
-          <div className={styles.move} data-hero-move>
+          <div className={styles.move} data-hero-move style={{ "--pos": hero.desktop.position, "--pos-m": phone.position } as React.CSSProperties}>
             <picture>
               <source media="(max-width: 899px)" srcSet={mob.srcSet} sizes="100vw" />
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}

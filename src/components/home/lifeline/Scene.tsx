@@ -7,10 +7,12 @@
 import { FogImage } from "@/components/atmosphere/FogImage";
 import { Glyph, SolidIcon, type GlyphName } from "@/components/atmosphere/Glyph";
 import { MARK_PATH } from "@/components/brand/paths";
-import { lifeline, type SceneKind } from "@/content/lifeline";
+import { createContext, useContext } from "react";
+import { lifeline, type LifelineData, type SceneKind } from "@/content/lifeline";
 import styles from "./Scene.module.css";
 
-const S = lifeline.scenes;
+/** Each page's scene copy (the homepage's by default). */
+export const SceneData = createContext<LifelineData["scenes"]>(lifeline.scenes);
 
 function Ico({ name }: { name: GlyphName }) {
   return <SolidIcon name={name} className={styles.ico} />;
@@ -33,6 +35,7 @@ const Orb = ({ tone, className }: { tone: string; className?: string }) => (
 );
 
 function Otp() {
+  const S = useContext(SceneData);
   return (
     <>
       <Orb tone="lume" className={styles.oTL} />
@@ -50,6 +53,7 @@ function Otp() {
 }
 
 function Intake() {
+  const S = useContext(SceneData);
   return (
     <>
       <Orb tone="sky" className={styles.oTR} />
@@ -70,6 +74,7 @@ function Intake() {
 }
 
 function Pay() {
+  const S = useContext(SceneData);
   return (
     <>
       <Orb tone="sun" className={styles.oBR} />
@@ -93,6 +98,7 @@ function Photo({ p, fog = "bottom" }: { p: { src: string; w: number; h: number; 
 }
 
 function Time() {
+  const S = useContext(SceneData);
   return (
     <>
       <Photo p={S.time.photo} />
@@ -108,6 +114,7 @@ function Time() {
 }
 
 function WhatsApp() {
+  const S = useContext(SceneData);
   const w = S.whatsapp;
   return (
     <>
@@ -128,6 +135,7 @@ function WhatsApp() {
 }
 
 function Doctor() {
+  const S = useContext(SceneData);
   const d = S.doctor;
   return (
     <>
@@ -151,6 +159,7 @@ function Doctor() {
 }
 
 function Plan() {
+  const S = useContext(SceneData);
   const p = S.plan;
   return (
     <>
@@ -162,9 +171,9 @@ function Plan() {
         <path pathLength={1} d="M80 24 C 80 42, 68 40, 68 56" />
       </svg>
       <span className={styles.trio} data-depth="-0.5">
-        <Glyph name="doctor" tone="lume" size={46} />
-        <Glyph name="chat" tone="mist" size={46} />
-        <Glyph name="leaf" tone="dawn" size={46} />
+        {(p.trio ?? ["doctor", "chat", "leaf"]).map((g, i) => (
+          <Glyph key={g} name={g as GlyphName} tone={(["lume", "mist", "dawn"] as const)[i]} size={46} />
+        ))}
       </span>
       <div className={`${styles.plane} ${styles.planCard}`} data-rise>
         <span className={styles.joins} aria-hidden="true"><i /><i /><i /></span>
@@ -184,6 +193,7 @@ const PATH = STEPS.reduce((d, [x, y], i) => {
 }, "");
 
 function Ongoing() {
+  const S = useContext(SceneData);
   const o = S.ongoing;
   return (
     <>
@@ -208,8 +218,8 @@ function Ongoing() {
           </span>
         </span>
       </div>
-      <span className={styles.gOngoing} data-depth="-0.6"><Glyph name="growth" tone="dawn" size={50} /></span>
-      <Chip icon="calendar" title={o.chip.title} meta={o.chip.meta} className={styles.cBL} />
+      <span className={styles.gOngoing} data-depth="-0.6"><Glyph name={(o.icon ?? "growth") as GlyphName} tone="dawn" size={50} /></span>
+      <Chip icon={(o.chipIcon ?? "calendar") as GlyphName} title={o.chip.title} meta={o.chip.meta} className={styles.cBL} />
     </>
   );
 }

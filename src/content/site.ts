@@ -13,8 +13,8 @@ export const site = {
     reassurance: ["Private", "No obligation", "Video or audio, your choice"],
   },
   nav: [
-    { label: "Sexual health", href: "#programs" },
-    { label: "Weight loss", href: "#programs" },
+    { label: "Sexual health", href: "/sexual-health" },
+    { label: "Weight loss", href: "/weight-loss" },
     { label: "How it works", href: "#how-it-works" },
     { label: "FAQ", href: "#faq" },
   ],
@@ -71,6 +71,7 @@ export const programs = {
   cards: [
     {
       program: "sexual-health" as Program,
+      href: "/sexual-health",
       name: "Sexual health",
       line: "Closer, calmer, confident.",
       // What it helps with, shown as pills.
@@ -80,6 +81,7 @@ export const programs = {
     },
     {
       program: "weight-loss" as Program,
+      href: "/weight-loss",
       name: "Weight loss",
       line: "Built for the life you already have.",
       concerns: ["Belly fat", "Stubborn weight", "Low energy"],
@@ -225,8 +227,8 @@ export const closing = {
 
 export const footer = {
   links: [
-    { label: "Sexual health", href: "#programs" },
-    { label: "Weight loss", href: "#programs" },
+    { label: "Sexual health", href: "/sexual-health" },
+    { label: "Weight loss", href: "/weight-loss" },
     { label: "How it works", href: "#how-it-works" },
     { label: "Our experts", href: "#experts" },
     { label: "FAQ", href: "#faq" },

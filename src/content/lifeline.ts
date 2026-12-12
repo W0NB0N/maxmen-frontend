@@ -12,7 +12,29 @@ export type Station = {
   short: string;
 };
 
-export const lifeline = {
+type Chip = { title: string; meta: string };
+type Line = { before: string; em: string; after: string };
+/** The shape every page's "How it works" fills in (the homepage, /sexual-health, /weight-loss). */
+export type LifelineData = {
+  title: Line;
+  lead: string;
+  stations: readonly Station[];
+  scenes: {
+    otp: { label: string; chip: Chip };
+    intake: { label: string; chip: Chip };
+    pay: { label: string; price: string; chip: Chip };
+    time: { photo: { src: string; w: number; h: number; pos: string; alt: string }; chip: Chip; pills: readonly string[] };
+    whatsapp: { from: string; message: string; time: string };
+    doctor: { chip: Chip };
+    /** trio: the three glyphs that feed the plan (default doctor · chat · leaf). */
+    plan: { chip: Chip; pills: readonly string[]; trio?: readonly [string, string, string] };
+    /** steps: labels under the session points; icon: the corner glyph; chipIcon: the chip's icon. */
+    ongoing: { label: string; tag: string; chip: Chip; icon?: string; chipIcon?: string };
+  };
+  end: { title: string; text: string };
+};
+
+export const lifeline: LifelineData = {
   title: { before: "From first click to", em: "feeling", after: "like yourself." },
   lead: "Four steps, from booking to a plan that grows with you. Each one handled privately.",
   stations: [
@@ -36,4 +58,4 @@ export const lifeline = {
     ongoing: { label: "Your sessions", tag: "Plan adjusted", chip: { title: "Next session", meta: "Thu · 7:30 pm" } },
   },
   end: { title: "Your first step takes about two minutes.", text: "One unhurried, 30-minute conversation with a registered doctor." },
-} as const;
+};

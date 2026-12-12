@@ -4,7 +4,7 @@
 // morning mist across the horizon, and grain. The line clears in, then the reassurance list; the booking
 // bar at the foot of the screen is the button here. Reduced motion: the sun is already up, nothing moves.
 import { useEffect, useRef } from "react";
-import { closing, site } from "@/content/site";
+import { closing as homeClosing, site } from "@/content/site";
 import { Field } from "@/components/atmosphere/Field";
 import { gsap } from "@/lib/gsap";
 import styles from "./Closing.module.css";
@@ -13,7 +13,9 @@ const Tick = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path pathLength={1} d="M3.5 8.4l2.9 2.9 6.1-6.4" /></svg>
 );
 
-export function Closing() {
+export type ClosingData = { title: { before: string; em: string }; sub: string; cut?: number };
+
+export function Closing({ data: closing = homeClosing }: { data?: ClosingData }) {
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function Closing() {
   }, []);
 
   const words = closing.title.before.split(" ");
-  const cut = Math.ceil(words.length / 2); // "Make today the day" / "you feel like yourself."
+  const cut = "cut" in closing && closing.cut ? closing.cut : Math.ceil(words.length / 2); // "Make today the day" / "you feel like yourself."
   return (
     <section id="start" className={styles.section} aria-labelledby="closing-title">
       <div ref={panel} className={`grain ${styles.panel}`} data-pointer>

@@ -23,12 +23,14 @@ type TileProps = {
   liveDelay?: number;
   children: React.ReactNode;
   before?: React.ReactNode;
+  /** Copy sits at the foot of the tile (photo tiles). */
+  bottom?: boolean;
 };
 
-function Tile({ area, tone, i, title, note, liveDelay, children, before }: TileProps) {
+export function Tile({ area, tone, i, title, note, liveDelay, children, before, bottom }: TileProps) {
   return (
     <li className={`${styles.cell} ${styles[area]}`} data-reveal style={{ "--i": i } as React.CSSProperties}>
-      <div className={`${styles.tile} ${styles[tone]} grain`} data-tile data-live-delay={liveDelay}>
+      <div className={`${styles.tile} ${styles[tone]} grain`} data-tile data-live-delay={liveDelay} data-bottom={bottom || undefined}>
         {before}
         <span className={styles.orb} aria-hidden="true" />
         <span className={styles.orb2} aria-hidden="true" />
@@ -44,7 +46,15 @@ function Tile({ area, tone, i, title, note, liveDelay, children, before }: TileP
   );
 }
 
-export function FitsLife() {
+type Props = {
+  title?: { before: string; em: string };
+  lead?: string;
+  /** Grid arrangement: the homepage's six tiles, or seven (adds a nutrition tile). */
+  layout?: "six" | "seven";
+  children?: React.ReactNode;
+};
+
+export function FitsLife({ title = fitsLife.title, lead = bento.lead, layout = "six", children }: Props) {
   const { cards } = fitsLife;
   const gridRef = useRef<HTMLUListElement>(null);
   useTiles(gridRef);
@@ -55,12 +65,13 @@ export function FitsLife() {
       <div className="container">
         <div className={styles.head}>
           <h2 id="fits-title" className={`heading ${styles.title}`} data-reveal>
-            {fitsLife.title.before} <em>{fitsLife.title.em}</em>
+            {title.before} <em>{title.em}</em>
           </h2>
-          <p className={`lead ${styles.lead}`} data-reveal style={{ "--i": 1 } as React.CSSProperties}>{bento.lead}</p>
+          <p className={`lead ${styles.lead}`} data-reveal style={{ "--i": 1 } as React.CSSProperties}>{lead}</p>
         </div>
 
-        <ul ref={gridRef} className={styles.grid} role="list">
+        <ul ref={gridRef} className={styles.grid} data-layout={layout} role="list">
+          {children ?? <>
           <Tile area="aCall" tone="tCall" i={0} title={cards.call} note={bento.call.note} liveDelay={500}>
             <Phone />
           </Tile>
@@ -86,6 +97,7 @@ export function FitsLife() {
           <Tile area="aChat" tone="tChat" i={5} title={cards.chat} note={bento.chat.note} liveDelay={3400}>
             <Chat />
           </Tile>
+          </>}
         </ul>
       </div>
     </section>

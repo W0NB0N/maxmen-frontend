@@ -6,8 +6,8 @@ export const footerExtra = {
     {
       title: "Programs",
       links: [
-        { label: "Sexual health", href: "#programs" },
-        { label: "Weight loss", href: "#programs" },
+        { label: "Sexual health", href: "/sexual-health" },
+        { label: "Weight loss", href: "/weight-loss" },
       ],
     },
     {

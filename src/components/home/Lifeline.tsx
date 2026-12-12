@@ -14,12 +14,12 @@
 // station visible and the line fully drawn (4 across on desktop).
 // One clock: ScrollTrigger + GSAP ticker only. Hidden states are gated on html.motion in CSS.
 import { useRef, useState } from "react";
-import { lifeline } from "@/content/lifeline";
+import { lifeline as homeLifeline, type LifelineData } from "@/content/lifeline";
 import { Field } from "@/components/atmosphere/Field";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { getLenis } from "@/lib/scroll";
 import { ArchEdge } from "@/components/atmosphere/ArchEdge";
-import { Scene } from "./lifeline/Scene";
+import { Scene, SceneData } from "./lifeline/Scene";
 import styles from "./Lifeline.module.css";
 
 const TRACK_MQ = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
@@ -34,7 +34,7 @@ function offsetIn(el: HTMLElement, ancestor: HTMLElement) {
   return { x, y };
 }
 
-export function Lifeline() {
+export function Lifeline({ data: lifeline = homeLifeline, archFrom = "#0A2428" }: { data?: LifelineData; archFrom?: string | false }) {
   const root = useRef<HTMLElement>(null);
   const [tabbable, setTabbable] = useState(false);
   const { stations } = lifeline;
@@ -53,7 +53,7 @@ export function Lifeline() {
 
   return (
     <section ref={root} id="how-it-works" data-curtain className={styles.root} aria-labelledby="lifeline-title">
-      <ArchEdge to="light" from="#0A2428" />
+      {archFrom && <ArchEdge to="light" from={archFrom} />}
       <Field tone="bone" />
       <span className={styles.fadeTop} aria-hidden="true" />
       <span className={styles.fadeBottom} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function Lifeline() {
                 tabIndex={tabbable ? 0 : undefined}
                 aria-labelledby={`ll-${s.id}`}
               >
-                <div className={styles.visual}><Scene kind={s.id} /></div>
+                <div className={styles.visual}><SceneData.Provider value={lifeline.scenes}><Scene kind={s.id} /></SceneData.Provider></div>
                 <span className={styles.seg} aria-hidden="true"><i data-fill /></span>
                 <span className={styles.node} data-node aria-hidden="true" />
                 <div className={styles.copy}>

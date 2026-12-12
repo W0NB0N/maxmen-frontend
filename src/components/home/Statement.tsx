@@ -16,7 +16,7 @@ import styles from "./Statement.module.css";
 // The three steps are frosted pills that clear in one by one; the booking button and price follow.
 // The photograph sits in a rounded panel inset from the page edges; parallax moves only the photo
 // inside it, the type and steps scroll with the panel.
-export function Statement() {
+export function Statement({ steps }: { steps?: readonly string[] }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (!document.documentElement.classList.contains("motion")) return;
@@ -51,8 +51,8 @@ export function Statement() {
             <span data-line style={{ "--l": 1 } as React.CSSProperties}>{rest} <em>{statement.title.em}</em></span>
           </h2>
           <ol className={styles.steps} role="list" aria-label={statementCopy.stepsLabel}>
-            {statement.steps.map((s, i) => (
-              <li key={s} className={styles.step} data-reveal style={{ "--i": i + 3, "--k": statement.steps.length - 1 - i } as React.CSSProperties}>
+            {(steps ?? statement.steps).map((s, i) => (
+              <li key={s} className={styles.step} data-reveal style={{ "--i": i + 3, "--k": (steps ?? statement.steps).length - 1 - i } as React.CSSProperties}>
                 <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
                 <span>{s}</span>
               </li>

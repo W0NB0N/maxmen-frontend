@@ -361,3 +361,28 @@ content visible.
   the current one glowing with a "Plan adjusted" tag, the next one hollow) and a "Next session" chip.
   The other three scenes are unchanged.
 - **Program cards:** the sexual health body runs to two lines, like weight loss, so both panels match.
+
+## 13 Dec 2026 · Program pages: /sexual-health and /weight-loss
+
+Both pages are built from the homepage's own sections, with page copy in `content/sexual-health.ts`
+and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/sexual-page` and
+`new_frontend/fatloss-page`). Same header, footer, booking bar and curtain transitions.
+
+- **Shared sections take page data:** Hero (title, photo, positions), FitsLife (title, lead, tiles,
+  a seven-tile layout), Lifeline (stations and scene copy through `SceneData`), Statement (steps),
+  FAQ, Closing. With no props they render the homepage exactly as before.
+- **New bento objects** (`bento/More`): a week's progress card, a plan you switch on yourself
+  (medication off, optional), and a photo tile with glass chips.
+- **InsightScene** (`pages/InsightScene`): the 2 a.m. section's night language for figures. A
+  sticky stage walks through areas as you scroll (or tap one); each panel's chart draws on arrival
+  (timeline, 100 dots, bars, people, a falling line, survey columns, a ring). Every figure carries
+  its source. Sexual health: "It's rarely just in your head." Weight loss: "It's not just you."
+- **SayIt** (sexual health): tap phrases in your own words, then how long and how much it weighs on
+  you; it reflects back what it's usually called, what the care team looks at and how common it is.
+  Nothing is saved or sent.
+- **BodyCheck** (weight loss): weight and height dials, the Indian BMI bands with the global label
+  beside it, and the safe-pace estimate drawn month by month (0.5 kg a week, capped at the healthy
+  range or 10% of weight).
+- **Links and booking:** program cards and the menu's program cards open the pages; on a program
+  page every booking button opens with that program chosen, and the onboarding answers the category
+  question itself (still changeable).

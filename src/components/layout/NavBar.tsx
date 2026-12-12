@@ -5,6 +5,7 @@
 // Its colours follow what is under it (lib/surface): Ink on light grounds, Bone over photos and
 // dark sections. It always stays in view. The menu opens a drawer from the right.
 import { useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { useSurfaceUnder } from "@/lib/surface";
 import { Drawer } from "./Drawer";
@@ -20,11 +21,12 @@ export function NavBar() {
     return [[r.width * 0.12, y], [r.width * 0.5, y], [r.width * 0.88, y]];
   });
   const dark = surface === "dark";
+  const home = usePathname() === "/";
 
   return (
     <header ref={nav} className={styles.nav} data-dark={dark || undefined}>
       <div className={`container ${styles.bar}`}>
-        <a href="#top" className={styles.logo} aria-label="maxmen, back to top">
+        <a href={home ? "#top" : "/"} className={styles.logo} aria-label={home ? "maxmen, back to top" : "maxmen, home"}>
           <Logo tone="bone" className={`${styles.lockup} ${styles.onPhoto}`} />
           <Logo tone="ink" className={`${styles.lockup} ${styles.onBone}`} />
         </a>

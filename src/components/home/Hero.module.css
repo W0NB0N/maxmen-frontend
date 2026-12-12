@@ -29,7 +29,7 @@
   translate: calc(var(--fx, 0) * -10px) calc(var(--fy, 0) * -8px);
 }
 .move { position: absolute; inset: -18% 0; will-change: transform; }
-.img, .fog { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; }
+.img, .fog { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 55% 45%); }
 .fog {
   pointer-events: none; scale: 1.04;
   /* Mist at the edges and along the foot; the faces and the centred line stay clear. */
@@ -38,7 +38,7 @@
   -webkit-mask-image: var(--mask); mask-image: var(--mask);
 }
 .grain { position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: overlay; }
-@media (max-width: 899px) { .img, .fog { object-position: 50% 28%; } }
+@media (max-width: 899px) { .img, .fog { object-position: var(--pos-m, 50% 28%); } }
 /* Shade: keeps the Bone type at AA over any part of the photo, and darkens as the hero leaves. */
 .shade {
   position: absolute; inset: 0; pointer-events: none;

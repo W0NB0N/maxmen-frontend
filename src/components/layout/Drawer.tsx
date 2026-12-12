@@ -5,6 +5,7 @@
 // button, a click on the dimmed page and the Android back gesture (CloseWatcher) all close it, with
 // the panel sliding back out before the dialog closes. Focus returns to the menu button.
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { BookButton } from "@/components/booking/BookButton";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -17,12 +18,14 @@ import styles from "./Drawer.module.css";
 
 const LINKS = [
   { label: "How it works", href: "#how-it-works" },
-  { label: "Where to start", href: "#programs" },
+  { label: "Where to start", href: "/#programs" },
   { label: "Our doctors", href: "#experts" },
   { label: "Questions", href: "#faq" },
 ];
 
 export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const pathname = usePathname();
+  const router = useRouter();
   const ref = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
   const after = useRef<(() => void) | null>(null);
@@ -53,9 +56,16 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
     }, reduce ? 0 : 460);
   };
 
+  // In-page anchors scroll; a "/#..." anchor scrolls on the homepage and navigates elsewhere.
   const go = (href: string) => (e: React.MouseEvent) => {
     e.preventDefault();
-    requestClose(() => scrollToTarget(href));
+    const local = href.startsWith("/#") && pathname === "/" ? href.slice(1) : href;
+    requestClose(() => (local.startsWith("#") ? scrollToTarget(local) : router.push(href)));
+  };
+  // Program cards open their page.
+  const visit = (href: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    requestClose(() => (pathname === href ? scrollTo({ top: 0, behavior: "smooth" }) : router.push(href)));
   };
   const book = (p?: Program) => requestClose(() => openBooking(p));
 
@@ -82,10 +92,10 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
           <h2 className={styles.kicker}>What we treat</h2>
           <div className={styles.cards}>
             {programs.cards.map((c) => (
-              <button key={c.program} type="button" className={styles.card} data-fog-host onClick={() => book(c.program)} aria-haspopup="dialog">
+              <a key={c.program} href={c.href} className={styles.card} data-fog-host onClick={visit(c.href)} aria-current={pathname === c.href ? "page" : undefined}>
                 <FogImage src={c.image.src} alt="" width={c.image.width} height={c.image.height} sizes="200px" position={c.image.position} fog="bottom" className={styles.cardImg} />
                 <span className={styles.cardName}>{c.name}</span>
-              </button>
+              </a>
             ))}
           </div>
         </div>

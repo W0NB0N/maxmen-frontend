@@ -30,7 +30,7 @@ function CallTimer() {
 }
 
 /* ---- 1 · Phone mid-call, on a frosted plane over a Lume orb ---------------------------- */
-export function Phone() {
+export function Phone({ caller = bento.call.caller, chip = bento.call.chip }: { caller?: string; chip?: string }) {
   return (
     <div className={s.phoneStage} aria-hidden="true">
       <span className={s.phonePlane} />
@@ -45,7 +45,7 @@ export function Phone() {
             <span className={s.feedShade} />
             <span className={s.island} />
             <div className={s.callTop}>
-              <span className={s.callName}>{bento.call.caller}</span>
+              <span className={s.callName}>{caller}</span>
               <CallTimer />
             </div>
             <span className={s.selfView} />
@@ -60,7 +60,7 @@ export function Phone() {
           </div>
         </div>
       </div>
-      <span className={s.callChip}><i />{bento.call.chip}</span>
+      <span className={s.callChip}><i />{chip}</span>
     </div>
   );
 }
@@ -134,8 +134,8 @@ export function PlainBox() {
 }
 
 /* ---- 3 · Week strip: the check-in dot slides from Friday to Wednesday -------------------- */
-export function WeekCalendar() {
-  const c = bento.calendar;
+export function WeekCalendar({ after, to }: { after?: string; to?: number }) {
+  const c = { ...bento.calendar, ...(after ? { after } : {}), ...(to !== undefined ? { to } : {}) };
   return (
     <div className={s.calendar} aria-hidden="true">
       <div className={s.calHead}>
@@ -189,7 +189,8 @@ export function Notifications() {
 }
 
 /* ---- 5 · Care-team chat: plays like iMessage; on hover the team types a reply ------------- */
-export function Chat() {
+type Msg = { from: string; text: string };
+export function Chat({ messages = fitsLife.chat, reply = bento.chat.reply }: { messages?: readonly Msg[]; reply?: string }) {
   return (
     <div className={s.chat} aria-hidden="true">
       <div className={s.chatHead}>
@@ -199,12 +200,12 @@ export function Chat() {
       </div>
       <div className={s.thread}>
         <span className={s.stamp}>Today 9:41</span>
-        {fitsLife.chat.map((m, i) => (
+        {messages.map((m, i) => (
           <p key={i} className={s.msg} data-from={m.from} style={{ "--d": `${0.45 + i * 1.1}s` } as React.CSSProperties}>{m.text}</p>
         ))}
         <span className={s.replySlot}>
           <span className={s.typing}><i /><i /><i /></span>
-          <p className={`${s.msg} ${s.reply}`} data-from="team">{bento.chat.reply}</p>
+          <p className={`${s.msg} ${s.reply}`} data-from="team">{reply}</p>
         </span>
       </div>
       <div className={s.composer}>

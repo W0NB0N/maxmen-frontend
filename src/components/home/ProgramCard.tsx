@@ -1,6 +1,6 @@
 "use client";
 import { programs } from "@/content/site";
-import { useBooking } from "@/components/booking/BookingProvider";
+import Link from "next/link";
 import { FogImage } from "@/components/atmosphere/FogImage";
 import styles from "./Programs.module.css";
 
@@ -12,12 +12,11 @@ const Arrow = () => (
 
 /**
  * A program card: a photograph in mist with a deep frosted panel (light type, the concerns it
- * helps with as pills). The card holds exactly one <button>,
+ * helps with as pills). The card holds exactly one link to the program page,
  * laid over the whole card and named by the program heading, so the entire card opens the booking
- * flow with the program chosen while the markup stays valid (no block content inside a button).
+ * page while the markup stays valid (no block content inside a link).
  */
 export function ProgramCard({ card, index, tint }: { card: Card; index: number; tint: "warm" | "cool" }) {
-  const { openBooking } = useBooking();
   const id = `program-${card.program}`;
   const zoom = "zoom" in card.image ? card.image : null;
   return (
@@ -55,11 +54,9 @@ export function ProgramCard({ card, index, tint }: { card: Card; index: number; 
       </div>
 
       {/* The card's one button, laid over the whole card and named by the heading. */}
-      <button
-        type="button"
+      <Link
+        href={card.href}
         className={styles.hit}
-        onClick={() => openBooking(card.program)}
-        aria-haspopup="dialog"
         aria-labelledby={`${id}-name`}
         aria-describedby={`${id}-line ${id}-for ${id}-body`}
       />

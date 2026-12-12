@@ -505,3 +505,38 @@
   .lapUser { width: 30%; }
   .segBtn { min-width: 0; padding: 8px 13px; font-size: 13.5px; }
 }
+
+/* ---- Seven tiles (sexual health): adds the nutrition photo tile -------------------------- */
+.aNutri { grid-area: nutri; min-height: 380px; }
+.grid[data-layout="seven"] { grid-template-areas: "call call" "box box" "cal cal" "mode mode" "nutri nutri" "note note" "chat chat"; }
+@media (min-width: 640px) {
+  .grid[data-layout="seven"] {
+    grid-template-areas:
+      "call call call box box box"
+      "call call call cal cal cal"
+      "mode mode mode nutri nutri nutri"
+      "note note note nutri nutri nutri"
+      "chat chat chat chat chat chat";
+  }
+  .aNutri { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  .grid[data-layout="seven"] {
+    grid-template-rows: repeat(4, clamp(300px, 24vw, 340px));
+    grid-template-areas:
+      "call call call call call box box box box box box box"
+      "call call call call call cal cal cal cal cal cal cal"
+      "mode mode mode mode nutri nutri nutri nutri nutri nutri nutri nutri"
+      "note note note note chat chat chat chat chat chat chat chat";
+  }
+}
+
+/* Photo tiles: the copy sits at the foot, over a dark gradient. */
+.tile[data-bottom] { display: flex; flex-direction: column; justify-content: flex-end; }
+.tile[data-bottom] .copy { padding-bottom: 24px; }
+@media (min-width: 1024px) { .tile[data-bottom] .copy { padding-bottom: 28px; } }
+.tPhoto {
+  --title: var(--bone); --muted: rgba(245, 247, 245, 0.86);
+  --sheen: rgba(255, 236, 214, 0.24); --sheen-blend: screen; --edge-c: rgba(255, 240, 220, 0.9);
+  --bg: #3A2A1E;
+}

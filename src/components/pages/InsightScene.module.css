@@ -1,0 +1,161 @@
+/* Insight scene: night theme (data-theme="night" turns ink to Bone, teal to Lume). */
+.section { position: relative; isolation: isolate; background: var(--night); color: var(--ink); }
+.section[data-live] { height: calc((var(--n) * 85 + 60) * 1svh); }
+
+.stage { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-9) 0; }
+.section[data-live] .stage { position: sticky; top: 0; height: 100svh; padding: 0; display: grid; align-items: center; }
+.stage > :global(.field) { --grain-o: 0.14; }
+
+/* Atmosphere: a glow whose colour turns with the area, and mist at the top and foot. */
+.glow {
+  position: absolute; z-index: -1; right: -10%; top: 50%; width: min(1100px, 130vw); aspect-ratio: 1.3; translate: 0 -50%;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--g1), var(--g2) 50%, transparent);
+  transition: --g1 1.2s var(--ease-clear), --g2 1.2s var(--ease-clear), translate 1.6s var(--ease-clear);
+  --g1: rgba(142, 230, 207, 0.16); --g2: rgba(142, 230, 207, 0.05);
+}
+@property --g1 { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --g2 { syntax: "<color>"; inherits: false; initial-value: transparent; }
+.glow[data-tone="1"] { --g1: rgba(238, 148, 67, 0.15); --g2: rgba(201, 138, 75, 0.05); translate: -6% -46%; }
+.glow[data-tone="2"] { --g1: rgba(168, 196, 214, 0.16); --g2: rgba(142, 230, 207, 0.05); translate: 4% -54%; }
+.topfade, .bottomfade {
+  position: absolute; left: 0; right: 0; top: 0; height: 22%; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--night) 0%, rgba(10, 31, 34, 0.6) 40%, rgba(10, 31, 34, 0) 100%);
+}
+.bottomfade { top: auto; bottom: 0; rotate: 180deg; }
+
+/* ---- Layout -------------------------------------------------------------------------------- */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+.side, .panels, .panel { min-width: 0; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+}
+.title { font-size: var(--t-heading); max-width: 12ch; }
+.intro { margin-top: 18px; max-width: 40ch; font-size: 17px; line-height: 1.5; color: rgba(245, 247, 245, 0.72); }
+
+/* The list of areas: numbered, a rail fills under the one you're on. */
+.tabs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 2px; max-width: 420px; }
+.tab {
+  position: relative; width: 100%; display: grid; grid-template-columns: 34px 1fr; align-items: center;
+  padding: 11px 0 13px; text-align: left; font: inherit; color: rgba(245, 247, 245, 0.5);
+  background: none; border: 0; cursor: pointer; transition: color 500ms var(--ease);
+}
+.section:not([data-live]) .tab { cursor: default; color: rgba(245, 247, 245, 0.78); }
+.tab[data-active], .tab[data-done] { color: var(--ink); }
+.tab:focus-visible { outline: 2px solid var(--lume); outline-offset: 2px; border-radius: 8px; }
+.tabN { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.tabName { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; transition: translate 500ms var(--ease-clear); }
+.tab[data-active] .tabName { translate: 4px 0; }
+.tabRail { position: absolute; left: 34px; right: 0; bottom: 0; height: 1px; background: rgba(245, 247, 245, 0.12); overflow: hidden; }
+.tabRail i { display: block; height: 100%; background: linear-gradient(90deg, var(--lume), rgba(142, 230, 207, 0.4)); transform-origin: left; scale: 0 1; }
+@media (hover: hover) { .section[data-live] .tab:hover { color: var(--ink); } }
+
+/* ---- Panels -------------------------------------------------------------------------------- */
+.panels { display: grid; gap: var(--space-8); }
+.section[data-live] .panels { gap: 0; }
+.section[data-live] .panel { grid-area: 1 / 1; }
+.panel {
+  position: relative; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-card);
+  background: linear-gradient(160deg, rgba(245, 247, 245, 0.08), rgba(245, 247, 245, 0.025) 60%);
+  box-shadow: inset 0 1px 0 rgba(245, 247, 245, 0.16), inset 0 0 0 1px rgba(245, 247, 245, 0.07), 0 40px 80px -50px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: opacity 700ms var(--ease-clear), translate 900ms var(--ease-clear), filter 700ms var(--ease-clear);
+}
+.section[data-live] .panel:not([data-on]) { opacity: 0; translate: 0 28px; filter: blur(10px); pointer-events: none; }
+.section[data-live] .panel[data-before] { translate: 0 -28px; }
+.kicker { display: flex; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lume); }
+.kicker span { opacity: 0.6; }
+.value {
+  margin-top: 14px; font-family: var(--f-accent); font-weight: var(--accent-weight); letter-spacing: var(--accent-tracking);
+  font-size: clamp(54px, 4rem + 2.4vw, 104px); line-height: 0.92; color: var(--ink);
+}
+.unit { margin-left: 0.12em; font-size: 0.42em; letter-spacing: -0.02em; color: rgba(245, 247, 245, 0.72); }
+.claim { margin-top: 12px; max-width: 34ch; font-size: 17px; line-height: 1.45; color: rgba(245, 247, 245, 0.86); }
+.viz { margin-top: 24px; min-height: 120px; }
+.line { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(245, 247, 245, 0.1); font-size: 15px; line-height: 1.5; color: rgba(245, 247, 245, 0.7); max-width: 46ch; }
+.source { margin-top: 10px; font-size: 12px; color: rgba(245, 247, 245, 0.46); }
+.footnote { margin-top: 22px; max-width: 40ch; font-size: 12px; line-height: 1.5; color: rgba(245, 247, 245, 0.42); }
+
+/* Phones, live: a compact stage. The intro gives way, the areas become a scrolling row of chips. */
+@media (max-width: 899px) {
+  .section[data-live] .stage { align-items: start; padding-top: calc(var(--nav-h, 64px) + 12px); }
+  .section[data-live] .grid { gap: 16px; }
+  .section[data-live] .title { font-size: clamp(30px, 8vw, 40px); }
+  .section[data-live] .intro { display: none; }
+  .section[data-live] .tabs { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; max-width: none; }
+  .section[data-live] .tab { width: auto; display: flex; gap: 6px; padding: 7px 12px; border-radius: 99px; white-space: nowrap; background: rgba(245, 247, 245, 0.06); }
+  .section[data-live] .tab[data-active] { background: rgba(142, 230, 207, 0.18); }
+  .section[data-live] .tabName { font-size: 14px; translate: none; }
+  .section[data-live] .tabRail { display: none; }
+  .section[data-live] .panel { padding: 20px; }
+  .section[data-live] .value { font-size: clamp(44px, 13vw, 60px); }
+  .section[data-live] .claim { font-size: 15px; }
+  .section[data-live] .viz { margin-top: 16px; min-height: 0; }
+  .section[data-live] .line { display: none; }
+  .section[data-live] .footnote { display: none; }
+}
+
+/* ---- Charts: each draws when its panel is on ------------------------------------------------ */
+.panel { --on: 0; }
+.panel[data-on] { --on: 1; }
+
+/* Timeline: one comes first, the other follows. */
+.timeline { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 12px; padding-top: 34px; }
+.tlTrack { position: absolute; left: 7px; right: 7px; top: 14px; height: 2px; background: rgba(245, 247, 245, 0.12); }
+.tlTrack i { display: block; height: 100%; background: linear-gradient(90deg, var(--lume), var(--cta)); transform-origin: left; scale: var(--on) 1; transition: scale 1400ms var(--ease-clear) 300ms; }
+.tlNode { position: relative; font-size: 14px; font-weight: 500; color: var(--ink); }
+.tlNode[data-at="to"] { text-align: right; }
+.tlNode b { position: absolute; top: -27px; width: 16px; height: 16px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 0 6px rgba(142, 230, 207, 0.16), 0 0 18px rgba(142, 230, 207, 0.6); }
+.tlNode[data-at="from"] b { left: 0; }
+.tlNode[data-at="to"] b { right: 0; background: var(--cta); box-shadow: 0 0 0 6px rgba(238, 148, 67, 0.18), 0 0 18px rgba(238, 148, 67, 0.6); opacity: var(--on); transition: opacity 600ms var(--ease) 1500ms; }
+.tlGap { justify-self: center; align-self: start; margin-top: -30px; padding: 4px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--night); background: var(--ink); opacity: var(--on); translate: 0 calc((1 - var(--on)) * 6px); transition: opacity 600ms var(--ease) 900ms, translate 700ms var(--ease-clear) 900ms; }
+
+/* 100 dots, lit in reading order. */
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; max-width: 420px; }
+.dots span { aspect-ratio: 1; border-radius: 50%; background: rgba(245, 247, 245, 0.12); transition: background-color 300ms var(--ease) calc(var(--on) * var(--k) * 14ms); }
+.panel[data-on] .dots span[data-k="solid"] { background: var(--lume); box-shadow: 0 0 8px rgba(142, 230, 207, 0.5); }
+.panel[data-on] .dots span[data-k="soft"] { background: rgba(142, 230, 207, 0.38); }
+.dots small { grid-column: 1 / -1; margin-top: 8px; font-size: 12px; color: rgba(245, 247, 245, 0.5); }
+
+/* Bars */
+.bars { display: grid; gap: 14px; max-width: 460px; }
+.barRow { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; font-size: 14px; }
+.barLabel { color: rgba(245, 247, 245, 0.78); }
+.barRow b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.barTrack { grid-column: 1 / -1; grid-row: 2; height: 10px; border-radius: 99px; background: rgba(245, 247, 245, 0.08); overflow: hidden; }
+.barTrack i { display: block; height: 100%; border-radius: inherit; background: rgba(142, 230, 207, 0.55); transform-origin: left; scale: calc(var(--w) * var(--on)) 1; transition: scale 1200ms var(--ease-clear) calc(250ms + var(--k) * 200ms); }
+.barRow[data-last] .barTrack i { background: linear-gradient(90deg, #F2B57A, var(--cta)); }
+
+/* People: some lit. */
+.people { display: flex; flex-wrap: wrap; gap: 6px; max-width: 440px; }
+.people svg { width: 34px; height: 34px; fill: rgba(245, 247, 245, 0.14); transition: fill 500ms var(--ease) calc(200ms + var(--k) * 90ms), translate 600ms var(--ease-clear) calc(200ms + var(--k) * 90ms); }
+.people[data-of="5"] svg { width: 56px; height: 56px; }
+.panel[data-on] .people svg[data-lit] { fill: var(--cta); translate: 0 -4px; filter: drop-shadow(0 6px 14px rgba(238, 148, 67, 0.45)); }
+
+/* Decline line */
+.chart { width: 100%; max-width: 460px; overflow: visible; }
+.chart .area { fill: rgba(142, 230, 207, 0.08); opacity: var(--on); transition: opacity 900ms var(--ease) 600ms; }
+.chart .line { fill: none; stroke: var(--lume); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--on)); transition: stroke-dashoffset 1500ms var(--ease-clear) 200ms; }
+.chart .dot { fill: var(--cta); opacity: var(--on); transition: opacity 400ms var(--ease) 1500ms; }
+.chart .axis { stroke: rgba(245, 247, 245, 0.16); }
+.chart text { fill: rgba(245, 247, 245, 0.6); font-size: 12px; }
+
+/* Columns (trend over survey years) */
+.columns { display: flex; align-items: flex-end; gap: clamp(18px, 4vw, 40px); height: 190px; }
+.col { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 8px; height: 100%; width: 64px; }
+.col b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: var(--on); transition: opacity 500ms var(--ease) calc(700ms + var(--k, 0) * 200ms); }
+.col small { font-size: 12px; color: rgba(245, 247, 245, 0.6); }
+.colTrack { position: relative; width: 100%; height: 100%; }
+.colTrack i { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; border-radius: 12px 12px 4px 4px; background: rgba(142, 230, 207, 0.35); transform-origin: bottom; scale: 1 calc(var(--h) * var(--on)); transition: scale 1200ms var(--ease-clear) calc(200ms + var(--k) * 200ms); }
+.col[data-last] .colTrack i { background: linear-gradient(180deg, #F2B57A, var(--cta)); box-shadow: 0 0 24px rgba(238, 148, 67, 0.35); }
+
+/* Ring */
+.ring { position: relative; width: 168px; aspect-ratio: 1; }
+.ring svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke-width: 12; }
+.ring circle { stroke: rgba(245, 247, 245, 0.1); }
+.ring .ringOn { stroke: var(--cta); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--v) * var(--on)); transition: stroke-dashoffset 1500ms var(--ease-clear) 250ms; filter: drop-shadow(0 0 10px rgba(238, 148, 67, 0.45)); }
+.ring > span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring b { font-size: 26px; font-weight: 600; }
+.ring small { font-size: 12px; color: rgba(245, 247, 245, 0.6); }
+
+@media (prefers-reduced-motion: reduce) { .panel, .panel * { transition: none !important; } }

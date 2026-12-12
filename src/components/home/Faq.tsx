@@ -1,4 +1,4 @@
-import { faq, site } from "@/content/site";
+import { faq as homeFaq, site } from "@/content/site";
 import { BookButton } from "@/components/booking/BookButton";
 import { Field } from "@/components/atmosphere/Field";
 import { Glyph } from "@/components/atmosphere/Glyph";
@@ -9,7 +9,13 @@ import { PriceTag } from "@/components/ui/PriceTag";
 // reader friendly). Answers open and close smoothly in CSS where the browser can animate to auto
 // height (::details-content + interpolate-size); elsewhere they simply open. On desktop a frosted
 // glass booking card sits over its own light, beside the answers.
-export function Faq() {
+export type FaqData = {
+  title: { before: string; em: string };
+  items: readonly { q: string; a: string }[];
+  card: { kicker: string; title: string; detail: string; points: readonly string[] };
+};
+
+export function Faq({ data: faq = homeFaq }: { data?: FaqData }) {
   const { card } = faq;
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-title">
