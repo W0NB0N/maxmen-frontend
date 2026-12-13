@@ -412,8 +412,8 @@ and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/se
   line on what they do, then three glyph rows: qualifications (form), years of experience
   (calendar) and patients treated (team). The doctors' years add up to
   the "40+ years of combined clinical experience" proof line; keep the two in step.
-- **Doctors:** Dr Jitendar Verma (diabetologist), Dr Saksham Saxena (sexologist), Dr Hitesh Rathi
-  (endocrinologist). Qualifications, years and patient counts were drafted, not confirmed.
+- **Doctors:** Dr Jitendar Verma (andrologist, medical lead), Dr Saksham Saxena (urologist),
+  Dr Hitesh Rathi (endocrinologist). Qualifications, years and patient counts were drafted, not confirmed.
   The count reads "patients treated", not "successful cases": an outcome claim about doctors
   is restricted under the NMC conduct rules and the ASCI health-advertising guidelines.
 - **Verified seal (top right):** a 50 px holographic foil disc with no drop shadow, a slow conic turn of brand tints plus a

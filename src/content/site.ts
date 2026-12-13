@@ -180,8 +180,8 @@ export const experts = {
     // against the doctor's NMC / state council registration and records before launch (the card
     // carries a "Verified" seal). The years add up to the "40+ years of combined clinical
     // experience" in `proof` above.
-    { name: "Dr Jitendar Verma", quals: "MBBS, MD (General Medicine)", specialty: "Diabetologist", text: "Leads the medical team and reviews every care plan.", years: 18, patients: "6,000+", photo: "/photos/experts/doctor-1.webp" },
-    { name: "Dr Saksham Saxena", quals: "MBBS, MD (Psychiatry)", specialty: "Sexologist", text: "Treats erectile, ejaculatory and desire concerns.", years: 11, patients: "3,500+", photo: "/photos/experts/doctor-2.webp" },
+    { name: "Dr Jitendar Verma", quals: "MBBS, MS, MCh (Urology), Fellowship in Andrology", specialty: "Andrologist", text: "Leads the medical team. Treats erectile, desire and fertility concerns.", years: 18, patients: "6,000+", photo: "/photos/experts/doctor-1.webp" },
+    { name: "Dr Saksham Saxena", quals: "MBBS, MS, MCh (Urology)", specialty: "Urologist", text: "Treats ejaculatory, prostate and urinary concerns.", years: 11, patients: "3,500+", photo: "/photos/experts/doctor-2.webp" },
     { name: "Dr Hitesh Rathi", quals: "MBBS, MD, DM (Endocrinology)", specialty: "Endocrinologist", text: "Manages weight, blood sugar and hormones.", years: 15, patients: "5,000+", photo: "/photos/experts/doctor-3.webp" },
   ],
   // Fourth card: the wider team, shown as a team (no invented person or photo).
