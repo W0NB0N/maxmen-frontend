@@ -9,11 +9,15 @@
 // - Parallax: [data-parallax="0.12"] moves an element by ±12% of its height across its scroll range.
 // - Buttons ([data-btn]): the fill floods from the pointer's entry point; a light magnetic pull.
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { setLenis } from "@/lib/scroll";
 
 export function MotionRoot() {
+  // Set up again on every page: moving between pages in the app keeps this component mounted, and
+  // the new page's reveals, fields and parallax layers have to be found and observed.
+  const pathname = usePathname();
   useEffect(() => {
     const html = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,7 +153,8 @@ export function MotionRoot() {
     document.fonts?.ready.then(refresh);
     addEventListener("load", refresh, { once: true });
     html.dataset.motionReady = "";
+    requestAnimationFrame(refresh);
     return () => { cleanups.forEach((f) => f()); removeEventListener("load", refresh); };
-  }, []);
+  }, [pathname]);
   return null;
 }

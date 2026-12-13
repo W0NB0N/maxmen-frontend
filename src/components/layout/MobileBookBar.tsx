@@ -4,6 +4,7 @@
 // revealing the offer and the one Ember button. It folds back into the mark and sinks when it steps
 // aside whenever another booking button is on screen, and while the booking sheet is open.
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { BookButton } from "@/components/booking/BookButton";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { useSurfaceUnder } from "@/lib/surface";
@@ -35,6 +36,7 @@ export function MobileBookBar() {
   // view). Every pill button carries [data-btn]; those in the bar, the nav and dialogs don't count,
   // nor does one that is hidden (a scene can keep its button invisible until it clears in).
   const [atEnd, setAtEnd] = useState(false);
+  const pathname = usePathname(); // each page brings its own buttons: scan again
   useEffect(() => {
     const seen = new Set<Element>();
     let raf = 0;
@@ -59,7 +61,7 @@ export function MobileBookBar() {
     const t = window.setTimeout(scan, 2500); // late scenes
     window.addEventListener("scroll", schedule, { passive: true });
     return () => { io.disconnect(); window.clearTimeout(t); window.removeEventListener("scroll", schedule); cancelAnimationFrame(raf); };
-  }, []);
+  }, [pathname]);
   // Dock: once the footer's disclaimer comes up to the bar, the bar stops a little above it, in the
   // free space under the link columns, and scrolls up with the footer, so it never covers the legal
   // text. The footer's own layout is untouched.
