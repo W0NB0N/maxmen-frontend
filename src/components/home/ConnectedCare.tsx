@@ -37,7 +37,7 @@ const SV: Record<Sv, { k: string; program: Program; plan: string; body: string; 
     // A bathroom scale: body, dial, needle.
     ic: { s: <rect x="3" y="3" width="18" height="18" rx="3.5" />, c: <><path d="M7.5 10a4.5 4.5 0 0 1 9 0" /><path d="M12 10l1.8-2.2" /><path d="M8 16.5h8" /></> } },
   sh: { k: "Sexual health", program: "sexual-health", plan: "Private, expert-led sexual wellness",
-    body: "Speak privately with a doctor, get a plan built around you, and keep follow-ups going as things change.",
+    body: "Talk privately with a health consultant, get a doctor-reviewed plan, and keep follow-ups going as things change.",
     // Two linked rings: a couple, closeness.
     ic: { s: <><circle cx="8.8" cy="12" r="6" /><circle cx="15.2" cy="12" r="6" /></>, c: <circle cx="15.2" cy="12" r="6" /> } },
 };

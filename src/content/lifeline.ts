@@ -39,9 +39,9 @@ export const lifeline: LifelineData = {
   lead: "Four steps, from booking to a plan that grows with you. Each one handled privately.",
   stations: [
     { id: "pay", short: "Book for ₹69", title: "Book for ₹69", text: "A few private questions, then talk now or pick a time. Nothing on your statement says what it's for." },
-    { id: "doctor", short: "Consultation call", title: "Consultation call", text: "A plain WhatsApp confirmation, then 30 minutes with a registered doctor. Video or audio, your choice." },
-    { id: "plan", short: "Your plan", title: "A personalised, doctor-recommended plan", text: "Your doctor, therapist and nutritionist agree one plan, built around your life." },
-    { id: "ongoing", short: "Sessions and growth", title: "Sessions and growth", text: "Regular sessions and check-ins, and a plan that adjusts as you progress." },
+    { id: "doctor", short: "Talk it through", title: "Talk it through", text: "A plain WhatsApp confirmation, then 30 minutes with a health consultant. Video or audio, your choice." },
+    { id: "plan", short: "Your plan", title: "Get your doctor-reviewed plan", text: "Your doctor, therapist and nutritionist agree one plan, built around your life." },
+    { id: "ongoing", short: "Keep growing", title: "Keep growing", text: "Regular sessions and check-ins, and a plan that adjusts as you progress." },
   ] as readonly Station[],
   scenes: {
     otp: { label: "Enter your code", chip: { title: "Verified", meta: "No password needed" } },
@@ -53,9 +53,9 @@ export const lifeline: LifelineData = {
       pills: ["Video", "Audio"],
     },
     whatsapp: { from: "maxmen", message: "Your maxmen consultation is confirmed for Tue, 7:30 pm.", time: "7:02 pm" },
-    doctor: { chip: { title: "Call with Dr [Name]", meta: "Live · 12:04" } },
+    doctor: { chip: { title: "Call with your consultant", meta: "Live · 12:04" } },
     plan: { chip: { title: "Your plan is ready", meta: "3 experts · 1 plan" }, pills: ["Doctor", "Therapist", "Nutritionist"] },
     ongoing: { label: "Your sessions", tag: "Plan adjusted", chip: { title: "Next session", meta: "Thu · 7:30 pm" } },
   },
-  end: { title: "Your first step takes about two minutes.", text: "One unhurried, 30-minute conversation with a registered doctor." },
+  end: { title: "Your first step takes about two minutes.", text: "One unhurried, 30-minute conversation with a health consultant." },
 };

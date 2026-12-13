@@ -4,9 +4,12 @@
 export const site = {
   name: "maxmen",
   url: "https://www.maxmen.in", // [placeholder: production domain]
-  title: "maxmen · Men's health, privately",
+  // Search title and description name the programs (public page, see CLAUDE.md). Share previews stay neutral.
+  title: "Private men's health care online in India · maxmen",
   description:
-    "Private online care for Indian men, led by doctors. Start with a 30-minute root-cause call for ₹69.",
+    "Private care for men in India, for sexual health and weight loss. Start with a ₹69, 30-minute call, then a plan reviewed by a registered doctor.",
+  shareTitle: "maxmen · Men's health, privately",
+  shareDescription: "Private care for men in India. Start with one 30-minute call for ₹69.",
   cta: {
     label: "Book your Private Consultation",
     short: "Book consultation",
@@ -18,7 +21,7 @@ export const site = {
     { label: "How it works", href: "#how-it-works" },
     { label: "FAQ", href: "#faq" },
   ],
-  mobileBar: { price: "₹69", detail: "30 min with a doctor" },
+  mobileBar: { price: "₹69", detail: "30-min discovery call" },
   // Introductory pricing shown beside every booking button. LEGAL: the struck price must be a
   // genuine regular price actually charged (Consumer Protection Act / ASCI on reference pricing).
   offer: { was: "₹499", now: "₹69", note: "Introductory offer" },
@@ -90,7 +93,7 @@ export const programs = {
       image: { src: "/photos/programs/man-joy.webp", width: 1536, height: 1024, position: "42% 30%", alt: "A man laughing with his head tilted back, fist to his chest.", zoom: 0.8, bg: "linear-gradient(90deg, #8E5129 0%, #9B5A2E 50%, #A5612F 100%)" },
     },
   ],
-  unsure: "Not sure which one fits? That's normal. Book a private consultation and your doctor will point you the right way.",
+  unsure: "Not sure which one fits? That's normal. Book a private consultation and your health consultant will point you the right way.",
 } as const;
 
 // Section 4 · It's rarely just one thing. Tangle → untangle → one shared thread.
@@ -164,15 +167,15 @@ export const statement = {
 // qualification and registration number must be replaced with your real doctors before launch
 // (Telemedicine Practice Guidelines 2020: name, qualification, council registration).
 export const experts = {
-  title: { before: "Specialists in", em: "men's health." },
-  intro: "Every consultation is with a registered medical practitioner, and every plan is reviewed by a senior physician before it reaches you. You'll know who is treating you, with their qualifications and council registration, before your call begins.",
+  title: { before: "The people on your", em: "side." },
+  intro: "Every plan is reviewed by a registered doctor, and signed off by a senior physician, before it reaches you. You'll know who is treating you, with their qualifications and council registration, before your plan starts.",
   proof: [
     { title: "Verified registration", text: "Every doctor is registered with a State Medical Council" },
     { title: "Focused on men's health", text: "[X]+ years of combined clinical experience" },
     { title: "Reviewed, never rushed", text: "A senior physician signs off every plan" },
   ],
   people: [
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Medical lead", text: "[Specialty, e.g. internal medicine]. Leads root-cause consultations and personally reviews every care plan.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-1.webp" },
+    { name: "Dr [Name]", creds: "MBBS, MD", role: "Medical lead", text: "[Specialty, e.g. internal medicine]. Personally reviews every care plan before it reaches you.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-1.webp" },
     { name: "Dr [Name]", creds: "MBBS, MD", role: "Sexual health physician", text: "[Specialty]. Treats erectile, ejaculatory and desire concerns, working alongside your therapist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-2.webp" },
     { name: "Dr [Name]", creds: "MBBS, MD", role: "Metabolic health physician", text: "[Specialty]. Manages weight, blood sugar and energy, working alongside your nutritionist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-3.webp" },
   ],
@@ -204,17 +207,17 @@ export const faq = {
   title: { before: "Questions men actually", em: "ask." },
   items: [
     { q: "Will anyone find out?", a: "No. Your records are seen only by your care team, packaging is plain, and messages, emails and bank statements never name a condition. You decide what you share, item by item." },
-    { q: "What happens on the ₹69 call?", a: "Thirty minutes with a registered doctor, by video or audio. You talk it through your way, the doctor explains what they think sits behind it, and you leave with a clear next step." },
-    { q: "Do I have to sign up for anything after?", a: "No. The call is complete on its own. If a plan makes sense, your doctor explains what it involves and what it costs, and the decision is yours." },
-    { q: "Will I have to take medicines?", a: "Not necessarily. Many plans start with sleep, food, stress and movement. If your doctor thinks medicine would help, they'll explain why, and the choice stays with you." },
-    { q: "Who are the doctors?", a: "Registered medical practitioners in India. You'll see your doctor's name, qualification and State Medical Council registration number before your call." },
+    { q: "What happens on the ₹69 call?", a: "Thirty minutes with a health consultant, not a doctor, by video or audio. You talk it through your way, they help you see what sits behind it, and you leave with a clear next step. If you start a plan, a registered doctor reviews it." },
+    { q: "Do I have to sign up for anything after?", a: "No. The call is complete on its own. If a plan makes sense, your consultant explains what it involves and what it costs, and the decision is yours." },
+    { q: "Will I have to take medicines?", a: "Not by default. Most plans start with sleep, food, stress and movement. If your doctor thinks medicine would help, they'll explain why, and the choice stays with you." },
+    { q: "Who are the doctors?", a: "Registered medical practitioners in India. You'll see your doctor's name, qualification and State Medical Council registration number before your plan starts." },
     { q: "What if I need to cancel or reschedule?", a: "[Refund and reschedule policy to be confirmed.]" },
   ],
   card: {
     price: "₹69",
     kicker: "Still have questions?",
-    title: "Get your questions answered by an expert.",
-    detail: "30 minutes with a doctor",
+    title: "Ask them on a private call.",
+    detail: "30-minute discovery call",
     points: ["Video or audio, your choice", "No obligation after the call", "Private from the first click"],
   },
 } as const;
@@ -235,7 +238,7 @@ export const footer = {
   ],
   legal: ["Privacy policy", "Terms of use", "Refunds", "Medical disclaimer", "Grievance officer"],
   company: "[Company legal name] · CIN [number] · [Registered address]",
-  disclaimer: "maxmen provides online consultations with registered medical practitioners under the Telemedicine Practice Guidelines, 2020. It is not for emergencies: if you need urgent help, call 112 or go to your nearest hospital. Results vary from person to person.",
+  disclaimer: "maxmen arranges private online consultations and therapist-led programmes. The discovery call is with a health consultant, not a doctor. Doctor consultations are with independent registered medical practitioners under the Telemedicine Practice Guidelines, 2020. It is not for emergencies: if you need urgent help, call 112 or go to your nearest hospital. Results vary from person to person.",
   contact: "[care@maxmen.in]",
 } as const;
 

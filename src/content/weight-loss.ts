@@ -6,7 +6,7 @@ import type { Insight } from "./insights";
 import { nutritionPlate } from "./bento";
 
 export const wlMeta = {
-  title: "Weight loss for men, built around your day",
+  title: "Weight loss for men in India, built around your day",
   description: "Private weight loss care for men in India. A ₹69, 30-minute call with a health consultant, then a doctor-reviewed plan built around Indian food and your hours.",
   shareTitle: "Private care for men · maxmen",
   shareDescription: "Private care for men in India. Start with one 30-minute call for ₹69.",
@@ -76,9 +76,9 @@ export const notJustYou: Insight = {
   footnote: "The waist figure covers adults over 20; the other two are for men.",
 };
 
-/* ---- Fix your diet, not your life ------------------------------------------------------------ */
+/* ---- The food you love, planned better ------------------------------------------------------------ */
 export const plate = {
-  title: { before: "Fix your diet, not your", em: "life." },
+  title: { before: "The food you love, planned", em: "better." },
   text: "You won't be told to give up rice, roti or chai. Your nutritionist rebalances the plate you already eat and fits it around the hours you actually work.",
   tags: ["More protein, same dal", "Smarter carbs", "Timed to your shifts"],
   points: [
@@ -151,7 +151,7 @@ export const wlFaq = {
     { q: "Is the ₹69 call with a doctor?", a: "No. It's a private, 30-minute discovery call with a health consultant, by video or audio. They listen, help you see what's behind the weight, and explain the plan that fits. A doctor reviews your plan once you start." },
     { q: "Do you prescribe weight-loss injections or pills?", a: "Not by default. Your plan is built on food, movement, sleep and stress, with a doctor overseeing it. If your doctor thinks medication would help, they'll explain why, and the choice is yours." },
     { q: "Will I have to give up the food I like?", a: "No. Your nutritionist plans around what you already eat at home, rice, roti and chai included, so the plan fits your family's kitchen." },
-    { q: "What happens after the call?", a: "You get a clear recommendation for a plan, and you decide. There's no obligation to start, and nothing is charged beyond the ₹69." },
+    { q: "What happens after the call?", a: "You get a clear recommendation for a plan, and you decide. There's no obligation to start, and you pay nothing more unless you choose a plan." },
     { q: "What's in the home training kit?", a: "[Kit contents to be confirmed.] It arrives in a plain box, with nothing on the outside to say what it's for." },
     { q: "I've tried everything. Why would this be different?", a: "Most attempts work on one thing at a time. Here a doctor, a therapist and a nutritionist work on sleep, stress, food and movement together, and adjust the plan as your weeks change." },
   ],
@@ -159,12 +159,12 @@ export const wlFaq = {
     kicker: "Still have questions?",
     title: "Ask them on the call. That's what it's for.",
     detail: "30-minute discovery call",
-    points: ["Video or audio, your choice", "No obligation after the call", "Nothing else charged"],
+    points: ["Video or audio, your choice", "No obligation after the call", "Nothing charged without your yes"],
   },
 };
 
 export const wlClosing = {
-  title: { before: "Not more willpower. A better", em: "plan." },
+  title: { before: "Stop trying harder. Start with a", em: "plan." },
   sub: "30 private minutes with a health consultant. Video or audio, your choice.",
   cut: 3,
 };

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: site.title, template: "%s · maxmen" },
   description: site.description,
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: "maxmen", title: site.title, description: site.description, locale: "en_IN" },
+  openGraph: { type: "website", siteName: "maxmen", title: site.shareTitle, description: site.shareDescription, locale: "en_IN" },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
 };

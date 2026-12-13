@@ -29,7 +29,7 @@ export const nightCopy = {
 } as const;
 
 export const programsCopy = {
-  intro: "Both start the same way: one private, 30-minute conversation with a doctor.",
+  intro: "Both start the same way: one private, 30-minute call with a health consultant.",
 } as const;
 
 export const statementCopy = {
