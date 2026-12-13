@@ -14,7 +14,7 @@ type Img = { src: string; width: number; height: number; position?: string };
 export type HeroData = { title: { before: string; em: string; after: string }; brand: string; desktop: Img; phone: Img };
 const HOME: HeroData = {
   title: homeHero.title, brand: homeHero.brand, desktop: { ...homeHero.image.desktop, position: "55% 45%" },
-  phone: { src: "/photos/hero-sunlight.jpg", width: 1024, height: 1536, position: "50% 30%" },
+  phone: { src: "/photos/hero/man-golden-light-tall.webp", width: 1024, height: 1536, position: "50% 30%" },
 };
 
 export function Hero({ data = HOME }: { data?: HeroData }) {
@@ -42,7 +42,7 @@ export function Hero({ data = HOME }: { data?: HeroData }) {
     };
   }, []);
 
-  // Art direction: the couple on wide screens; on phones a portrait of one man in golden light.
+  // Art direction: the man in golden light, wide on large screens and a tall crop on phones.
   // The photo is mood, not information (the headline carries the message), so its alt is empty.
   const { phone } = hero;
   const image = { desktop: hero.desktop };

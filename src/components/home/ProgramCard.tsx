@@ -18,7 +18,8 @@ const Arrow = () => (
  */
 export function ProgramCard({ card, index, tint }: { card: Card; index: number; tint: "warm" | "cool" }) {
   const id = `program-${card.program}`;
-  const zoom = "zoom" in card.image ? card.image : null;
+  // Optional: zoom < 1 pulls a landscape photo back inside the card, a plain wall (bg) around it.
+  const zoom = "zoom" in card.image ? (card.image as unknown as { zoom: number; bg: string }) : null;
   return (
     <article
       className={styles.card}

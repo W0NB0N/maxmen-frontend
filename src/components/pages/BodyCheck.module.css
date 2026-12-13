@@ -65,29 +65,33 @@
 /* A safe pace */
 .pace {
   padding: 18px 18px 14px; border-radius: 22px;
-  background: radial-gradient(80% 90% at 100% 0%, rgba(246, 210, 176, 0.5), transparent 70%), rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(14, 42, 45, 0.05);
+  /* gold: lifts the result off the white card */
+  background: radial-gradient(70% 120% at 100% 0%, rgba(255, 246, 232, 0.9), transparent 60%),
+    linear-gradient(135deg, #FBEAD0 0%, #F4D3A4 55%, #ECBF85 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(176, 110, 40, 0.18), 0 18px 34px -22px rgba(154, 95, 39, 0.55);
 }
 /* Now → first goal on the left, the seal on the right */
 .goal { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .fromTo { display: flex; align-items: flex-end; gap: 10px; min-width: 0; }
 .goal p { display: grid; gap: 4px; }
-.drop { flex: none; width: clamp(44px, 9vw, 64px); margin-bottom: 4px; overflow: visible; }
-.dropLine { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.06 0.06; opacity: 0.7; }
-.dropHead { fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.drop { position: relative; flex: none; display: flex; align-items: center; width: clamp(48px, 9vw, 72px); height: 32px; margin-bottom: 6px; }
+.drop i { flex: 1; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, rgba(14, 42, 45, 0), rgba(14, 42, 45, 0.35)); }
+.drop b { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 14px -6px rgba(14, 42, 45, 0.55); }
+.drop svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .goal p small { font-size: 12.5px; font-weight: 500; color: var(--ink-muted); }
 .goal p b { font-weight: 300; font-size: clamp(2rem, 1.6rem + 1vw, 2.6rem); letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .goal p[data-to] b { color: var(--teal); }
 .goal p span { margin-left: 3px; font-size: 0.38em; letter-spacing: 0; color: var(--ink-muted); }
 .seal { position: relative; width: clamp(118px, 30vw, 138px); aspect-ratio: 1; display: grid; place-items: center; }
 .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sealRim { fill: #F2D3B2; stroke: rgba(180, 86, 28, 0.25); stroke-width: 1; stroke-dasharray: 1.5 2.5; }
+.sealRim { fill: #E9B47E; stroke: rgba(180, 86, 28, 0.25); stroke-width: 1; stroke-dasharray: 1.5 2.5; }
 .sealFace { fill: #FFF8F0; stroke: rgba(180, 86, 28, 0.18); stroke-width: 1; }
-.seal text { font-size: 8.6px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: #8A4A22; }
+.seal text { font-size: 8.6px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: #6E3512; }
 .seal svg text { transform-origin: 60px 60px; animation: sealTurn 40s linear infinite; }
 .seal b { position: relative; display: grid; justify-items: center; line-height: 1; }
 .seal em { font-style: normal; font-weight: 300; font-size: 30px; letter-spacing: -0.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.seal small { margin-top: 2px; font-size: 12px; font-weight: 600; color: #8A4A22; }
+.seal small { margin-top: 2px; font-size: 12px; font-weight: 600; color: #6E3512; }
 @keyframes sealTurn { to { rotate: 360deg; } }
 @media (max-width: 480px) { .goal { gap: 8px; } .fromTo { gap: 6px; } .goal p b { font-size: 1.7rem; } .seal { width: 104px; } }
 .paceOk { display: flex; gap: 12px; align-items: center; }

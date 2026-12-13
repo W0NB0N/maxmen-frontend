@@ -3,7 +3,7 @@
 // Anything in [brackets] is a placeholder.
 import { lifeline, type LifelineData } from "./lifeline";
 import type { Insight } from "./insights";
-import { nutritionPlate } from "./bento";
+import { medication } from "./bento";
 
 export const wlMeta = {
   title: "Weight loss for men in India, built around your day",
@@ -35,11 +35,12 @@ export const bodyCheck = {
   globalStatus: ["Underweight", "Healthy", "Overweight", "Obese"],
   indianShort: ["Under", "Healthy", "Overweight", "Obese"],
   pace: 0.5, // kg a week, the conservative end of the 0.5 to 1 kg guideline
-  capShare: 0.1, // programmes like these average up to 10% of body weight
+  capShare: 0.2, // the first goal shown: at most 20% of body weight...
+  goalBmi: 21, // ...and never below BMI 21, the middle of the Indian healthy range
   sealText: "Safe pace · 0.5 kg a week · Doctor-reviewed",
   inRange: { title: "You're in the healthy range.", text: " Your plan can focus on strength and energy." },
   cta: { before: "Get in shape", em: "now." },
-  footnote: "BMI on the Indian scale: healthy from 18 to 22.9, overweight from 23, obese from 25 (2009 consensus statement for Asian Indians, JAPI). BMI is a screening measure, not a diagnosis. The pace is an estimate from published research on lifestyle programmes, not a promise: guidelines advise 0.5 to 1 kg a week, and programmes like these average up to 10% of body weight in a year. Your doctor sets your real target. Not for people under 18 or who are pregnant.",
+  footnote: "BMI on the Indian scale: healthy from 18 to 22.9, overweight from 23, obese from 25 (2009 consensus statement for Asian Indians, JAPI). BMI is a screening measure, not a diagnosis. The pace is an estimate from published research on lifestyle programmes, not a promise: guidelines advise 0.5 to 1 kg a week, and programmes like these average up to 10% of body weight in a year. The first goal shown here is capped at 20% of body weight and a BMI of 21; your doctor sets your real target and the time it takes. Not for people under 18 or who are pregnant.",
 };
 
 /* ---- It's not just you: three figures, each drawn -------------------------------------------- */
@@ -97,17 +98,10 @@ export const wlBento = {
   call: { title: "Your doctor oversees your plan.", note: "A registered doctor reviews it, and you meet them on a call.", caller: "Your doctor" },
   box: { title: "Plain box, quiet notifications.", note: "Nothing on the outside to say what it is. [Kit contents to be confirmed]" },
   cal: { title: "Moves with your week.", note: "A home training kit, and check-ins that shift when work does.", after: "Check-in moved to Thursday", to: 3 },
-  life: {
-    title: "Lifestyle first.",
-    note: "Medicine only if your doctor advises it, and the choice is yours.",
-    // Landscape photo in a narrow tile: anchored on his face so the head is never cut.
-    photo: { src: "/photos/programs/man-joy.webp", width: 1536, height: 1024, position: "50% 8%" },
-    chips: [{ icon: "check", text: "Food · Sleep · Movement · Stress" }] as const,
-  },
+  pills: medication,
   nutri: {
     title: "Your nutritionist plans around the food at home.",
-    note: "Rice, roti and chai stay.",
-    plate: nutritionPlate,
+    note: "Built around your kitchen and your working hours.",
   },
   chat: {
     title: "Your therapist works on stress and sleep.",

@@ -161,6 +161,15 @@
   --muted: #3A4A46;
 }
 
+/* The nutrition tile: deep petrol to night, warm light low on the right behind the photo. */
+.tMeal {
+  --title: var(--bone); --muted: rgba(245, 247, 245, 0.78);
+  --sheen: rgba(255, 236, 214, 0.2); --sheen-blend: screen; --edge-c: rgba(255, 226, 196, 0.85);
+  --bg: radial-gradient(55% 80% at 85% 90%, rgba(154, 95, 39, 0.55) 0%, transparent 70%),
+    linear-gradient(165deg, #1A4447 0%, var(--ink) 50%, var(--night) 100%);
+  --orb-c: rgba(142, 230, 207, 0.14); --orb-w: 70%; --orb-x: 10%; --orb-y: 0%;
+}
+
 /* ---- 1 · Phone ------------------------------------------------------------------------- */
 .phoneStage { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: grid; justify-items: center; }
 .device {
@@ -514,7 +523,7 @@
 }
 
 /* ---- Sexual health: the six-tile grid, every tile full width on phones, the plate tile last ---- */
-.aPlate { grid-area: chat; min-height: 640px; }
+.aPlate { grid-area: chat; min-height: 620px; }
 .grid[data-layout="sh"] { grid-template-areas: "call call" "box box" "cal cal" "note note" "mode mode" "chat chat"; }
 .grid[data-layout="sh"] .aCal { min-height: 380px; }
 .grid[data-layout="sh"] .aMode { min-height: 360px; }
@@ -549,4 +558,20 @@
   --title: var(--bone); --muted: rgba(245, 247, 245, 0.86);
   --sheen: rgba(255, 236, 214, 0.24); --sheen-blend: screen; --edge-c: rgba(255, 240, 220, 0.9);
   --bg: #3A2A1E;
+}
+
+/* A medication tile in the middle row (homepage, weight loss) needs a taller row: copy above, the
+   switch and the finger behind the glass below. */
+@media (min-width: 1024px) {
+  .grid:not([data-layout]):has(.aCal[data-med]), .grid[data-layout="six"]:has(.aCal[data-med]) {
+    grid-template-rows: clamp(300px, 24vw, 340px) clamp(400px, 31vw, 440px) clamp(300px, 24vw, 340px);
+  }
+  .grid[data-layout="sh"]:has(.aCal[data-med]) {
+    grid-template-rows: clamp(300px, 24vw, 340px) clamp(400px, 31vw, 440px) clamp(400px, 30vw, 430px);
+  }
+}
+
+/* The nutrition tile: keep the title clear of the glass cards that drop in at 37% of the width. */
+@media (min-width: 1024px) {
+  .tMeal .copy { max-width: min(30ch, calc(37% - 64px)); }
 }

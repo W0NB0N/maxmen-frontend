@@ -9,8 +9,9 @@
 import { useRef } from "react";
 import { Field } from "@/components/atmosphere/Field";
 import { fitsLife } from "@/content/site";
-import { bento } from "@/content/bento";
-import { Phone, PlainBox, WeekCalendar, Notifications, Chat, CallMode } from "./bento/Objects";
+import { bento, medication } from "@/content/bento";
+import { Phone, PlainBox, WeekCalendar, Chat, CallMode } from "./bento/Objects";
+import { MedSwitch } from "./bento/MedSwitch";
 import { useTiles } from "./bento/useTiles";
 import styles from "./FitsLife.module.css";
 
@@ -78,8 +79,9 @@ export function FitsLife({ title = fitsLife.title, lead = bento.lead, layout = "
           <Tile area="aBox" tone="tBox" i={1} title={cards.box} note={bento.box.note} liveDelay={500}>
             <PlainBox />
           </Tile>
+          <MedSwitch area="aCal" i={2} skin="master" photo="master" {...medication} />
           <Tile
-            area="aCal" tone="tCal" i={2} title={cards.calendar} liveDelay={900}
+            area="aNote" tone="tCal" i={3} title={cards.calendar} liveDelay={900}
             before={
               // The sunrise run, pre-blurred (public/photos/fog, ~2 KB): no live blur on photographs.
               // eslint-disable-next-line @next/next/no-img-element
@@ -87,9 +89,6 @@ export function FitsLife({ title = fitsLife.title, lead = bento.lead, layout = "
             }
           >
             <WeekCalendar />
-          </Tile>
-          <Tile area="aNote" tone="tNote" i={3} title={bento.notify.title} note={bento.notify.note} liveDelay={900}>
-            <Notifications />
           </Tile>
           <Tile area="aMode" tone="tMode" i={4} title={bento.mode.title} note={bento.mode.note}>
             <CallMode />

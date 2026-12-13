@@ -33,11 +33,11 @@ export const hero = {
   title: { before: "Feel like", em: "yourself", after: "again." },
   // Small line, bottom left of the photo.
   brand: "Private, doctor-led care for men in India.",
-  // One full-bleed image. Couple image for now, until the owner sends the final hero.
+  // One full-bleed image. Darkened about 20% in the file itself, so the centred line reads over the face.
   image: {
-    desktop: { src: "/photos/hero/couple-close.webp", width: 1672, height: 941, position: "50% 45%" },
-    mobile: { src: "/photos/hero/couple-close.webp", width: 1672, height: 941, position: "54% 50%" },
-    alt: "A couple close together, foreheads touching and eyes closed, her hand resting on his cheek in warm evening light.",
+    desktop: { src: "/photos/hero/man-golden-light.webp", width: 1672, height: 941, position: "50% 40%" },
+    mobile: { src: "/photos/hero/man-golden-light.webp", width: 1672, height: 941, position: "52% 40%" },
+    alt: "A man with his eyes closed and his face turned up to warm evening light, against a clear blue sky.",
   },
 } as const;
 
@@ -81,7 +81,7 @@ export const programs = {
       // What it helps with, shown as pills.
       concerns: ["Erectile dysfunction", "Early ejaculation", "Low desire"],
       body: "A doctor and a therapist work on it together, privately and at a pace that suits you.",
-      image: { src: "/photos/programs/hand-rings.webp", width: 1122, height: 1402, position: "50% 42%", alt: "A woman's hand, wearing two gold rings, resting on a man's shoulder in warm light." },
+      image: { src: "/photos/programs/embrace-back.webp", width: 1122, height: 1402, position: "50% 30%", alt: "A woman's hand on a man's bare back in a close embrace." },
     },
     {
       program: "weight-loss" as Program,
@@ -90,8 +90,7 @@ export const programs = {
       line: "Built for the life you already have.",
       concerns: ["Belly fat", "Stubborn weight", "Low energy"],
       body: "Planned around Indian food, your work hours and the way you actually live.",
-      // zoom < 1 pulls the photo back inside the card; the plain studio wall (bg) fills around it.
-      image: { src: "/photos/programs/man-joy.webp", width: 1536, height: 1024, position: "42% 30%", alt: "A man laughing with his head tilted back, fist to his chest.", zoom: 0.8, bg: "linear-gradient(90deg, #8E5129 0%, #9B5A2E 50%, #A5612F 100%)" },
+      image: { src: "/photos/programs/man-sweat.webp", width: 1024, height: 1536, position: "50% 28%", alt: "A man in a sleeveless top after a workout, head tilted back, eyes closed, against an orange wall." },
     },
   ],
   unsure: "Not sure which one fits? That's normal. Book a private consultation and your health consultant will point you the right way.",

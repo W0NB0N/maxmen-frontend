@@ -154,8 +154,8 @@ export function CodeField({ busy, error, dead, resendIn, expiresIn, onSubmit, on
 /* ---- Concern category cards ----------------------------------------------------------------- */
 // Photographs for the categories we know; any category the API adds later gets a quiet tint.
 const ART: Record<string, { src: string; pos: string }> = {
-  sexual_health: { src: "/photos/programs/hand-rings.webp", pos: "50% 42%" },
-  fat_loss: { src: "/photos/programs/man-joy.webp", pos: "42% 30%" },
+  sexual_health: { src: "/photos/programs/embrace-back.webp", pos: "50% 30%" },
+  fat_loss: { src: "/photos/programs/man-sweat.webp", pos: "50% 28%" },
 };
 
 export function CategoryCards({ options, onPick }: { options: Option[]; onPick: (o: Option) => void }) {

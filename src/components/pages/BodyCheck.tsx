@@ -190,7 +190,8 @@ export function BodyCheck() {
     const band = bmi < 18 ? 0 : bmi < 23 ? 1 : bmi < 25 ? 2 : 3;
     const global = bmi < 18.5 ? 0 : bmi < 25 ? 1 : bmi < 30 ? 2 : 3;
     const lo = Math.ceil(18 * m2), hi = Math.floor(22.9 * m2);
-    const lose = Math.floor(Math.min(W - 22.9 * m2, C.capShare * W));
+    // First goal: the capped share of body weight, never below the middle of the healthy range.
+    const lose = Math.floor(Math.min(W - C.goalBmi * m2, C.capShare * W));
     return { W, bmi, band, global, lo, hi, lose };
   }, [kg, cm]);
 
@@ -236,10 +237,11 @@ export function BodyCheck() {
                 <div className={styles.goal}>
                   <div className={styles.fromTo}>
                     <p><small>Now</small><b>{r.W}<span>kg</span></b></p>
-                    <svg className={styles.drop} viewBox="0 0 64 40" aria-hidden="true">
-                      <path className={styles.dropLine} d="M4 8C22 8 30 32 54 32" pathLength={1} />
-                      <path className={styles.dropHead} d="M48 26l7 6-7 6" />
-                    </svg>
+                    {/* the site's round arrow, on a short line */}
+                    <span className={styles.drop} aria-hidden="true">
+                      <i />
+                      <b><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg></b>
+                    </span>
                     <p data-to><small>First goal</small><b>{r.W - r.lose}<span>kg</span></b></p>
                   </div>
                   <span className={styles.seal} role="img" aria-label={`About ${r.lose} kilograms to lose, ${C.sealText.toLowerCase()}`}>

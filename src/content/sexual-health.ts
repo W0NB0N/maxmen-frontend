@@ -5,7 +5,7 @@
 import { lifeline } from "./lifeline";
 import type { LifelineData } from "./lifeline";
 import type { Beat } from "./insights";
-import { nutritionPlate } from "./bento";
+import { medication } from "./bento";
 
 export const shMeta = {
   title: "Online sexual health care for men",
@@ -158,16 +158,10 @@ export const shBento = {
       foot: "Next therapy session · Thu 7:30 pm",
     },
   },
-  pills: {
-    title: "Medication only if you need it",
-    note: "Medicine only if your doctor advises it, and only if you say yes.",
-    card: { title: "Medication", meta: "Off unless you choose", tag: "Your choice" },
-  },
+  pills: medication,
   nutri: {
     title: "The food you love, planned better.",
     note: "Your nutritionist works with the food at home.",
-    plate: nutritionPlate,
-
   },
 };
 

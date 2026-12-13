@@ -1,0 +1,89 @@
+/* Medication switch tile. Sits on FitsLife's .tile (radius, shadow, tilt, sheen, edge, grain). */
+@property --tap { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.med {
+  /* skin: master (default) */
+  --title: var(--ink); --muted: #3F4C49; --accent: var(--teal);
+  --frost-c: rgba(245, 247, 245, 0.3); --reed-hi: rgba(255, 255, 255, 0.55); --reed-lo: rgba(14, 42, 45, 0.1);
+  --track: rgba(14, 42, 45, 0.14); --track-edge: rgba(14, 42, 45, 0.1);
+  --chip-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.26));
+  --chip-edge: rgba(255, 255, 255, 0.75); --focus: var(--teal);
+  --card-bg: #EDEAE3; --bg: var(--card-bg);
+  cursor: pointer; height: 100%; min-height: 440px;
+  animation: tap 4.2s var(--ease-clear) 1.6s infinite;
+}
+.med[data-skin="sh"] {
+  --title: var(--bone); --muted: rgba(245, 247, 245, 0.74); --accent: #A9C3E3;
+  --frost-c: rgba(169, 195, 227, 0.08); --reed-hi: rgba(220, 232, 250, 0.22); --reed-lo: rgba(0, 0, 0, 0.28);
+  --track: rgba(245, 247, 245, 0.16); --track-edge: rgba(245, 247, 245, 0.14);
+  --chip-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)), rgba(14, 22, 38, 0.3); --chip-edge: rgba(255, 255, 255, 0.2);
+  --focus: #A9C3E3; --card-bg: #121C2E;
+  --sheen: rgba(169, 195, 227, 0.2); --sheen-blend: screen; --edge-c: rgba(169, 195, 227, 0.85);
+}
+.med[data-skin="wl"] { --accent: #B5482C; --frost-c: rgba(247, 240, 232, 0.3); --reed-lo: rgba(90, 30, 14, 0.1); --focus: #B5482C; --card-bg: #EFE6DB; }
+
+/* Photos: the product (revealed) and the finger (behind the glass). The canvas draws both when WebGL runs. */
+.reveal, .glass, .gl { position: absolute; inset: 0; pointer-events: none; }
+.reveal { z-index: 0; }
+.glass { z-index: 1; transition: opacity 0.9s var(--ease-clear); }
+.gl { z-index: 1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.4s var(--ease); }
+.reveal img, .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reveal img { opacity: 0; filter: blur(14px); scale: 1.06; transition: opacity 0.9s var(--ease-clear) 0.15s, filter 1.1s var(--ease-clear) 0.15s, scale 1.4s var(--ease-clear) 0.1s; }
+.med[data-on] .reveal img { opacity: 1; filter: blur(0); scale: 1; }
+.fallback { object-position: 52% 85%; scale: 1.12; filter: blur(9px) saturate(1.1); }
+.med[data-on] .glass { opacity: 0; }
+.frost { position: absolute; inset: 0; background: var(--frost-c); }
+.lines { position: absolute; inset: 0; opacity: 0.6;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 17px, var(--reed-hi) 18px, var(--reed-lo) 19px); }
+.med[data-gl] .gl { opacity: 1; }
+.med[data-gl] .glass, .med[data-gl] .reveal { visibility: hidden; }
+
+/* Readability behind the copy */
+.scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card-bg) 82%, transparent) 0, color-mix(in oklab, var(--card-bg) 55%, transparent) 20%, transparent 44%); }
+
+/* Copy: FitsLife's title and note, with the accent word and two notes that swap */
+.copy { position: absolute; z-index: 3; left: 0; top: 0; max-width: 36ch; }
+.title em { font-family: var(--f-accent); font-style: normal; font-weight: var(--accent-weight); letter-spacing: -0.04em; color: var(--accent); }
+.notes { display: grid; margin-top: 8px; }
+.note { grid-area: 1 / 1; margin-top: 0; max-width: 31ch; transition: opacity 0.6s var(--ease-clear), translate 0.8s var(--ease-clear), filter 0.8s var(--ease-clear); }
+.note[data-note="on"] { opacity: 0; translate: 0 8px; filter: blur(4px); }
+.med[data-on] .note[data-note="off"] { opacity: 0; translate: 0 -8px; filter: blur(4px); }
+.med[data-on] .note[data-note="on"] { opacity: 1; translate: 0 0; filter: blur(0); transition-delay: 0.25s; }
+
+/* The switch */
+.ctl { position: absolute; z-index: 3; left: 50%; top: 58%; translate: -50% -50%; display: grid; gap: 10px; justify-items: center; }
+.state {
+  position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 500; letter-spacing: -0.005em; color: var(--title); white-space: nowrap;
+  background: var(--chip-bg); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px var(--chip-edge), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px -12px rgba(14, 42, 45, 0.3);
+}
+.sw {
+  position: relative; width: 104px; height: 60px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+  background: var(--chip-bg); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px var(--chip-edge), inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(14, 42, 45, 0.08),
+    0 14px 30px -12px rgba(14, 42, 45, 0.28), 0 40px 80px -36px rgba(14, 42, 45, 0.36);
+  transition: box-shadow 0.6s var(--ease-clear);
+}
+.sw::before { content: ""; position: absolute; inset: 7px; border-radius: 999px; background: var(--track);
+  box-shadow: inset 0 1px 3px rgba(14, 42, 45, 0.2), inset 0 0 0 1px var(--track-edge); transition: background 0.6s var(--ease-clear); }
+.knob { position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(160deg, #FFFFFF, #E9EEEC);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(14, 42, 45, 0.2), 0 8px 16px -6px rgba(14, 42, 45, 0.4);
+  translate: calc(var(--tap) * 6px) 0; transition: translate 0.7s var(--ease-clear), background 0.6s var(--ease-clear); }
+.med[data-on] .sw::before { background: var(--accent); }
+.med[data-on] .knob { translate: 44px 0; }
+.sw:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (hover: hover) { .med:not([data-on]):hover .knob { translate: 9px 0; } }
+
+/* The "tap": the finger leans in, the knob nudges, then both settle */
+@keyframes tap { 0%, 55%, 100% { --tap: 0; } 68% { --tap: 1; } 74% { --tap: 0.7; } 80% { --tap: 1; } 92% { --tap: 0; } }
+.med[data-on] { animation: none; }
+
+@media (min-width: 1024px) { .med { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .med { animation: none; }
+  .reveal img, .glass, .note, .knob, .sw::before { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .reveal img { filter: none; scale: 1; }
+}

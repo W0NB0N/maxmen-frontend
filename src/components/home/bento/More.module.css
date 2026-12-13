@@ -33,10 +33,6 @@
 .pFoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 12.5px; }
 .pFoot i { width: 7px; height: 7px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 10px 2px rgba(142, 230, 207, 0.55); }
 
-/* ---- A switch (the medication card keeps it off) ---- */
-.toggle { position: relative; flex: none; width: 34px; height: 20px; border-radius: 99px; background: rgba(14, 42, 45, 0.14); transition: background-color 500ms var(--ease); }
-.toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(14, 42, 45, 0.3); transition: translate 600ms var(--spring); }
-
 /* ---- Photo fill ---------------------------------------------------------------------------- */
 .photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; scale: calc(1.02 + var(--on) * 0.04); transition: scale 1400ms var(--ease-clear); }
 .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 12, 6, 0.08) 0%, rgba(20, 12, 6, 0) 36%, rgba(20, 12, 6, 0.72) 100%); }
@@ -51,34 +47,3 @@
 }
 .chip i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--lume); color: var(--ink); }
 .chip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* ---- Medication: a white card; the strip and syringe rest on a sky tray, the switch stays off -- */
-.med {
-  position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; max-width: 380px;
-  padding: 8px 8px 4px; border-radius: 22px; color: var(--ink);
-  background: linear-gradient(170deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8));
-  box-shadow: inset 0 1px 0 #fff, 0 26px 44px -28px rgba(14, 42, 45, 0.45);
-  translate: 0 calc(var(--on) * -6px); transition: translate 700ms var(--spring);
-}
-@media (min-width: 1024px) { .med { left: 22px; right: 22px; bottom: 20px; } .medArt { height: 150px; } }
-.medArt {
-  position: relative; height: 128px; border-radius: 16px; overflow: hidden;
-  background: radial-gradient(70% 90% at 80% 100%, rgba(242, 201, 160, 0.45), transparent 70%), linear-gradient(160deg, #EEF4F5, #D9E7EA);
-  box-shadow: inset 0 0 0 1px rgba(14, 42, 45, 0.05);
-}
-.medArt > svg { position: absolute; inset: 8px 10px; width: calc(100% - 20px); height: calc(100% - 16px); overflow: visible; }
-/* Hover: the two drift apart a little, set aside. */
-.strip, .syringe { transform-box: fill-box; transform-origin: center; transition: translate 900ms var(--spring), rotate 900ms var(--spring); }
-.strip { translate: calc(var(--on) * -6px) calc(var(--on) * -3px); rotate: calc(var(--on) * -3deg); }
-.syringe { translate: calc(var(--on) * 8px) calc(var(--on) * 2px); rotate: calc(var(--on) * 4deg); }
-.medTag {
-  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px;
-  font-size: 12px; font-weight: 600; color: var(--ink);
-  background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(14, 42, 45, 0.45);
-  opacity: calc(0.6 + var(--on) * 0.4); scale: calc(0.94 + var(--on) * 0.06); transform-origin: 100% 0;
-  transition: opacity 500ms var(--ease), scale 600ms var(--spring);
-}
-.medTag svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--lume); fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.medRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 8px 8px; font-size: 13px; }
-.medRow strong { display: block; font-weight: 600; }
-.medRow small { font-size: 12px; color: var(--ink-muted); }

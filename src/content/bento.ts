@@ -36,17 +36,28 @@ export const bento = {
   },
 } as const;
 
-/* The nutritionist's plate (program pages): same foods, rebalanced. Illustrative shares. */
-export const nutritionPlate = {
-  usual: "Usual plate",
-  plan: "Your plan",
-  hint: "Same foods, rebalanced. Tap a part of the plate to see what changes.",
-  caption: "An illustration of how a plan rebalances a plate, not a prescription. Your nutritionist sets yours.",
-  parts: [
-    { key: "grain", name: "Roti & rice", usual: 52, plan: 30, note: "Two rotis, not four. Rice stays, in a smaller katori." },
-    { key: "dal", name: "Dal", usual: 14, plan: 24, note: "Dal stays, in a fuller katori. It's the easiest protein on the plate." },
-    { key: "sabzi", name: "Sabzi", usual: 16, plan: 26, note: "More sabzi, cooked the way your family already likes it." },
-    { key: "curd", name: "Curd", usual: 6, plan: 10, note: "Add a katori of curd. It keeps you full for longer." },
-    { key: "salad", name: "Salad", usual: 12, plan: 10, note: "Cucumber and onion first, before the main meal." },
+/* The medication tile (homepage and program pages): tap the switch and the glass clears to
+   unbranded medicine. Title: one *accent* word. */
+export const medication = {
+  title: "No mandatory medicines or *injections*.",
+  off: "Your plan starts with food, movement and therapy. Medicine stays off unless you need it.",
+  on: "Prescribed only when a doctor advises it, and only if you agree. You can switch it off again.",
+  stateOff: "Medication: off by default",
+  stateOn: "Medication: only if a doctor advises it",
+  label: "Show the optional medication route",
+};
+
+/* The nutrition tile (program pages): a man photographs his thali; on hover the planned meal
+   drops in as glass cards. Illustrative values, rounded; the nutritionist sets real portions. */
+export const meal = {
+  // Large on the left of the tile (desktop): what stays on the plate.
+  stays: ["Rice", "Roti", "Chai"],
+  staysWord: "stays.",
+  items: [
+    { name: "Dal, 1 katori", kcal: "150 kcal", tag: "9 g protein" },
+    { name: "Soya, ½ cup", kcal: "120 kcal", tag: "13 g protein" },
+    { name: "2 rotis", kcal: "210 kcal", tag: "6 g protein" },
+    { name: "Salad", kcal: "25 kcal", tag: "Eat first" },
   ],
+  caption: "Illustrative values. Your nutritionist sets your portions.",
 };
