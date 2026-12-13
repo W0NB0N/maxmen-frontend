@@ -112,7 +112,7 @@ export const privacy: LegalDoc = {
               ["Razorpay", "Takes payments and processes refunds"],
               ["Meta (WhatsApp Business Platform)", "Sends and receives our WhatsApp messages, including sign-in codes"],
               ["Google (Calendar and Meet)", "Creates video call links and calendar entries for your calls and sessions"],
-              ["Vercel", "Hosts our website"],
+              ["Vercel", "Hosts our website and counts page visits (Vercel Web Analytics, no cookies)"],
               ["Render", "Runs our booking and records system"],
               ["Our database and file storage provider (Supabase or Neon)", "Stores your records, encrypted, including prescription files in private storage"],
               ["Sentry", "Records technical errors so we can fix them"],
@@ -202,14 +202,15 @@ export const privacy: LegalDoc = {
       id: "cookies",
       title: "Cookies and storage on your device",
       blocks: [
-        "Our website does not use advertising or tracking cookies, and we don't run third-party analytics. We keep two small items in your browser:",
+        "Our website does not use advertising or tracking cookies. We keep two small items in your browser:",
         {
           list: [
             "a sign-in token, so you stay signed in during booking (removed when you sign out);",
             "a note that you've already seen the opening animation, which clears when you close the tab.",
           ],
         },
-        "Razorpay's payment window may set its own cookies to process your payment securely. If we ever add analytics, we'll update this policy first.",
+        "Razorpay's payment window may set its own cookies to process your payment securely.",
+        "To see which pages are visited, we use Vercel Web Analytics. It sets no cookies and stores nothing in your browser. It records the page address (without anything after a ? or #), the referring site, and your browser, device type and country. It does not record your name, phone number, health details or what you type, and it does not track you across other websites.",
       ],
     },
     {

@@ -9,6 +9,7 @@ import { NavBar } from "@/components/layout/NavBar";
 import { MobileBookBar } from "@/components/layout/MobileBookBar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
 
 // Privacy-safe metadata: no condition names in the title, description or share image.
 export const metadata: Metadata = {
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileBookBar />
         </BookingProvider>
         <MotionRoot />
+        <SiteAnalytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

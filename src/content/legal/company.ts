@@ -25,7 +25,7 @@ export const company = {
 } as const;
 
 /** Version and date shared by every policy published together. Bump both when any text changes. */
-export const legalVersion = { version: "1.0", effective: "13 December 2026" } as const;
+export const legalVersion = { version: "1.1", effective: "14 December 2026" } as const;
 
 /** Markdown-style link to an email address, for use inside legal copy. */
 export const mail = (address: string) => `[${address}](mailto:${address})`;
