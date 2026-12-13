@@ -29,6 +29,10 @@ export function useSurfaceUnder(ref: RefObject<HTMLElement | null>, probe: Probe
       raf = 0;
       const el = ref.current;
       if (!el) return;
+      // During the program-page intro the hero photo is scaled over everything, nav included: what
+      // is "under" the bar is the intro, not the page. Stay light; the intro fires mm:surface when
+      // it clears, and the real surface is read then.
+      if (document.documentElement.classList.contains("pi-intro")) { setSurface("light"); return; }
       const pts = probe(el.getBoundingClientRect());
       const dark = pts.filter(([x, y]) => surfaceAt(x, y, el) === "dark").length;
       setSurface(dark * 2 > pts.length ? "dark" : "light");

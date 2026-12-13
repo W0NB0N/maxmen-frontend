@@ -441,4 +441,10 @@ and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/se
   `pi-measure` (one synchronous read). The measured transform is `--pi-from` on `<html>`.
 - **Nav and booking bar:** while the photo is full screen they sit under it and can read the surface
   as dark. When the intro clears it fires `mm:surface`, so they re-read it and return to their
-  light style (they used to stay dark until the first scroll).
+  light style (they used to stay dark until the first scroll). While `pi-intro` is on, the surface
+  hook (`lib/surface.ts`) reads light without probing, so the nav stays light while the photo shrinks.
+- **The mark draws on the compositor (`components/intro/DrawnMark`), here and in the homepage
+  preloader.** It used to animate `stroke-dashoffset`, which runs on the main thread: with the CPU at
+  mid-range-phone speed the page got about 6 frames in the first 4 s while its JS loaded, so the
+  draw jumped. Now a hairline copy is uncovered by a diagonal wipe (two nested layers moving in
+  opposite directions, the outer one clips) and a solid copy fades in: transform and opacity only.

@@ -1,10 +1,11 @@
-import { MARK_PATH } from "@/components/brand/paths";
+import { DrawnMark, type DrawnMarkClasses } from "./DrawnMark";
 import styles from "./Intro.module.css";
 
 // The preloader. Once per visit (per tab session), at most 2.4 s, and it measures real loading:
-// fonts, the hero photograph and the window load event. A hairline draws the maxmen mark, Lume
-// fills it, the counter climbs with the real progress, then the screen clears like morning fog
-// into the hero (which plays its own entrance on html.release).
+// fonts, the hero photograph and the window load event. A hairline draws the maxmen mark (a
+// compositor-only wipe, see DrawnMark), Lume fills it, the counter climbs with the real progress,
+// then the screen clears like morning fog into the hero (which plays its own entrance on
+// html.release).
 //
 // No JS bundle is needed: the head script sets html.intro before first paint (skipped under reduced
 // motion and on repeat views), and the inline script below drives the counter and the release.
@@ -26,9 +27,7 @@ export function Intro() {
   return (
     <div id="intro" className={styles.intro} aria-hidden="true">
       <div className={styles.fog} />
-      <svg viewBox="-6 -6 184 160" className={styles.mark} focusable="false">
-        <path d={MARK_PATH} pathLength={1} />
-      </svg>
+      <DrawnMark c={styles as unknown as DrawnMarkClasses} viewBox="-6 -6 184 160" />
       <p className={styles.note}>Handled privately</p>
       <p className={styles.count}><span id="intro-count" suppressHydrationWarning>00</span></p>
       <script dangerouslySetInnerHTML={{ __html: loaderScript }} />

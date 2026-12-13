@@ -4,7 +4,7 @@
 // before first paint; this component starts it again on client navigation and stops it if the
 // visitor leaves mid-way. Place it right after <Hero> on /sexual-health and /weight-loss.
 import { useLayoutEffect, useRef } from "react";
-import { MARK_PATH } from "@/components/brand/paths";
+import { DrawnMark, type DrawnMarkClasses } from "./DrawnMark";
 import styles from "./ProgramIntro.module.css";
 
 type W = Window & {
@@ -36,9 +36,9 @@ export function ProgramIntro() {
 
   return (
     <div id="pi-intro" className={styles.intro} aria-hidden="true">
-      <svg viewBox="-6 -8 184 164" className={styles.mark} focusable="false">
-        <path d={MARK_PATH} pathLength={1} />
-      </svg>
+      <span className={styles.center}>
+        <DrawnMark c={styles as unknown as DrawnMarkClasses} viewBox="-6 -8 184 164" />
+      </span>
     </div>
   );
 }

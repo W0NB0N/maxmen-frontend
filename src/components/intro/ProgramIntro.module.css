@@ -5,21 +5,33 @@
 }
 /* Page-level rules (scroll lock, hidden until measured) live in globals.css. */
 
-.mark {
-  position: absolute; left: 50%; top: 50%; width: clamp(84px, 10vw, 128px); translate: -50% -50%;
-  overflow: visible;
+/* Centred over the photo; the shadow keeps the Bone mark readable on light parts of the photo. */
+.center {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   filter: drop-shadow(0 6px 28px rgba(10, 31, 34, 0.35)) drop-shadow(0 1px 2px rgba(10, 31, 34, 0.25));
   transition: opacity 420ms cubic-bezier(0.4, 0, 1, 1), scale 420ms cubic-bezier(0.4, 0, 1, 1), filter 420ms ease;
 }
-/* A hairline draws the mark, then it fills. */
-.mark path {
-  fill: var(--bone); fill-opacity: 0; stroke: var(--bone); stroke-width: 1.6px; stroke-linejoin: round;
-  vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
+:global(html.pi-lift) .center { opacity: 0; scale: 0.9; filter: blur(6px); }
+/* The mark (DrawnMark): a hairline uncovered by a diagonal wipe, then a solid copy fades in.
+   Transform and opacity only, so it runs on the compositor and stays smooth while JS loads.
+   The wipe box is 160% of the mark (inset -30%), rotated 35deg; the inner layer cancels the
+   outer's motion exactly, so only the clip edge moves across the mark. It starts at 92%, where
+   the edge first reaches the mark (no dead time before the line appears). */
+.mark { position: relative; display: block; width: clamp(84px, 10vw, 128px); aspect-ratio: 184 / 160; }
+.wipe {
+  position: absolute; inset: -30%; overflow: hidden;
+  transform: rotate(-35deg) translateX(-92%); will-change: transform;
 }
+.wipeIn { position: absolute; inset: 0; transform: translateX(92%) rotate(35deg); will-change: transform; }
+.line, .solid { position: absolute; overflow: visible; }
+.line { inset: 18.75%; width: 62.5%; height: 62.5%; }
+.solid { inset: 0; width: 100%; height: 100%; opacity: 0; will-change: opacity; }
+.line path { fill: none; stroke: var(--bone); stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.solid path { fill: var(--bone); }
+@keyframes wipe { to { transform: rotate(-35deg) translateX(0); } }
+@keyframes wipeIn { to { transform: translateX(0) rotate(35deg); } }
+@keyframes solidIn { to { opacity: 1; } }
 /* Starts on the first painted frame of the intro (html.pi-go), together with the stage timers. */
-:global(html.pi-go) .mark path {
-  animation: draw 1s cubic-bezier(0.65, 0, 0.35, 1) 150ms forwards, fill 480ms cubic-bezier(0.22, 1, 0.36, 1) 1s forwards;
-}
-:global(html.pi-lift) .mark { opacity: 0; scale: 0.9; filter: blur(6px); }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+:global(html.pi-go) .wipe { animation: wipe 1s cubic-bezier(0.65, 0, 0.35, 1) 150ms forwards; }
+:global(html.pi-go) .wipeIn { animation: wipeIn 1s cubic-bezier(0.65, 0, 0.35, 1) 150ms forwards; }
+:global(html.pi-go) .solid { animation: solidIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 1s forwards; }
