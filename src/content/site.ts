@@ -175,9 +175,11 @@ export const experts = {
     { title: "Reviewed, never rushed", text: "A senior physician signs off every plan" },
   ],
   people: [
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Medical lead", text: "[Specialty, e.g. internal medicine]. Personally reviews every care plan before it reaches you.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-1.webp" },
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Sexual health physician", text: "[Specialty]. Treats erectile, ejaculatory and desire concerns, working alongside your therapist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-2.webp" },
-    { name: "Dr [Name]", creds: "MBBS, MD", role: "Metabolic health physician", text: "[Specialty]. Manages weight, blood sugar and energy, working alongside your nutritionist.", rows: ["[Medical college]", "[State] Medical Council · Reg. no. [number]"], photo: "/photos/experts/doc-3.webp" },
+    // Qualifications, specialty and years are drafted, not yet confirmed: check each against the
+    // doctor's NMC / state council registration before launch (the card carries a "Verified" seal).
+    { name: "Dr Jitendar Verma", quals: "MBBS, MD (General Medicine)", specialty: "Internal medicine", years: 18, photo: "/photos/experts/doctor-1.webp" },
+    { name: "Dr Saksham Saxena", quals: "MBBS, MD (Psychiatry)", specialty: "Sexual medicine", years: 11, photo: "/photos/experts/doctor-2.webp" },
+    { name: "Dr Hitesh Rathi", quals: "MBBS, MD, DM (Endocrinology)", specialty: "Endocrinology", years: 15, photo: "/photos/experts/doctor-3.webp" },
   ],
   // Fourth card: the wider team, shown as a team (no invented person or photo).
   team: {

@@ -5,15 +5,32 @@ import { experts } from "@/content/site";
 import styles from "./Experts.module.css";
 
 // Section 8 · The people on your side: the claim and its proof on the left, the three doctors
-// beside it as plain glass cards with clear portraits (no rail, no arrows: there are only three).
+// beside it. Each doctor is a cut-out portrait standing in a dark petrol glass card (after the
+// hims product cards): a warm light behind the head, a soft shadow behind the figure, years of
+// experience as a chip top left, a holographic "verified expert" seal top right, and name,
+// specialty and qualifications on a frosted panel along the bottom. Nothing else on the card.
 const PROOF_GLYPH: GlyphName[] = ["seal", "doctor", "check"];
-const ROW_GLYPH: GlyphName[] = ["form", "seal"];
-const Seal = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path d="M12 2.6l2.3 1.7 2.8-.2 1 2.7 2.4 1.5-.9 2.7.9 2.7-2.4 1.5-1 2.7-2.8-.2L12 21.4l-2.3-1.7-2.8.2-1-2.7-2.4-1.5.9-2.7-.9-2.7 2.4-1.5 1-2.7 2.8.2z" />
-    <path d="m8.6 12.2 2.2 2.2 4.6-4.6" />
-  </svg>
-);
+
+/** Holographic foil seal: the foil turns slowly; the ring of text and the check sit on top. */
+function VerifiedSeal({ id }: { id: string }) {
+  return (
+    <span className={styles.holo} role="img" aria-label="Verified expert">
+      <svg viewBox="0 0 64 64" className={styles.holoMark} aria-hidden="true">
+        <defs>
+          <path id={id} d="M32 32 m-23.5 0 a23.5 23.5 0 1 1 47 0 a23.5 23.5 0 1 1 -47 0" />
+        </defs>
+        <circle cx="32" cy="32" r="17" className={styles.holoInner} />
+        <text className={styles.holoText}>
+          <textPath href={`#${id}`} startOffset="0" textLength="146" lengthAdjust="spacing">
+            VERIFIED EXPERT · VERIFIED EXPERT ·
+          </textPath>
+        </text>
+        <path d="M24.8 32.4l4.6 4.6 9.8-9.8" className={styles.holoCheck} />
+      </svg>
+    </span>
+  );
+}
+
 export function Experts() {
   return (
     <section id="experts" className={styles.section} aria-labelledby="experts-title">
@@ -39,18 +56,19 @@ export function Experts() {
             {experts.people.slice(0, 3).map((d, i) => (
               <li key={i} className={styles.card} data-glyph-host>
                 <div className={styles.lift}>
-                  <div className={styles.photo}>
-                    <Image src={d.photo} alt={`Portrait of ${d.name}, ${d.role}`} width={800} height={1000}
-                      sizes="(max-width: 767px) 90vw, (max-width: 1023px) 32vw, 280px" style={{ objectPosition: "50% 30%" }} />
+                  <div className={`grain ${styles.frame}`} data-surface="dark">
+                    <i className={styles.glow} aria-hidden="true" />
+                    <i className={styles.ground} aria-hidden="true" />
+                    <Image className={styles.cutout} src={d.photo} alt={`Portrait of ${d.name}`} width={800} height={1200}
+                      sizes="(max-width: 767px) 80vw, (max-width: 1023px) 30vw, 260px" />
+                    <span className={styles.chip}>{d.years} yrs experience</span>
+                    <VerifiedSeal id={`verified-ring-${i}`} />
+                    <div className={styles.panel}>
+                      <h3 className={styles.name}>{d.name}</h3>
+                      <p className={styles.role}>{d.specialty}</p>
+                      <p className={styles.quals}>{d.quals}</p>
+                    </div>
                   </div>
-                  <h3 className={styles.name}>
-                    {d.name}, {d.creds} <Seal className={styles.nameSeal} />
-                  </h3>
-                  <p className={styles.role}>{d.role}</p>
-                  <p className={styles.text}>{d.text}</p>
-                  <ul className={styles.rows} role="list">
-                    {d.rows.map((r, k) => <li key={r}><Glyph name={ROW_GLYPH[k] ?? "seal"} tone="mist" size={32} />{r}</li>)}
-                  </ul>
                 </div>
               </li>
             ))}

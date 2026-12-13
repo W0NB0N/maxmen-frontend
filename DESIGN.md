@@ -386,3 +386,25 @@ and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/se
 - **Links and booking:** program cards and the menu's program cards open the pages; on a program
   page every booking button opens with that program chosen, and the onboarding answers the category
   question itself (still changeable).
+
+## 13 Dec 2026 (later) · Doctor cards: cut-out portraits on petrol glass
+- **Portraits:** the three doctors are now transparent cut-outs (`public/photos/experts/doctor-1..3.webp`,
+  800×1200, made from `../images/doctors/1-3.png`). New names on purpose, so no image cache serves
+  the old faces; the old `doc-*.webp` files and their unused fog twins are gone.
+- **Card (after the hims product cards):** the portrait stands in a dark petrol glass frame (3:4,
+  square on phones) with a dawn light behind the head, a teal light low right, an edge line and
+  grain. The cut-out is sized by the frame's height and anchored at the top, so the head always
+  shows and the figure runs off the bottom edge. Its shadow follows his outline (drop-shadow) and
+  falls down-left, away from the light; a contact shadow sits under him.
+- **On the frame, and nothing else on the card:** years of experience as a glass chip top left;
+  name, specialty (lume) and qualifications on a frosted petrol panel along the bottom. Keep each
+  of those to one line at three columns so the panels line up. The light glass card is now just an
+  8 px bezel around the frame.
+- **Doctors:** Dr Jitendar Verma (internal medicine), Dr Saksham Saxena (sexual medicine),
+  Dr Hitesh Rathi (endocrinology). Qualifications and years were drafted, not confirmed.
+- **Verified seal (top right):** a 50 px holographic foil disc with no drop shadow, a slow conic turn of brand tints plus a
+  faint lilac (the one non-brand tint, there only so the foil reads as holographic), a fixed sheen
+  and grain, with "VERIFIED EXPERT" around the ring and a teal check. `role="img"` with the label
+  "Verified expert". The foil turns faster on card hover and stops under reduced motion.
+- The seal claims verification, so each doctor's qualifications, years and registration must
+  really be checked before launch.

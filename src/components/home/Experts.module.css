@@ -29,7 +29,7 @@
 .card { display: flex; flex-direction: column; }
 .lift {
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(14, 42, 45, 0.06), 0 12px 28px -14px rgba(14, 42, 45, 0.22), 0 30px 56px -30px rgba(14, 42, 45, 0.3);
-  flex: 1; padding: 10px 10px 20px; border-radius: var(--r-card);
+  flex: 1; padding: 8px; border-radius: var(--r-card);
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -37,51 +37,121 @@
   box-shadow: var(--glass-shadow);
   transition: translate 700ms var(--ease-clear), box-shadow 700ms var(--ease-clear), background-color 700ms var(--ease-clear);
 }
-.lift > :not(.photo) { margin-inline: 8px; }
 @media (hover: hover) {
   .card:hover .lift { translate: 0 -6px; box-shadow: var(--glass-shadow), 0 30px 60px -30px rgba(14, 42, 45, 0.3); }
 }
-.photo {
+
+/* The portrait frame: dark petrol glass (after the hims product cards). Light from the top
+   left, a warm dawn light behind the head and a teal one low on the right for the cut-out to
+   stand in, an edge line, grain on top (.grain). */
+.frame {
   position: relative; overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   border-radius: 20px;
-  background: var(--surface-sunk);
+  background:
+    radial-gradient(58% 42% at 50% 30%, rgba(242, 201, 160, 0.42), rgba(238, 148, 67, 0.12) 55%, transparent 78%),
+    radial-gradient(60% 46% at 92% 88%, rgba(142, 230, 207, 0.24), transparent 72%),
+    radial-gradient(70% 50% at 0% 100%, rgba(24, 104, 99, 0.5), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(165deg, #1b4a4e 0%, #143e42 38%, #0a1f22 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 6px rgba(14, 42, 45, 0.14), 0 22px 44px -22px rgba(14, 42, 45, 0.55);
+  --grain-o: 0.14;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--ease-clear); }
-@media (hover: hover) { .card:hover .photo img { scale: 1.03; } }
-@media (max-width: 767px) { .photo { aspect-ratio: 5 / 4; } }
-.name {
-  margin-top: var(--space-5);
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  font-size: 19px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25;
+@media (max-width: 767px) { .frame { aspect-ratio: 1 / 1; } }
+
+/* The glow (a soft light behind the head) and the ground (a contact shadow under the figure). */
+.glow, .ground { position: absolute; pointer-events: none; }
+.glow {
+  left: 50%; top: 4%; width: 78%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 201, 160, 0.4), rgba(242, 201, 160, 0.12) 55%, transparent);
+  transition: opacity 900ms var(--ease-clear), scale 900ms var(--ease-clear);
+  opacity: 0.85;
 }
-.nameSeal { width: 18px; height: 18px; fill: none; stroke: var(--teal); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.role { margin-top: 2px; font-size: 15px; font-weight: 560; color: var(--ink); }
-.text { margin-top: var(--space-4); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
-.rows { margin-top: var(--space-4); display: grid; gap: 10px; }
-.rows li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); }
+.ground {
+  left: 50%; bottom: -6%; width: 110%; height: 34%; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(5, 16, 18, 0.7), rgba(5, 16, 18, 0.25) 60%, transparent);
+}
+
+/* The cut-out: sized by the frame's height and anchored at the top, so the head always shows
+   and the figure always runs off the bottom edge. The shadow follows his outline and falls
+   down and to the left, away from the warm light. */
+.cutout {
+  position: absolute; z-index: 1; left: 50%; top: 6%;
+  height: 100%; width: auto; max-width: none; translate: -50% 0;
+  filter: drop-shadow(0 2px 3px rgba(5, 16, 18, 0.4)) drop-shadow(-16px 14px 22px rgba(5, 16, 18, 0.55)) drop-shadow(-30px 28px 44px rgba(5, 16, 18, 0.35));
+  transition: scale 900ms var(--ease-clear), translate 900ms var(--ease-clear);
+  transform-origin: 50% 30%;
+}
+
+@media (hover: hover) {
+  .card:hover .cutout { scale: 1.03; translate: -50% -4px; }
+  .card:hover .glow { opacity: 1; scale: 1.08; }
+  .card:hover .panel { translate: 0 -3px; }
+}
+
+/* The qualification, top left: glass on glass. */
+.chip {
+  position: absolute; z-index: 4; top: 12px; left: 12px;
+  padding: 6px 11px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--bone);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* The verified seal, top right: a holographic foil disc. The foil (conic, brand tints) turns
+   slowly under a fixed sheen; the ring of text and the check are printed on top. */
+.holo {
+  position: absolute; z-index: 4; top: 10px; right: 10px;
+  width: 50px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.holo::before {
+  content: ""; position: absolute; inset: -30%; z-index: -2;
+  background: conic-gradient(from 20deg,
+    #dddff5, #8ee6cf, #cfe0e4, #f2c9a0, #f6e5d1, #ddf5ec, #c9c8f0, #8ee6cf, #f2c9a0, #dddff5);
+  animation: holo-turn 9s linear infinite;
+}
+.holo::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background:
+    linear-gradient(125deg, transparent 28%, rgba(255, 255, 255, 0.75) 44%, transparent 58%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.7), transparent 46%),
+    var(--grain);
+  background-size: 100% 100%, 100% 100%, 120px;
+  mix-blend-mode: soft-light;
+}
+.holoMark { position: absolute; inset: 0; width: 100%; height: 100%; }
+.holoInner { fill: rgba(255, 255, 255, 0.28); stroke: rgba(255, 255, 255, 0.7); stroke-width: 0.8; }
+.holoText {
+  font-family: var(--f-sans); font-size: 5.6px; font-weight: 700; letter-spacing: 0.06em;
+  fill: rgba(14, 42, 45, 0.78);
+}
+.holoCheck { fill: none; stroke: var(--teal); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes holo-turn { to { rotate: 360deg; } }
+@media (hover: hover) {
+  .card:hover .holo::before { animation-duration: 3.5s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo::before { animation: none; }
+}
+
+/* Name and role on a frosted panel along the bottom (photo panel glass). */
+.panel {
+  position: absolute; z-index: 4; left: 10px; right: 10px; bottom: 10px;
+  padding: 12px 14px 13px; border-radius: 13px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02)), rgba(10, 31, 34, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 1px 0 0 rgba(255, 255, 255, 0.1), 0 2px 6px rgba(0, 0, 0, 0.14), 0 18px 36px -16px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 12px rgba(10, 31, 34, 0.25);
+  transition: translate 900ms var(--ease-clear);
+}
+.name { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: var(--bone); }
+.role { margin-top: 3px; font-size: 14px; font-weight: 560; color: var(--lume); }
+.quals { margin-top: 2px; font-size: 13px; line-height: 1.35; color: rgba(245, 247, 245, 0.74); }
 
 .footnote { margin-top: var(--space-4); font-size: 13px; color: var(--ink-muted); }
-
-/* The team card: a gradient plate in place of a portrait, three glyphs around one plan. */
-.teamArt {
-  position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
-  background:
-    radial-gradient(70% 55% at 50% 42%, rgba(142, 230, 207, 0.45), transparent 70%),
-    radial-gradient(60% 50% at 80% 90%, rgba(242, 178, 122, 0.35), transparent 70%),
-    linear-gradient(165deg, #dfeeea 0%, #c9e2dc 55%, #e9ddcf 100%);
-}
-.orbit {
-  position: absolute; left: 50%; top: 44%; width: 62%; aspect-ratio: 1; translate: -50% -50%;
-  border-radius: 50%; border: 1px dashed rgba(11, 110, 104, 0.35);
-}
-.tA, .tB, .tC { position: absolute !important; translate: -50% -50%; box-shadow: 0 14px 30px -14px rgba(14, 42, 45, 0.45); }
-.tB { left: 50%; top: 44%; }
-.tA { left: 22%; top: 30%; }
-.tC { left: 78%; top: 58%; }
-.teamTag {
-  position: absolute; left: 50%; bottom: 18px; translate: -50% 0; white-space: nowrap;
-  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 560; color: var(--ink);
-  background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.7);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
