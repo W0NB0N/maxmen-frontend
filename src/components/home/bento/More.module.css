@@ -1,56 +1,41 @@
 /* Program-page bento objects. Each reads the tile's --on (inherited from .tile in FitsLife.module.css). */
 
-/* ---- Progress: a frosted card on the pre-blurred run photo -------------------------------- */
-.progress {
+/* ---- Routine: a frosted card on the pre-blurred run photo ---------------------------------- */
+.routine {
   position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px;
-  max-width: 380px; margin-inline: auto;
-  padding: 16px 16px 12px; border-radius: 22px; color: #fff;
+  max-width: 400px; margin-inline: auto;
+  padding: 14px 16px 12px; border-radius: 22px; color: #fff;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.07) 70%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     0 30px 50px -28px rgba(0, 0, 0, 0.55);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   translate: 0 calc(var(--on) * -6px); transition: translate 700ms var(--spring);
 }
-@media (min-width: 1024px) { .progress { left: auto; right: 28px; bottom: 24px; width: 54%; } }
-.pHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.pHead strong { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-.pHead small { font-size: 12px; opacity: 0.72; }
-.ring { position: relative; width: 40px; height: 40px; display: grid; place-items: center; flex: none; }
-.ring svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke-width: 3; }
-.ring circle { stroke: rgba(255, 255, 255, 0.2); }
-.ring .ringOn { stroke: var(--lume); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - 0.75 * var(--on)); transition: stroke-dashoffset 1200ms var(--ease-clear) 200ms; }
-.ring b { font-size: 11px; font-weight: 600; }
-.pRow { padding: 7px 0 3px; }
-.pLabel { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 500; }
-.pLabel small { font-size: 12px; opacity: 0.78; font-weight: 400; }
-.bar { display: block; height: 4px; margin-top: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
-.bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lume), #BDF3E4); transform-origin: left; scale: calc(var(--w) * (0.25 + 0.75 * var(--on))) 1; transition: scale 1100ms var(--ease-clear) calc(150ms + var(--k) * 120ms); }
+@media (min-width: 1024px) { .routine { left: 20px; right: 20px; bottom: 20px; max-width: none; } }
+.rHead { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.rHead strong { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.rHead small { font-size: 12px; opacity: 0.72; }
+.moon { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.moon svg { width: 15px; height: 15px; fill: #F6E2C4; }
+.steps { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; font-weight: 500; }
+.steps small { font-size: 12px; font-weight: 400; opacity: 0.75; font-variant-numeric: tabular-nums; }
+/* The rail joins the ticks; its fill runs down as they check off. */
+.steps::before, .steps::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: 18px; width: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); }
+.steps::after { background: var(--lume); transform-origin: top; scale: 1 var(--on); transition: scale 1400ms var(--ease-clear) 150ms; }
+.tick { position: relative; z-index: 1; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  background: #2B4A4C; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  transition: background-color 400ms var(--ease) calc(200ms + var(--k) * 450ms), box-shadow 400ms var(--ease) calc(200ms + var(--k) * 450ms); }
+.tick svg { width: 13px; height: 13px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: calc(16 - var(--on) * 16); transition: stroke-dashoffset 450ms var(--ease) calc(300ms + var(--k) * 450ms); }
+:global([data-tile]):is(:hover, [data-live], :focus-within) .tick { background: var(--lume); box-shadow: inset 0 0 0 1.5px var(--lume), 0 0 10px rgba(142, 230, 207, 0.35); }
+@media (prefers-reduced-motion: reduce) { .tick { background: var(--lume); } }
+.sLabel { min-width: 0; }
 .pFoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 12.5px; }
 .pFoot i { width: 7px; height: 7px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 10px 2px rgba(142, 230, 207, 0.55); }
 
-/* ---- Plan toggles: a white card ----------------------------------------------------------- */
-.plan {
-  position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; max-width: 360px;
-  padding: 4px 14px; border-radius: 20px; color: var(--ink);
-  background: linear-gradient(170deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8));
-  box-shadow: inset 0 1px 0 #fff, 0 26px 44px -28px rgba(14, 42, 45, 0.45);
-  translate: 0 calc(var(--on) * -6px); transition: translate 700ms var(--spring);
-}
-@media (min-width: 1024px) { .plan { left: 22px; bottom: 20px; } }
-.planHead, .planRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13px; }
-.planHead { border-bottom: 1px solid rgba(14, 42, 45, 0.08); }
-.planHead strong { font-weight: 600; }
-.planHead small { font-size: 12px; color: var(--ink-muted); }
-.planRow + .planRow { border-top: 1px solid rgba(14, 42, 45, 0.06); }
-.planRow span small { display: block; font-size: 11.5px; color: var(--ink-muted); }
-.planRow[data-optional] { color: var(--ink-muted); }
+/* ---- A switch (the medication card keeps it off) ---- */
 .toggle { position: relative; flex: none; width: 34px; height: 20px; border-radius: 99px; background: rgba(14, 42, 45, 0.14); transition: background-color 500ms var(--ease); }
 .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(14, 42, 45, 0.3); transition: translate 600ms var(--spring); }
-/* On ones switch on in turn as the tile comes alive; at rest they are already on (static first). */
-.toggle[data-on] { background: var(--teal); transition-delay: calc(var(--k) * 140ms); }
-.toggle[data-on]::after { translate: 14px 0; transition-delay: calc(var(--k) * 140ms); }
-:global(html.motion) :global([data-tile]:not([data-seen])) .toggle[data-on] { background: rgba(14, 42, 45, 0.14); }
-:global(html.motion) :global([data-tile]:not([data-seen])) .toggle[data-on]::after { translate: 0 0; }
 
 /* ---- Photo fill ---------------------------------------------------------------------------- */
 .photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; scale: calc(1.02 + var(--on) * 0.04); transition: scale 1400ms var(--ease-clear); }
@@ -66,3 +51,34 @@
 }
 .chip i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--lume); color: var(--ink); }
 .chip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- Medication: a white card; the strip and syringe rest on a sky tray, the switch stays off -- */
+.med {
+  position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; max-width: 380px;
+  padding: 8px 8px 4px; border-radius: 22px; color: var(--ink);
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8));
+  box-shadow: inset 0 1px 0 #fff, 0 26px 44px -28px rgba(14, 42, 45, 0.45);
+  translate: 0 calc(var(--on) * -6px); transition: translate 700ms var(--spring);
+}
+@media (min-width: 1024px) { .med { left: 22px; right: 22px; bottom: 20px; } .medArt { height: 150px; } }
+.medArt {
+  position: relative; height: 128px; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(70% 90% at 80% 100%, rgba(242, 201, 160, 0.45), transparent 70%), linear-gradient(160deg, #EEF4F5, #D9E7EA);
+  box-shadow: inset 0 0 0 1px rgba(14, 42, 45, 0.05);
+}
+.medArt > svg { position: absolute; inset: 8px 10px; width: calc(100% - 20px); height: calc(100% - 16px); overflow: visible; }
+/* Hover: the two drift apart a little, set aside. */
+.strip, .syringe { transform-box: fill-box; transform-origin: center; transition: translate 900ms var(--spring), rotate 900ms var(--spring); }
+.strip { translate: calc(var(--on) * -6px) calc(var(--on) * -3px); rotate: calc(var(--on) * -3deg); }
+.syringe { translate: calc(var(--on) * 8px) calc(var(--on) * 2px); rotate: calc(var(--on) * 4deg); }
+.medTag {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(14, 42, 45, 0.45);
+  opacity: calc(0.6 + var(--on) * 0.4); scale: calc(0.94 + var(--on) * 0.06); transform-origin: 100% 0;
+  transition: opacity 500ms var(--ease), scale 600ms var(--spring);
+}
+.medTag svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--lume); fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.medRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 8px 8px; font-size: 13px; }
+.medRow strong { display: block; font-weight: 600; }
+.medRow small { font-size: 12px; color: var(--ink-muted); }

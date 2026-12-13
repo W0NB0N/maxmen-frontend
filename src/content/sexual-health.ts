@@ -5,6 +5,7 @@
 import { lifeline } from "./lifeline";
 import type { LifelineData } from "./lifeline";
 import type { Beat } from "./insights";
+import { nutritionPlate } from "./bento";
 
 export const shMeta = {
   title: "Sexual health care for men",
@@ -28,6 +29,8 @@ export const sayIt = {
   intro: "No medical terms needed. Tap what sounds like you, and see what it's called, what usually sits behind it and how common it is.",
   privacy: "Stays on this screen. Nothing you tap is saved or sent.",
   steps: ["What's been happening?", "For how long?", "How much is it on your mind?"],
+  // Ten, in the words men actually use: three about erections, two about timing, two about
+  // desire, three about nerves.
   phrases: [
     { k: "erections", text: "It doesn't stay hard" },
     { k: "timing", text: "It's over too quickly" },
@@ -37,14 +40,8 @@ export const sayIt = {
     { k: "timing", text: "I can't hold on" },
     { k: "nerves", text: "Worried about letting her down" },
     { k: "desire", text: "Too tired for it" },
-    { k: "erections", text: "Fine some days, not others" },
-    { k: "nerves", text: "Freezing up in the moment" },
-    { k: "desire", text: "Avoiding getting close" },
-    { k: "timing", text: "No control over when" },
     { k: "erections", text: "Morning erections have stopped" },
-    { k: "desire", text: "It feels like a chore" },
-    { k: "nerves", text: "Fine alone, not with someone" },
-    { k: "timing", text: "Dreading it'll happen again" },
+    { k: "nerves", text: "Freezing up in the moment" },
   ] as { k: ConcernKey; text: string }[],
   duration: ["Less than a month", "A few months", "Over a year"],
   weight: ["Not much", "Quite a bit", "A lot"],
@@ -92,9 +89,9 @@ export const rootCauses = {
   beats: [
     {
       name: "Blood flow",
-      line: "Erections depend on healthy circulation, so heart health matters too.",
+      line: "Seen in men with heart disease. Erections depend on healthy circulation, so heart health matters too.",
       value: "2", unit: "years",
-      claim: "In men with heart disease, erection problems usually showed up about two years before any heart symptoms.",
+      claim: "Erection problems often show up *two years before heart symptoms.*",
       visual: { kind: "timeline", from: "Erection problems", to: "Heart symptoms", gap: "about 2 years" },
       source: "Montorsi P et al. European Urology, 2003.",
     },
@@ -102,23 +99,23 @@ export const rootCauses = {
       name: "Stress and anxiety",
       line: "A busy mind keeps the body on alert, which works against arousal.",
       value: "9 to 25", unit: "%",
-      claim: "of men live with performance anxiety at some point.",
+      claim: "of men *live with performance anxiety* at some point.",
       visual: { kind: "dots", solid: 9, soft: 25 },
       source: "Pyke RE. Sexual Medicine Reviews, 2020.",
     },
     {
       name: "Sleep",
-      line: "Short or broken sleep lowers energy, mood and desire.",
+      line: "Measured in healthy young men. Short or broken sleep lowers energy, mood and desire.",
       value: "10 to 15", unit: "%",
-      claim: "lower testosterone after one week of five-hour nights, in healthy young men.",
+      claim: "*less testosterone* after one week of five-hour nights.",
       visual: { kind: "bars", rows: [{ label: "8 hours a night", value: 1, text: "Usual" }, { label: "5 hours a night", value: 0.87, text: "10 to 15% lower" }] },
       source: "Leproult R, Van Cauter E. JAMA, 2011.",
     },
     {
       name: "Weight and blood sugar",
-      line: "Extra weight and high sugar can affect blood vessels and hormones.",
+      line: "Across 145 studies. Extra weight and high sugar can affect blood vessels and hormones.",
       value: "1 in 2", unit: "",
-      claim: "men with diabetes have erection problems, across 145 studies.",
+      claim: "men with diabetes *have erection problems.*",
       visual: { kind: "people", lit: 5, of: 10 },
       source: "Kouidrat Y et al. Diabetic Medicine, 2017.",
     },
@@ -126,15 +123,15 @@ export const rootCauses = {
       name: "Hormones",
       line: "Changes in hormone levels can lower desire and energy.",
       value: "1.6", unit: "% a year",
-      claim: "average fall in testosterone as men age.",
+      claim: "*less testosterone each year,* on average, as men age.",
       visual: { kind: "decline", from: 100, to: 62, years: [40, 70] },
       source: "Feldman HA et al. Journal of Clinical Endocrinology & Metabolism, 2002.",
     },
     {
       name: "Habits",
-      line: "Smoking, alcohol and some medicines can all play a part.",
+      line: "Smoking, alcohol and some medicines can all play a part. Pooled across studies.",
       value: "1.5", unit: "×",
-      claim: "the risk of erection problems for men who smoke.",
+      claim: "*the risk* of erection problems for men who smoke.",
       visual: { kind: "bars", rows: [{ label: "Don't smoke", value: 1 / 1.5, text: "1×" }, { label: "Smoke", value: 1, text: "1.5×" }] },
       source: "Cao S et al. PLoS One, 2013.",
     },
@@ -151,35 +148,26 @@ export const shBento = {
   life: {
     title: "Lifestyle and therapy changes",
     note: "We work on what's behind it: sleep, stress, habits and confidence.",
-    progress: {
-      title: "Your progress", meta: "Week 3", ring: "3/4",
-      rows: [
-        { label: "Sleep routine", value: "5 of 7 nights", share: 5 / 7 },
-        { label: "Breathing exercises", value: "4 of 7 days", share: 4 / 7 },
-        { label: "Therapy sessions", value: "2 of 3 done", share: 2 / 3 },
+    routine: {
+      title: "Tonight", meta: "Your wind-down",
+      steps: [
+        { time: "9:45 pm", label: "Screens away" },
+        { time: "10:00 pm", label: "Breathing · 5 min" },
+        { time: "10:30 pm", label: "Lights out" },
       ],
-      foot: "Doctor review on Friday",
+      foot: "Next therapy session · Thu 7:30 pm",
     },
   },
   pills: {
     title: "No mandatory pills or injections",
-    note: "Nothing is prescribed by default. You decide.",
-    plan: { title: "Your plan", meta: "Built with you", items: ["Sleep routine", "Breathing exercises", "Therapy sessions", "Nutrition plan"], optional: { label: "Medication", meta: "Optional · your choice" } },
+    note: "Medicine only if your doctor advises it, and only if you say yes.",
+    card: { title: "Medication", meta: "Off unless you choose", tag: "Your choice" },
   },
   nutri: {
-    title: "Your nutritionist plans around the food at home.",
-    note: "Rice, roti and chai stay.",
-    photo: { src: "/photos/meal-overhead.jpg", width: 1536, height: 1024, position: "50% 50%" },
-    chips: [{ icon: "check", text: "Rice, roti and chai stay" }, { icon: "update", text: "Updated this week" }] as const,
-  },
-  chat: {
-    title: "No questions asked",
-    note: "Nothing to explain or justify. We listen, we never judge.",
-    messages: [
-      { from: "team", text: "Tell us in your own words. There's nothing you need to explain or justify." },
-      { from: "you", text: "Things feel calmer this week." },
-    ],
-    reply: "Good to hear. Message us any time; we reply within [X hours].",
+    title: "Fix your diet, not your life.",
+    note: "Your nutritionist works with the food at home.",
+    plate: nutritionPlate,
+
   },
 };
 
@@ -212,7 +200,7 @@ export const shFaq = {
     { q: "Will I have to take pills or injections?", a: "No. Your plan is built on natural treatment: lifestyle changes, therapy and nutrition. Nothing is mandatory, and every choice stays with you." },
     { q: "What happens on the ₹69 call?", a: "A private 30-minute discovery call with a health consultant, by video or audio. You talk it through your way, nothing you say is judged, and you leave knowing your next step. If a plan fits, it is reviewed by a doctor." },
     { q: "What if it's urgent?", a: "maxmen is not for emergencies. An erection that lasts more than four hours, chest pain or sudden new symptoms need care right away: call 112 or go to your nearest hospital." },
-    { q: "What if I need to cancel or reschedule?", a: "[Refund and reschedule policy to be confirmed.]" },
+    { q: "What if I need to cancel or reschedule?", a: "You can move your call for free up to 2 hours before it starts. If you cancel before the call begins, or we can't connect with you, you get a full refund to your original payment method. Our cancellation and refund policy has the details." },
   ],
   card: {
     kicker: "Still have questions?",

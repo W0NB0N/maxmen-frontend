@@ -23,10 +23,10 @@ export default function SexualHealth() {
   return (
     <>
       <Hero data={shHero} />
-      <SayIt />
+      <SexualHealthBento />
       <InsightScene id="causes" data={rootCauses} />
       <Lifeline data={shLifeline} archFrom="#0A1F22" />
-      <SexualHealthBento />
+      <SayIt />
       <Experts />
       <Faq data={shFaq} />
       <Closing data={shClosing} />

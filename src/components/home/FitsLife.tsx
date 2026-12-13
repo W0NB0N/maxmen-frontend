@@ -49,8 +49,8 @@ export function Tile({ area, tone, i, title, note, liveDelay, children, before, 
 type Props = {
   title?: { before: string; em: string };
   lead?: string;
-  /** Grid arrangement: the homepage's six tiles, or seven (adds a nutrition tile). */
-  layout?: "six" | "seven";
+  /** Grid arrangement: the homepage's six tiles, or the sexual health page's (a taller plate tile last). */
+  layout?: "six" | "sh";
   children?: React.ReactNode;
 };
 

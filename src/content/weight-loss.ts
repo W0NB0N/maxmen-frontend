@@ -3,6 +3,7 @@
 // Anything in [brackets] is a placeholder.
 import { lifeline, type LifelineData } from "./lifeline";
 import type { Insight } from "./insights";
+import { nutritionPlate } from "./bento";
 
 export const wlMeta = {
   title: "Weight loss for men, built around your day",
@@ -32,11 +33,13 @@ export const bodyCheck = {
   status: ["Below the healthy range", "Healthy range", "Overweight range", "Obese range"],
   // The global (WHO) bands, for the comparison row.
   globalStatus: ["Underweight", "Healthy", "Overweight", "Obese"],
+  indianShort: ["Under", "Healthy", "Overweight", "Obese"],
   pace: 0.5, // kg a week, the conservative end of the 0.5 to 1 kg guideline
   capShare: 0.1, // programmes like these average up to 10% of body weight
-  pills: ["0.5 kg a week", "Doctor-reviewed", "Built around your food"],
-  how: "An estimate from published research on lifestyle programmes, not a promise. Guidelines advise 0.5 to 1 kg a week, and programmes like these average up to 10% of body weight in a year. Your doctor sets your real target.",
-  footnote: "BMI on the Indian scale: healthy from 18 to 22.9, overweight from 23, obese from 25. BMI is a screening measure, not a diagnosis. Cut-offs from the 2009 consensus statement for Asian Indians (JAPI). This tool is not for people under 18 or who are pregnant.",
+  sealText: "Safe pace · 0.5 kg a week · Doctor-reviewed",
+  inRange: { title: "You're in the healthy range.", text: " Your plan can focus on strength and energy." },
+  cta: { before: "Get in shape", em: "now." },
+  footnote: "BMI on the Indian scale: healthy from 18 to 22.9, overweight from 23, obese from 25 (2009 consensus statement for Asian Indians, JAPI). BMI is a screening measure, not a diagnosis. The pace is an estimate from published research on lifestyle programmes, not a promise: guidelines advise 0.5 to 1 kg a week, and programmes like these average up to 10% of body weight in a year. Your doctor sets your real target. Not for people under 18 or who are pregnant.",
 };
 
 /* ---- It's not just you: three figures, each drawn -------------------------------------------- */
@@ -49,24 +52,24 @@ export const notJustYou: Insight = {
       name: "Rising fast",
       line: "Nearly three times the share of 2005-06.",
       value: "27.3", unit: "%",
-      claim: "of Indian men aged 15 to 49 are overweight or obese.",
-      visual: { kind: "trend", points: [{ label: "2005-06", value: 9.3 }, { label: "2019-21", value: 22.9 }, { label: "2023-24", value: 27.3 }] },
+      claim: "of Indian men aged 15 to 49 *are overweight or obese.*",
+      visual: { kind: "grids", points: [{ label: "2005-06", value: 9.3 }, { label: "2019-21", value: 22.9 }, { label: "2023-24", value: 27.3 }] },
       source: "National Family Health Survey: NFHS-3, NFHS-5 and NFHS-6 (2023-24).",
     },
     {
       name: "Around the middle",
-      line: "Often while their BMI still looks normal.",
+      line: "More people carry weight around the middle than BMI alone shows, so a normal BMI can still hide it.",
       value: "39.5", unit: "%",
-      claim: "of adults carry excess weight around the middle.",
-      visual: { kind: "ring", value: 39.5, label: "of adults over 20" },
+      claim: "of adults *carry excess weight around the middle.*",
+      visual: { kind: "rings", items: [{ label: "Obese by BMI", value: 28.6 }, { label: "Excess weight at the waist", value: 39.5 }] },
       source: "ICMR-INDIAB, The Lancet Diabetes & Endocrinology, 2023. Adults over 20.",
     },
     {
       name: "Blood sugar",
-      line: "20.9% of men aged 15 and over.",
+      line: "20.9% of men aged 15 and over. Extra weight is one of the biggest drivers.",
       value: "1 in 5", unit: "",
-      claim: "men have high blood sugar or take medicine for it.",
-      visual: { kind: "people", lit: 1, of: 5 },
+      claim: "men *have high blood sugar* or take medicine for it.",
+      visual: { kind: "people", lit: 4, of: 20, spread: true },
       source: "NFHS-6, 2023-24.",
     },
   ],
@@ -104,8 +107,7 @@ export const wlBento = {
   nutri: {
     title: "Your nutritionist plans around the food at home.",
     note: "Rice, roti and chai stay.",
-    photo: { src: "/photos/meal-overhead.jpg", width: 1536, height: 1024, position: "50% 50%" },
-    chips: [{ icon: "check", text: "Rice, roti and chai stay" }, { icon: "update", text: "Updated this week" }] as const,
+    plate: nutritionPlate,
   },
   chat: {
     title: "Your therapist works on stress and sleep.",

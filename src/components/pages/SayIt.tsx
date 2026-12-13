@@ -4,7 +4,7 @@
 // it weighs on you, and see it reflected back: what it's usually called, what the care team looks
 // at, and how common it is. Nothing is stored or sent; state lives in this component only.
 // Your phrases collect in a frosted "in your words" card as you tap, so it feels heard, not tested.
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Field } from "@/components/atmosphere/Field";
 import { Glyph } from "@/components/atmosphere/Glyph";
 import { BookButton } from "@/components/booking/BookButton";
@@ -24,6 +24,19 @@ export function SayIt() {
   const [howLong, setHowLong] = useState<number | null>(null);
   const [weight, setWeight] = useState<number | null>(null);
   const done = step === 3;
+  // The card never gets shorter than it has been (asking → result → start again), so the section's
+  // end doesn't jump up under the reader.
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [minH, setMinH] = useState(0);
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setMinH((h) => Math.max(h, el.offsetHeight)));
+    ro.observe(el);
+    const reset = () => setMinH(0);
+    addEventListener("resize", reset);
+    return () => { ro.disconnect(); removeEventListener("resize", reset); };
+  }, []);
 
   const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
   const reset = () => { setPicked([]); setHowLong(null); setWeight(null); setStep(0); };
@@ -54,7 +67,8 @@ export function SayIt() {
           </p>
         </div>
 
-        <div className={`grain ${styles.card}`} data-reveal="soft" data-done={done || undefined}>
+        <div ref={cardRef} className={`grain ${styles.card}`} data-reveal="soft" data-done={done || undefined}
+          style={{ "--card-h": minH ? `${minH}px` : undefined } as React.CSSProperties}>
           {!done ? (
             <div className={styles.ask}>
               <div className={styles.steps}>
@@ -62,10 +76,11 @@ export function SayIt() {
                   {sayIt.steps.map((_, i) => <i key={i} data-on={i <= step || undefined} />)}
                   <span>{step + 1} of {sayIt.steps.length}</span>
                 </p>
-                <h3 key={`q${step}`} className={styles.q}>{sayIt.steps[step]}</h3>
-
-                {step === 0 && (
-                  <div key="s0" className={styles.enter}>
+                {/* All three questions share one place (the tallest sets the height), so the card
+                    keeps its size from step to step; only the current one is shown. */}
+                <div className={styles.stack}>
+                  <div className={styles.pane} data-on={step === 0 || undefined} inert={step !== 0 ? true : undefined} aria-hidden={step !== 0 || undefined}>
+                    <h3 className={styles.q}>{sayIt.steps[0]}</h3>
                     <p className={styles.hint}>Tap all that sound like you.</p>
                     <div className={styles.cloud} role="group" aria-label={sayIt.steps[0]}>
                       {sayIt.phrases.map((p, i) => (
@@ -76,27 +91,29 @@ export function SayIt() {
                       ))}
                     </div>
                   </div>
-                )}
-                {step === 1 && (
-                  <div key="s1" className={`${styles.options} ${styles.enter}`} role="radiogroup" aria-label={sayIt.steps[1]}>
-                    {sayIt.duration.map((d, i) => (
-                      <button key={d} type="button" role="radio" aria-checked={howLong === i} className={styles.option} onClick={() => { setHowLong(i); setStep(2); }}>
-                        <span className={styles.span} aria-hidden="true">{[0, 1, 2].map((k) => <i key={k} data-on={k <= i || undefined} />)}</span>
-                        <span>{d}</span>
-                      </button>
-                    ))}
+                  <div className={styles.pane} data-on={step === 1 || undefined} inert={step !== 1 ? true : undefined} aria-hidden={step !== 1 || undefined}>
+                    <h3 className={styles.q}>{sayIt.steps[1]}</h3>
+                    <div className={styles.options} role="radiogroup" aria-label={sayIt.steps[1]}>
+                      {sayIt.duration.map((d, i) => (
+                        <button key={d} type="button" role="radio" aria-checked={howLong === i} className={styles.option} onClick={() => { setHowLong(i); setStep(2); }}>
+                          <span className={styles.span} aria-hidden="true">{[0, 1, 2].map((k) => <i key={k} data-on={k <= i || undefined} />)}</span>
+                          <span>{d}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                )}
-                {step === 2 && (
-                  <div key="s2" className={`${styles.options} ${styles.enter}`} role="radiogroup" aria-label={sayIt.steps[2]}>
-                    {sayIt.weight.map((w, i) => (
-                      <button key={w} type="button" role="radio" aria-checked={weight === i} className={styles.option} onClick={() => { setWeight(i); setStep(3); }}>
-                        <span className={styles.meter} aria-hidden="true">{[0, 1, 2].map((k) => <i key={k} data-on={k <= i || undefined} style={{ "--h": k + 1 } as React.CSSProperties} />)}</span>
-                        <span>{w}</span>
-                      </button>
-                    ))}
+                  <div className={styles.pane} data-on={step === 2 || undefined} inert={step !== 2 ? true : undefined} aria-hidden={step !== 2 || undefined}>
+                    <h3 className={styles.q}>{sayIt.steps[2]}</h3>
+                    <div className={styles.options} role="radiogroup" aria-label={sayIt.steps[2]}>
+                      {sayIt.weight.map((w, i) => (
+                        <button key={w} type="button" role="radio" aria-checked={weight === i} className={styles.option} onClick={() => { setWeight(i); setStep(3); }}>
+                          <span className={styles.meter} aria-hidden="true">{[0, 1, 2].map((k) => <i key={k} data-on={k <= i || undefined} style={{ "--h": k + 1 } as React.CSSProperties} />)}</span>
+                          <span>{w}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                )}
+                </div>
 
                 <div className={styles.nav}>
                   {step > 0 && <button type="button" className={styles.back} onClick={() => setStep(step - 1)}>Back</button>}
@@ -123,39 +140,57 @@ export function SayIt() {
             </div>
           ) : (
             <div className={`${styles.result} ${styles.enter}`} aria-live="polite">
-              <h3 className={styles.rTitle}>{sayIt.resultTitle.before} <em>{sayIt.resultTitle.em}</em></h3>
-              {echo && <p className={styles.rEcho}>&ldquo;{picked.slice(0, 2).map((i) => sayIt.phrases[i].text).join(", ")}&rdquo; · {echo}.</p>}
+              <div className={styles.rHead}>
+                <div>
+                  <h3 className={styles.rTitle}>{sayIt.resultTitle.before} <em>{sayIt.resultTitle.em}</em></h3>
+                  {echo && <p className={styles.rEcho}>{echo.charAt(0).toUpperCase() + echo.slice(1)}.</p>}
+                </div>
+                <ul className={styles.rWords} role="list" aria-label="In your words">
+                  {picked.map((i, k) => <li key={i} style={{ "--k": k } as React.CSSProperties}>&ldquo;{sayIt.phrases[i].text}&rdquo;</li>)}
+                </ul>
+              </div>
 
               <div className={styles.cols}>
-                <div className={styles.col}>
+                {/* What it's called: the dark card, the name large. */}
+                <div className={`grain ${styles.col} ${styles.cName}`} data-surface="dark">
                   <p className={styles.label}>{sayIt.resultLabel.called}</p>
                   {main && <p className={styles.name}>{main.name}</p>}
                   {main && <p className={styles.small}>{main.line}</p>}
                   {concerns.length > 1 && (
-                    <p className={styles.also}>Also: {concerns.slice(1).map((k) => sayIt.concerns[k].name).join(", ")}. They often go together.</p>
+                    <p className={styles.also}>
+                      <span>Also</span>
+                      {concerns.slice(1).map((k) => <b key={k}>{sayIt.concerns[k].name}</b>)}
+                    </p>
                   )}
                 </div>
-                <div className={styles.col}>
-                  <p className={styles.label}>{sayIt.resultLabel.behind}</p>
-                  <ul className={styles.checks} role="list">
-                    {checks.map((c, i) => <li key={c} style={{ "--k": i } as React.CSSProperties}>{c}</li>)}
-                  </ul>
-                </div>
-                <div className={styles.col}>
+
+                {/* How common: the range large, beside a crowd of 50. */}
+                <div className={`${styles.col} ${styles.cCommon}`}>
                   <p className={styles.label}>{sayIt.resultLabel.common}</p>
                   {main?.stat ? (
-                    <>
-                      <p className={styles.stat}>{main.stat.low} to {main.stat.high}<span>%</span><sup>{main.stat.ref}</sup></p>
-                      <p className={styles.small}>{main.stat.text}</p>
+                    <div className={styles.commonRow}>
+                      <div>
+                        <p className={styles.stat}>{main.stat.low}<i>to</i>{main.stat.high}<span>%</span><sup>{main.stat.ref}</sup></p>
+                        <p className={styles.small}>{main.stat.text}</p>
+                        <p className={styles.key}><i data-tone="solid" />Low estimate <i data-tone="soft" />High estimate</p>
+                      </div>
                       <span className={styles.crowd} role="img" aria-label={`${main.stat.low} to ${main.stat.high} in 100`}>
-                        {Array.from({ length: 20 }, (_, k) => (
-                          <Person key={k} tone={k < Math.round(main.stat!.low / 5) ? "solid" : k < Math.round(main.stat!.high / 5) ? "soft" : undefined} />
+                        {Array.from({ length: 50 }, (_, k) => (
+                          <Person key={k} tone={k < Math.round(main.stat!.low / 2) ? "solid" : k < Math.round(main.stat!.high / 2) ? "soft" : undefined} />
                         ))}
                       </span>
-                    </>
+                    </div>
                   ) : (
-                    <p className={styles.small}>{sayIt.desireNote}</p>
+                    <p className={styles.note}>{sayIt.desireNote}</p>
                   )}
+                </div>
+
+                {/* What the care team looks at: one row across. */}
+                <div className={`${styles.col} ${styles.cChecks}`}>
+                  <p className={styles.label}>{sayIt.resultLabel.behind}</p>
+                  <ul className={styles.checks} role="list">
+                    {checks.map((c, i) => <li key={c} style={{ "--k": i } as React.CSSProperties}><i aria-hidden="true" />{c}</li>)}
+                  </ul>
                 </div>
               </div>
 

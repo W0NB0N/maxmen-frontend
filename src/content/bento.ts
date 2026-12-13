@@ -35,3 +35,18 @@ export const bento = {
     options: ["Video", "Audio"] as const,
   },
 } as const;
+
+/* The nutritionist's plate (program pages): same foods, rebalanced. Illustrative shares. */
+export const nutritionPlate = {
+  usual: "Usual plate",
+  plan: "Your plan",
+  hint: "Same foods, rebalanced. Tap a part of the plate to see what changes.",
+  caption: "An illustration of how a plan rebalances a plate, not a prescription. Your nutritionist sets yours.",
+  parts: [
+    { key: "grain", name: "Roti & rice", usual: 52, plan: 30, note: "Two rotis, not four. Rice stays, in a smaller katori." },
+    { key: "dal", name: "Dal", usual: 14, plan: 24, note: "Dal stays, in a fuller katori. It's the easiest protein on the plate." },
+    { key: "sabzi", name: "Sabzi", usual: 16, plan: 26, note: "More sabzi, cooked the way your family already likes it." },
+    { key: "curd", name: "Curd", usual: 6, plan: 10, note: "Add a katori of curd. It keeps you full for longer." },
+    { key: "salad", name: "Salad", usual: 12, plan: 10, note: "Cucumber and onion first, before the main meal." },
+  ],
+};

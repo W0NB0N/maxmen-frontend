@@ -18,6 +18,18 @@ const Person = ({ lit, k }: { lit: boolean; k: number }) => (
   </svg>
 );
 
+// "*words*" in a claim are its crux.
+const Claim = ({ text }: { text: string }) => (
+  <>{text.split("*").map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : s))}</>
+);
+
+// Lit people scattered through a crowd (rows of 10), so no column lines up: one in every of/lit,
+// at a position that shifts from row to row.
+const spreadLit = (k: number, of: number, lit: number) => {
+  const every = Math.round(of / lit), row = Math.floor(k / 10);
+  return k % every === (2 + row * 2) % every;
+};
+
 function Viz({ v }: { v: Visual }) {
   switch (v.kind) {
     case "timeline":
@@ -53,7 +65,9 @@ function Viz({ v }: { v: Visual }) {
     case "people":
       return (
         <div className={styles.people} data-of={v.of} role="img" aria-label={`${v.lit} in ${v.of}`}>
-          {Array.from({ length: v.of }, (_, k) => <Person key={k} lit={k < v.lit} k={k} />)}
+          {Array.from({ length: v.of }, (_, k) => (
+            <Person key={k} lit={v.spread ? spreadLit(k, v.of, v.lit) : k < v.lit} k={k} />
+          ))}
         </div>
       );
     case "decline": {
@@ -84,6 +98,39 @@ function Viz({ v }: { v: Visual }) {
         </div>
       );
     }
+    case "grids": {
+      // One square of 100 per survey: the share lit, the last in amber.
+      return (
+        <div className={styles.grids}>
+          {v.points.map((p, i) => {
+            const last = i === v.points.length - 1;
+            const lit = Math.round(p.value);
+            return (
+              <figure key={p.label} className={styles.gridItem} data-last={last || undefined} style={{ "--g": i } as React.CSSProperties}>
+                <span className={styles.gridDots} role="img" aria-label={`${p.value}% in ${p.label}`}>
+                  {Array.from({ length: 100 }, (_, k) => <i key={k} data-lit={k < lit || undefined} style={{ "--k": k } as React.CSSProperties} />)}
+                </span>
+                <figcaption><b>{p.value}%</b><small>{p.label}</small></figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      );
+    }
+    case "rings":
+      return (
+        <div className={styles.rings}>
+          {v.items.map((it, i) => (
+            <div key={it.label} className={styles.ring} data-last={i === v.items.length - 1 || undefined} style={{ "--k": i } as React.CSSProperties}>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" />
+                <circle cx="60" cy="60" r="50" pathLength={100} className={styles.ringOn} style={{ "--v": it.value } as React.CSSProperties} />
+              </svg>
+              <span><b>{it.value}%</b><small>{it.label}</small></span>
+            </div>
+          ))}
+        </div>
+      );
     case "ring":
       return (
         <div className={styles.ring}>
@@ -171,7 +218,7 @@ export function InsightScene({ data, id }: { data: Insight; id?: string }) {
                 data-before={(live && i < active) || undefined} aria-hidden={live && i !== active ? true : undefined}>
                 <p className={styles.kicker}><span>{String(i + 1).padStart(2, "0")}</span>{b.name}</p>
                 <p className={styles.value}>{b.value}{b.unit && <span className={styles.unit}>{b.unit}</span>}</p>
-                <p className={styles.claim}>{b.claim}</p>
+                <p className={styles.claim}><Claim text={b.claim} /></p>
                 <div className={styles.viz}><Viz v={b.visual} /></div>
                 <p className={styles.line}>{b.line}</p>
                 <p className={styles.source}>{b.source}</p>

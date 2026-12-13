@@ -28,7 +28,10 @@ export function MobileBookBar() {
   // Light or dark glass, from what is under the bar (left, middle, right).
   const bar = useRef<HTMLDivElement>(null);
   const dark = useSurfaceUnder(bar, (r) => {
-    const y = r.top + r.height / 2;
+    // Read where the bar rests, not where it is mid-rise: take off its current slide (translate y).
+    const tr = bar.current ? getComputedStyle(bar.current).translate.split(" ") : [];
+    const slide = tr.length > 1 ? parseFloat(tr[1]) || 0 : 0;
+    const y = r.top - slide + r.height / 2;
     return [[r.left + 30, y], [r.left + r.width / 2, y], [r.right - 30, y]];
   }) === "dark";
   const { isOpen } = useBooking();
@@ -50,17 +53,26 @@ export function MobileBookBar() {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
       schedule();
     }, { threshold: 0.5 });
+    // Watch every page button once; drop ones that have left the page.
+    const watched = new Set<Element>();
     const scan = () => {
-      io.disconnect(); seen.clear();
+      watched.forEach((el) => { if (!el.isConnected) { io.unobserve(el); watched.delete(el); seen.delete(el); } });
       document.querySelectorAll("[data-btn]").forEach((el) => {
-        if (bar.current?.contains(el) || el.closest('header, [role="dialog"], [aria-modal="true"]')) return;
-        io.observe(el);
+        if (watched.has(el) || bar.current?.contains(el) || el.closest('header, [role="dialog"], [aria-modal="true"]')) return;
+        watched.add(el); io.observe(el);
       });
     };
     scan();
     const t = window.setTimeout(scan, 2500); // late scenes
+    // Buttons that appear later (a result's "Book" button, a step that opens) join the watch list.
+    let pending = 0;
+    const mo = new MutationObserver(() => {
+      if (pending) return;
+      pending = window.setTimeout(() => { pending = 0; scan(); schedule(); }, 120); // schedule: a removed button no longer counts
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("scroll", schedule, { passive: true });
-    return () => { io.disconnect(); window.clearTimeout(t); window.removeEventListener("scroll", schedule); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(t); window.clearTimeout(pending); window.removeEventListener("scroll", schedule); cancelAnimationFrame(raf); };
   }, [pathname]);
   // Dock: once the footer's disclaimer comes up to the bar, the bar stops a little above it, in the
   // free space under the link columns, and scrolls up with the footer, so it never covers the legal
@@ -88,6 +100,16 @@ export function MobileBookBar() {
     window.addEventListener("resize", schedule);
     return () => { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); cancelAnimationFrame(raf); };
   }, []);
+  // Read what's under the bar again once it rises and after each page change: on a first load the
+  // preloader covers the page when the first check runs, and nothing scrolls afterwards to correct it.
+  // Check again on each page once the preloader and the page's own entrance have cleared (nothing
+  // scrolls on arrival to trigger it).
+  useEffect(() => {
+    const ping = () => dispatchEvent(new Event("mm:surface"));
+    const ts = [0, 300, 800, 1500, 2500].map((ms) => window.setTimeout(ping, ms));
+    return () => ts.forEach((x) => window.clearTimeout(x));
+  }, [pathname]);
+  useEffect(() => { if (shown) dispatchEvent(new Event("mm:surface")); }, [shown]);
   const visible = shown && !isOpen && !atEnd;
   return (
     <div ref={bar} className={styles.bar} data-dark={dark || undefined} data-visible={visible || undefined} aria-hidden={!visible} inert={!visible ? true : undefined}>
