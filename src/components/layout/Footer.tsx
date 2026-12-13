@@ -2,11 +2,13 @@
 // Footer · 2 a.m. on Night. The lockup set edge to edge at the top (decorative; its light clears the
 // fog where the cursor is, see footer/Wordmark), four link columns over a dim teal glow that drifts
 // after the cursor, the medical disclaimer, and a quiet legal row with a "Back to top" control.
-// Legal pages and company details are placeholders until supplied.
+// Legal links and company details come from content/legal.
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { footer } from "@/content/site";
 import { footerExtra as fx } from "@/content/footer-extra";
+import { legalLinks, sectionHref } from "@/content/legal/links";
 import { Field } from "@/components/atmosphere/Field";
 import { MARK_PATH } from "@/components/brand/paths";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -20,6 +22,7 @@ export function Footer() {
   const root = useRef<HTMLElement>(null);
   const glow = useRef<HTMLSpanElement>(null);
   const { openBooking } = useBooking();
+  const pathname = usePathname();
 
   // The glow behind the columns follows the cursor, lagged (gsap.quickTo on transforms).
   useEffect(() => {
@@ -66,21 +69,21 @@ export function Footer() {
             <div key={col.title} className={styles.col}>
               <h2 className={styles.colTitle}>{col.title}</h2>
               <ul role="list">
-                {col.links.map((l) => <li key={l.label}><RollLink label={l.label} href={l.href} /></li>)}
+                {col.links.map((l) => <li key={l.label}><RollLink label={l.label} href={sectionHref(l.href, pathname)} /></li>)}
               </ul>
             </div>
           ))}
           <div className={styles.col}>
             <h2 className={styles.colTitle}>{fx.help.title}</h2>
             <ul role="list">
-              <li><span className={styles.contact}>{footer.contact}</span></li>
+              <li><a href={`mailto:${footer.contact}`} className={styles.contact}>{footer.contact}</a></li>
               <li><RollLink label={fx.help.book} onClick={() => openBooking()} haspopup /></li>
             </ul>
           </div>
           <div className={styles.col}>
             <h2 className={styles.colTitle}>{fx.legalTitle}</h2>
             <ul role="list">
-              {footer.legal.map((l) => <li key={l}><a href="#" aria-disabled="true" className={styles.quiet}>{l}</a></li>)}
+              {legalLinks.map((d) => <li key={d.href}><Link href={d.href} className={styles.quiet} aria-current={pathname === d.href ? "page" : undefined}>{d.label}</Link></li>)}
             </ul>
           </div>
         </nav>

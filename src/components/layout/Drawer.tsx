@@ -15,6 +15,7 @@ import { lockScroll, unlockScroll, scrollToTarget } from "@/lib/scroll";
 import { programs, site, footer } from "@/content/site";
 import type { Program } from "@/content/site";
 import styles from "./Drawer.module.css";
+import { sectionHref } from "@/content/legal/links";
 
 const LINKS = [
   { label: "How it works", href: "#how-it-works" },
@@ -57,8 +58,10 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
   };
 
   // In-page anchors scroll; a "/#..." anchor scrolls on the homepage and navigates elsewhere.
-  const go = (href: string) => (e: React.MouseEvent) => {
+  // Legal pages have no sections, so their "#..." anchors go to the homepage (sectionHref).
+  const go = (to: string) => (e: React.MouseEvent) => {
     e.preventDefault();
+    const href = sectionHref(to, pathname);
     const local = href.startsWith("/#") && pathname === "/" ? href.slice(1) : href;
     requestClose(() => (local.startsWith("#") ? scrollToTarget(local) : router.push(href)));
   };
@@ -104,7 +107,7 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
           <ul role="list" className={styles.links}>
             {LINKS.map((l, i) => (
               <li key={l.href} style={{ "--i": i + 1 } as React.CSSProperties}>
-                <a href={l.href} onClick={go(l.href)} className={styles.link}>
+                <a href={sectionHref(l.href, pathname)} onClick={go(l.href)} className={styles.link}>
                   <span className={styles.roll}><span>{l.label}</span><span aria-hidden="true">{l.label}</span></span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>

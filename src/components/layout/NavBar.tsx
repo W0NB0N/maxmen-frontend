@@ -7,6 +7,7 @@
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
+import { sectionHref } from "@/content/legal/links";
 import { useSurfaceUnder } from "@/lib/surface";
 import { Drawer } from "./Drawer";
 import styles from "./NavBar.module.css";
@@ -21,7 +22,8 @@ export function NavBar() {
     return [[r.width * 0.12, y], [r.width * 0.5, y], [r.width * 0.88, y]];
   });
   const dark = surface === "dark";
-  const home = usePathname() === "/";
+  const pathname = usePathname();
+  const home = pathname === "/";
 
   return (
     <header ref={nav} className={styles.nav} data-dark={dark || undefined}>
@@ -31,8 +33,8 @@ export function NavBar() {
           <Logo tone="ink" className={`${styles.lockup} ${styles.onBone}`} />
         </a>
         <div className={styles.right}>
-          <a href="#how-it-works" className={styles.link}><span>How it works</span></a>
-          <a href="#experts" className={styles.link}><span>Our doctors</span></a>
+          <a href={sectionHref("#how-it-works", pathname)} className={styles.link}><span>How it works</span></a>
+          <a href={sectionHref("#experts", pathname)} className={styles.link}><span>Our doctors</span></a>
           <button
             ref={burger}
             type="button"

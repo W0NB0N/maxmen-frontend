@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { fontClasses } from "./fonts";
 import "./globals.css";
 import { site } from "@/content/site";
+import { company } from "@/content/legal/company";
 import { Intro, introScript } from "@/components/intro/Intro";
 import { BookingProvider } from "@/components/booking/BookingProvider";
 import { NavBar } from "@/components/layout/NavBar";
@@ -27,12 +28,14 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// [placeholder] Fill legal name, address and registration before launch.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
   name: "maxmen",
+  legalName: company.legalName,
   url: site.url,
+  email: company.email.care,
+  address: { "@type": "PostalAddress", streetAddress: `${company.address.lines[0]}, ${company.address.lines[1]}`, addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "110058", addressCountry: "IN" },
   description: site.description,
   medicalSpecialty: ["Urologic", "PrimaryCare", "Psychiatric", "DietNutrition"],
   areaServed: { "@type": "Country", name: "India" },

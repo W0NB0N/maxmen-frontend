@@ -1,5 +1,6 @@
 // All homepage copy lives here. Source: claude/homepage-copy.md (project).
 // Anything in [brackets] is a placeholder to confirm before launch.
+import { company } from "./legal/company";
 
 export const site = {
   name: "maxmen",
@@ -214,7 +215,7 @@ export const faq = {
     { q: "Do I have to sign up for anything after?", a: "No. The call is complete on its own. If a plan makes sense, your consultant explains what it involves and what it costs, and the decision is yours." },
     { q: "Will I have to take medicines?", a: "Not by default. Most plans start with sleep, food, stress and movement. If your doctor thinks medicine would help, they'll explain why, and the choice stays with you." },
     { q: "Who are the doctors?", a: "Registered medical practitioners in India. You'll see your doctor's name, qualification and State Medical Council registration number before your plan starts." },
-    { q: "What if I need to cancel or reschedule?", a: "[Refund and reschedule policy to be confirmed.]" },
+    { q: "What if I need to cancel or reschedule?", a: "You can move your call for free up to 2 hours before it starts. If you cancel before the call begins, or we can't connect with you, you get a full refund to your original payment method. Our cancellation and refund policy has the details." },
   ],
   card: {
     price: "₹69",
@@ -239,10 +240,10 @@ export const footer = {
     { label: "Our experts", href: "#experts" },
     { label: "FAQ", href: "#faq" },
   ],
-  legal: ["Privacy policy", "Terms of use", "Refunds", "Medical disclaimer", "Grievance officer"],
-  company: "[Company legal name] · CIN [number] · [Registered address]",
+  // Legal links come from content/legal (legalDocs); company details from content/legal/company.
+  company: `${company.legalName} · CIN ${company.cin} · Udyam ${company.udyam} · ${company.address.oneLine}`,
   disclaimer: "maxmen arranges private online consultations and therapist-led programmes. The discovery call is with a health consultant, not a doctor. Doctor consultations are with independent registered medical practitioners under the Telemedicine Practice Guidelines, 2020. It is not for emergencies: if you need urgent help, call 112 or go to your nearest hospital. Results vary from person to person.",
-  contact: "[care@maxmen.in]",
+  contact: company.email.care,
 } as const;
 
 // Care, up close. Four looping macro films (poster stills until the videos arrive). Each card:

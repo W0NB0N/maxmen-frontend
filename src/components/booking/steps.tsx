@@ -87,8 +87,8 @@ export function PhoneField({ initial, busy, error, wait, onSubmit }: {
       <label className={s.terms} data-on={terms ? "" : undefined}>
         <input type="checkbox" className={s.box} checked={terms} onChange={(e) => setTerms(e.target.checked)} />
         <span className={s.termsTick} aria-hidden="true"><Icon name="check" /></span>
-        {/* The terms page is added later; it opens in a new tab so the flow isn't lost. */}
-        <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+        {/* The policies open in a new tab so the booking flow isn't lost. */}
+        <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
       </label>
     </form>
   );

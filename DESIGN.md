@@ -387,6 +387,17 @@ and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/se
   page every booking button opens with that program chosen, and the onboarding answers the category
   question itself (still changeable).
 
+## 13 Dec 2026 · Legal pages
+- Eight routes: `/terms`, `/privacy`, `/refunds`, `/consent`, `/medical-disclaimer`, `/shipping`,
+  `/grievance`, `/contact`, all rendered by one server component (`components/legal/LegalPage`) from
+  `content/legal/*`. Company details have one source (`content/legal/company.ts`).
+- Layout: Bone header in a light field, accent heading, version line, an "In short" card, then the
+  full text (~72ch) with a sticky contents list on desktop and a collapsible one on phones. No glass:
+  nothing coloured sits behind the text. Readable with JS off; reveals only on the header.
+- Footer legal column now links the real pages. The phone-step tick reads "I agree to the Terms and
+  Conditions and Privacy Policy". The FAQ "cancel or reschedule" answer is filled. Nav, drawer and footer
+  hash links point to `/#...` on legal pages (`sectionHref`).
+
 ## 13 Dec 2026 (later) · Doctor cards: cut-out portraits on petrol glass
 - **Portraits:** the three doctors are now transparent cut-outs (`public/photos/experts/doctor-1..3.webp`,
   800×1200, made from `../images/doctors/1-3.png`). New names on purpose, so no image cache serves
