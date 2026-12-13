@@ -29,7 +29,7 @@
 .card { display: flex; flex-direction: column; }
 .lift {
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(14, 42, 45, 0.06), 0 12px 28px -14px rgba(14, 42, 45, 0.22), 0 30px 56px -30px rgba(14, 42, 45, 0.3);
-  flex: 1; padding: 8px; border-radius: var(--r-card);
+  flex: 1; padding: 10px 10px 20px; border-radius: var(--r-card);
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -37,6 +37,7 @@
   box-shadow: var(--glass-shadow);
   transition: translate 700ms var(--ease-clear), box-shadow 700ms var(--ease-clear), background-color 700ms var(--ease-clear);
 }
+.lift > :not(.frame) { margin-inline: 8px; }
 @media (hover: hover) {
   .card:hover .lift { translate: 0 -6px; box-shadow: var(--glass-shadow), 0 30px 60px -30px rgba(14, 42, 45, 0.3); }
 }
@@ -92,22 +93,14 @@
   .card:hover .panel { translate: 0 -3px; }
 }
 
-/* The qualification, top left: glass on glass. */
-.chip {
-  position: absolute; z-index: 4; top: 12px; left: 12px;
-  padding: 6px 11px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--bone);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
-  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
 /* The verified seal, top right: a holographic foil disc. The foil (conic, brand tints) turns
-   slowly under a fixed sheen; the ring of text and the check are printed on top. */
+   slowly under a fixed sheen; the ring of text and the check are printed on top. On card hover
+   the whole seal tilts a little, like a foil sticker catching the light. */
 .holo {
   position: absolute; z-index: 4; top: 10px; right: 10px;
   width: 50px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  transition: rotate 900ms var(--ease-clear);
 }
 .holo::before {
   content: ""; position: absolute; inset: -30%; z-index: -2;
@@ -133,16 +126,17 @@
 .holoCheck { fill: none; stroke: var(--teal); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes holo-turn { to { rotate: 360deg; } }
 @media (hover: hover) {
-  .card:hover .holo::before { animation-duration: 3.5s; }
+  .card:hover .holo { rotate: -14deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .holo::before { animation: none; }
+  .holo { transition: none; }
 }
 
-/* Name and role on a frosted panel along the bottom (photo panel glass). */
+/* The name on a frosted panel along the bottom (photo panel glass). */
 .panel {
   position: absolute; z-index: 4; left: 10px; right: 10px; bottom: 10px;
-  padding: 12px 14px 13px; border-radius: 13px;
+  padding: 11px 14px 12px; border-radius: 13px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02)), rgba(10, 31, 34, 0.55);
   -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
   border: 1px solid rgba(255, 255, 255, 0.26);
@@ -151,7 +145,10 @@
   transition: translate 900ms var(--ease-clear);
 }
 .name { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: var(--bone); }
-.role { margin-top: 3px; font-size: 14px; font-weight: 560; color: var(--lume); }
-.quals { margin-top: 2px; font-size: 13px; line-height: 1.35; color: rgba(245, 247, 245, 0.74); }
+/* Below the frame, on the light card. */
+.role { margin-top: var(--space-5); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.text { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.rows { margin-top: var(--space-4); display: grid; gap: 10px; }
+.rows li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.35; color: var(--ink); }
 
 .footnote { margin-top: var(--space-4); font-size: 13px; color: var(--ink-muted); }

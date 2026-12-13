@@ -396,15 +396,15 @@ and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/se
   grain. The cut-out is sized by the frame's height and anchored at the top, so the head always
   shows and the figure runs off the bottom edge. Its shadow follows his outline (drop-shadow) and
   falls down-left, away from the light; a contact shadow sits under him.
-- **On the frame, and nothing else on the card:** years of experience as a glass chip top left;
-  name, specialty (lume) and qualifications on a frosted petrol panel along the bottom. Keep each
-  of those to one line at three columns so the panels line up. The light glass card is now just an
-  8 px bezel around the frame.
+- **On the frame, only the name** (frosted petrol panel along the bottom) and the seal. Below it,
+  on the light glass card: the specialty in bold, one muted line on what they do, then two glyph
+  rows, qualifications (form) and years of experience (calendar). The doctors' years add up to
+  the "40+ years of combined clinical experience" proof line; keep the two in step.
 - **Doctors:** Dr Jitendar Verma (internal medicine), Dr Saksham Saxena (sexual medicine),
   Dr Hitesh Rathi (endocrinology). Qualifications and years were drafted, not confirmed.
 - **Verified seal (top right):** a 50 px holographic foil disc with no drop shadow, a slow conic turn of brand tints plus a
   faint lilac (the one non-brand tint, there only so the foil reads as holographic), a fixed sheen
   and grain, with "VERIFIED EXPERT" around the ring and a teal check. `role="img"` with the label
-  "Verified expert". The foil turns faster on card hover and stops under reduced motion.
+  "Verified expert". On card hover the seal tilts -14° (900 ms, ease-clear); the foil keeps its slow turn, and both stop under reduced motion.
 - The seal claims verification, so each doctor's qualifications, years and registration must
   really be checked before launch.

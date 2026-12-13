@@ -6,10 +6,11 @@ import styles from "./Experts.module.css";
 
 // Section 8 · The people on your side: the claim and its proof on the left, the three doctors
 // beside it. Each doctor is a cut-out portrait standing in a dark petrol glass card (after the
-// hims product cards): a warm light behind the head, a soft shadow behind the figure, years of
-// experience as a chip top left, a holographic "verified expert" seal top right, and name,
-// specialty and qualifications on a frosted panel along the bottom. Nothing else on the card.
+// hims product cards): a warm light behind the head, a soft shadow behind the figure, a
+// holographic "verified expert" seal top right and the name on a frosted panel along the bottom.
+// Specialty, a line on what they do, qualifications and years sit below the frame on the light card.
 const PROOF_GLYPH: GlyphName[] = ["seal", "doctor", "check"];
+const ROW_GLYPH: GlyphName[] = ["form", "calendar"];
 
 /** Holographic foil seal: the foil turns slowly; the ring of text and the check sit on top. */
 function VerifiedSeal({ id }: { id: string }) {
@@ -61,14 +62,18 @@ export function Experts() {
                     <i className={styles.ground} aria-hidden="true" />
                     <Image className={styles.cutout} src={d.photo} alt={`Portrait of ${d.name}`} width={800} height={1200}
                       sizes="(max-width: 767px) 80vw, (max-width: 1023px) 30vw, 260px" />
-                    <span className={styles.chip}>{d.years} yrs experience</span>
                     <VerifiedSeal id={`verified-ring-${i}`} />
                     <div className={styles.panel}>
                       <h3 className={styles.name}>{d.name}</h3>
-                      <p className={styles.role}>{d.specialty}</p>
-                      <p className={styles.quals}>{d.quals}</p>
                     </div>
                   </div>
+                  <p className={styles.role}>{d.specialty}</p>
+                  <p className={styles.text}>{d.text}</p>
+                  <ul className={styles.rows} role="list">
+                    {[d.quals, `${d.years} years of experience`].map((r, k) => (
+                      <li key={r}><Glyph name={ROW_GLYPH[k]} tone="mist" size={32} />{r}</li>
+                    ))}
+                  </ul>
                 </div>
               </li>
             ))}

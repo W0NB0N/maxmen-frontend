@@ -171,15 +171,16 @@ export const experts = {
   intro: "Every plan is reviewed by a registered doctor, and signed off by a senior physician, before it reaches you. You'll know who is treating you, with their qualifications and council registration, before your plan starts.",
   proof: [
     { title: "Verified registration", text: "Every doctor is registered with a State Medical Council" },
-    { title: "Focused on men's health", text: "[X]+ years of combined clinical experience" },
+    { title: "Focused on men's health", text: "40+ years of combined clinical experience" },
     { title: "Reviewed, never rushed", text: "A senior physician signs off every plan" },
   ],
   people: [
     // Qualifications, specialty and years are drafted, not yet confirmed: check each against the
     // doctor's NMC / state council registration before launch (the card carries a "Verified" seal).
-    { name: "Dr Jitendar Verma", quals: "MBBS, MD (General Medicine)", specialty: "Internal medicine", years: 18, photo: "/photos/experts/doctor-1.webp" },
-    { name: "Dr Saksham Saxena", quals: "MBBS, MD (Psychiatry)", specialty: "Sexual medicine", years: 11, photo: "/photos/experts/doctor-2.webp" },
-    { name: "Dr Hitesh Rathi", quals: "MBBS, MD, DM (Endocrinology)", specialty: "Endocrinology", years: 15, photo: "/photos/experts/doctor-3.webp" },
+    // The years add up to the "40+ years of combined clinical experience" in `proof` above.
+    { name: "Dr Jitendar Verma", quals: "MBBS, MD (General Medicine)", specialty: "Internal medicine", text: "Leads the medical team and personally reviews every care plan before it reaches you.", years: 18, photo: "/photos/experts/doctor-1.webp" },
+    { name: "Dr Saksham Saxena", quals: "MBBS, MD (Psychiatry)", specialty: "Sexual medicine", text: "Treats erectile, ejaculatory and desire concerns, working alongside your therapist.", years: 11, photo: "/photos/experts/doctor-2.webp" },
+    { name: "Dr Hitesh Rathi", quals: "MBBS, MD, DM (Endocrinology)", specialty: "Endocrinology", text: "Manages weight, blood sugar, hormones and energy, working alongside your nutritionist.", years: 15, photo: "/photos/experts/doctor-3.webp" },
   ],
   // Fourth card: the wider team, shown as a team (no invented person or photo).
   team: {
