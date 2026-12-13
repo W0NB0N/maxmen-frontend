@@ -310,3 +310,7 @@ html.motion [data-lines]:not([data-in]) [data-line] { opacity: 0; translate: 0 0
 /* Light fields in incoming Bone sections start flat, so the arch's Bone dome meets them without a line. */
 [data-curtain] > .field { -webkit-mask-image: linear-gradient(transparent 0, #000 40%); mask-image: linear-gradient(transparent 0, #000 40%); }
 
+/* Program-page intro (components/intro/ProgramIntro): no scrolling while the hero photo is full
+   screen, and nothing painted in the instant before the hero frame is measured. */
+html.pi-intro:not(.pi-done) { overflow: hidden; }
+html.pi-intro:not(.pi-ready) body { visibility: hidden; }

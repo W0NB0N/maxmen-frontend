@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Curtains } from "@/components/motion/Curtains";
 import { Hero } from "@/components/home/Hero";
+import { ProgramIntro } from "@/components/intro/ProgramIntro";
 import { Lifeline } from "@/components/home/Lifeline";
 import { Statement } from "@/components/home/Statement";
 import { Experts } from "@/components/home/Experts";
@@ -23,6 +24,7 @@ export default function WeightLoss() {
   return (
     <>
       <Hero data={wlHero} />
+      <ProgramIntro />
       <BodyCheck />
       <InsightScene id="not-just-you" data={notJustYou} />
       <Lifeline data={wlLifeline} archFrom="#0A1F22" />

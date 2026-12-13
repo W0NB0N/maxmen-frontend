@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Curtains } from "@/components/motion/Curtains";
 import { Hero } from "@/components/home/Hero";
+import { ProgramIntro } from "@/components/intro/ProgramIntro";
 import { Lifeline } from "@/components/home/Lifeline";
 import { Experts } from "@/components/home/Experts";
 import { Faq } from "@/components/home/Faq";
@@ -23,6 +24,7 @@ export default function SexualHealth() {
   return (
     <>
       <Hero data={shHero} />
+      <ProgramIntro />
       <SexualHealthBento />
       <InsightScene id="causes" data={rootCauses} />
       <Lifeline data={shLifeline} archFrom="#0A1F22" />

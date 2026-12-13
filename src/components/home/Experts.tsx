@@ -8,9 +8,10 @@ import styles from "./Experts.module.css";
 // beside it. Each doctor is a cut-out portrait standing in a dark petrol glass card (after the
 // hims product cards): a warm light behind the head, a soft shadow behind the figure, a
 // holographic "verified expert" seal top right and the name on a frosted panel along the bottom.
-// Specialty, a line on what they do, qualifications and years sit below the frame on the light card.
+// Specialty, a line on what they do, qualifications, years and patients treated sit below the frame
+// on the light card.
 const PROOF_GLYPH: GlyphName[] = ["seal", "doctor", "check"];
-const ROW_GLYPH: GlyphName[] = ["form", "calendar"];
+const ROW_GLYPH: GlyphName[] = ["form", "calendar", "team"];
 
 /** Holographic foil seal: the foil turns slowly; the ring of text and the check sit on top. */
 function VerifiedSeal({ id }: { id: string }) {
@@ -70,7 +71,7 @@ export function Experts() {
                   <p className={styles.role}>{d.specialty}</p>
                   <p className={styles.text}>{d.text}</p>
                   <ul className={styles.rows} role="list">
-                    {[d.quals, `${d.years} years of experience`].map((r, k) => (
+                    {[d.quals, `${d.years} years of experience`, `${d.patients} patients treated`].map((r, k) => (
                       <li key={r}><Glyph name={ROW_GLYPH[k]} tone="mist" size={32} />{r}</li>
                     ))}
                   </ul>

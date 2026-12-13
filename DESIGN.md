@@ -408,14 +408,37 @@ and `content/weight-loss.ts` (from the earlier static builds in `new_frontend/se
   shows and the figure runs off the bottom edge. Its shadow follows his outline (drop-shadow) and
   falls down-left, away from the light; a contact shadow sits under him.
 - **On the frame, only the name** (frosted petrol panel along the bottom) and the seal. Below it,
-  on the light glass card: the specialty in bold, one muted line on what they do, then two glyph
-  rows, qualifications (form) and years of experience (calendar). The doctors' years add up to
+  on the light glass card: the specialty in bold as a title ending in -ologist, one short muted
+  line on what they do, then three glyph rows: qualifications (form), years of experience
+  (calendar) and patients treated (team). The doctors' years add up to
   the "40+ years of combined clinical experience" proof line; keep the two in step.
-- **Doctors:** Dr Jitendar Verma (internal medicine), Dr Saksham Saxena (sexual medicine),
-  Dr Hitesh Rathi (endocrinology). Qualifications and years were drafted, not confirmed.
+- **Doctors:** Dr Jitendar Verma (diabetologist), Dr Saksham Saxena (sexologist), Dr Hitesh Rathi
+  (endocrinologist). Qualifications, years and patient counts were drafted, not confirmed.
+  The count reads "patients treated", not "successful cases": an outcome claim about doctors
+  is restricted under the NMC conduct rules and the ASCI health-advertising guidelines.
 - **Verified seal (top right):** a 50 px holographic foil disc with no drop shadow, a slow conic turn of brand tints plus a
   faint lilac (the one non-brand tint, there only so the foil reads as holographic), a fixed sheen
   and grain, with "VERIFIED EXPERT" around the ring and a teal check. `role="img"` with the label
   "Verified expert". On card hover the seal tilts -14° (900 ms, ease-clear); the foil keeps its slow turn, and both stop under reduced motion.
 - The seal claims verification, so each doctor's qualifications, years and registration must
   really be checked before launch.
+
+## 13 Dec 2026 (later) · Program-page intro
+- **What:** on `/sexual-health` and `/weight-loss`, the hero photo opens full screen, the maxmen mark
+  draws (hairline, then fills Bone), lifts away at 1.65 s, and the photo contracts into its rounded
+  panel (1.05 s, `cubic-bezier(.76,0,.24,1)`); at 2.65 s the headline, brand line, fog and shade come
+  in. Taken from the `sexual-page` prototype (its `ShIntro`), same timings.
+- **How:** the real hero frame is animated (a FLIP: measured, scaled to cover the screen, released),
+  so there is no hand-off jump between a copy and the hero. The sequence lives in the head script
+  (`components/intro/Intro.tsx`, `window.__mmPI`) so a hard load starts before first paint;
+  `ProgramIntro` (placed after `<Hero>`) starts it on every client navigation to those pages and
+  stops it if the visitor leaves mid-way. Timers count from the first painted frame (`pi-go`), so a
+  busy main thread after a route change can't cut the mark short.
+- **Plays:** every arrival on those pages, hard load or in-app. On a hard load it replaces the
+  global preloader there. Not with reduced motion, and not for links with a hash (`#faq`), which
+  must land on their section. Any key, tap, click or wheel skips straight to the settled hero.
+- Classes on `<html>`: `pi-intro`, `pi-ready`, `pi-go`, `pi-lift`, `pi-contract`, `pi-done`,
+  `pi-measure` (one synchronous read). The measured transform is `--pi-from` on `<html>`.
+- **Nav and booking bar:** while the photo is full screen they sit under it and can read the surface
+  as dark. When the intro clears it fires `mm:surface`, so they re-read it and return to their
+  light style (they used to stay dark until the first scroll).

@@ -176,12 +176,13 @@ export const experts = {
     { title: "Reviewed, never rushed", text: "A senior physician signs off every plan" },
   ],
   people: [
-    // Qualifications, specialty and years are drafted, not yet confirmed: check each against the
-    // doctor's NMC / state council registration before launch (the card carries a "Verified" seal).
-    // The years add up to the "40+ years of combined clinical experience" in `proof` above.
-    { name: "Dr Jitendar Verma", quals: "MBBS, MD (General Medicine)", specialty: "Internal medicine", text: "Leads the medical team and personally reviews every care plan before it reaches you.", years: 18, photo: "/photos/experts/doctor-1.webp" },
-    { name: "Dr Saksham Saxena", quals: "MBBS, MD (Psychiatry)", specialty: "Sexual medicine", text: "Treats erectile, ejaculatory and desire concerns, working alongside your therapist.", years: 11, photo: "/photos/experts/doctor-2.webp" },
-    { name: "Dr Hitesh Rathi", quals: "MBBS, MD, DM (Endocrinology)", specialty: "Endocrinology", text: "Manages weight, blood sugar, hormones and energy, working alongside your nutritionist.", years: 15, photo: "/photos/experts/doctor-3.webp" },
+    // Qualifications, specialty, years and patient counts are drafted, not yet confirmed: check each
+    // against the doctor's NMC / state council registration and records before launch (the card
+    // carries a "Verified" seal). The years add up to the "40+ years of combined clinical
+    // experience" in `proof` above.
+    { name: "Dr Jitendar Verma", quals: "MBBS, MD (General Medicine)", specialty: "Diabetologist", text: "Leads the medical team and reviews every care plan.", years: 18, patients: "6,000+", photo: "/photos/experts/doctor-1.webp" },
+    { name: "Dr Saksham Saxena", quals: "MBBS, MD (Psychiatry)", specialty: "Sexologist", text: "Treats erectile, ejaculatory and desire concerns.", years: 11, patients: "3,500+", photo: "/photos/experts/doctor-2.webp" },
+    { name: "Dr Hitesh Rathi", quals: "MBBS, MD, DM (Endocrinology)", specialty: "Endocrinologist", text: "Manages weight, blood sugar and hormones.", years: 15, patients: "5,000+", photo: "/photos/experts/doctor-3.webp" },
   ],
   // Fourth card: the wider team, shown as a team (no invented person or photo).
   team: {

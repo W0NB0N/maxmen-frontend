@@ -91,3 +91,24 @@
 :global(html.intro:not(.release)) .brand { opacity: 0; }
 
 :global(html.motion:not(.intro)) .brand, :global(html.motion.release) .brand { animation: rise 1100ms var(--ease-clear) 700ms both; }
+
+/* ---- Program-page intro (html.pi-*, see components/intro). The frame starts scaled up to cover
+   the screen, above the nav and bar, square-cornered; on pi-contract it settles into its panel.
+   The line and brand wait (paused at their first frame) and the fog and shade stay out until pi-done. */
+:global(html.pi-intro) .frame {
+  transform: var(--pi-from, none); border-radius: 0;
+  z-index: calc(var(--z-overlay) + 4); will-change: transform;
+}
+:global(html.pi-contract) .frame {
+  transform: none; border-radius: var(--r-panel);
+  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1), border-radius 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+}
+@media (max-width: 599px) { :global(html.pi-contract) .frame { border-radius: var(--r-card); } }
+/* Measuring (the frame's own box, untransformed): set for one synchronous read, never painted. */
+:global(html.pi-measure) .frame { transform: none !important; transition: none !important; }
+:global(html.pi-intro:not(.pi-done)) .line,
+:global(html.pi-intro:not(.pi-done)) .brand { animation-play-state: paused; }
+:global(html.pi-intro:not(.pi-done)) .fog,
+:global(html.pi-intro:not(.pi-done)) .shade { opacity: 0; }
+:global(html.pi-done) .fog,
+:global(html.pi-done) .shade { transition: opacity 900ms var(--ease-clear); }
